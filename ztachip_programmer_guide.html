@@ -178,6 +178,7 @@ body.nav-hidden .side { display:none; }
 <li><a href="#2322-barrier">2.3.22 BARRIER</a></li>
 <li><a href="#2323-latest">2.3.23 LATEST</a></li>
 <li><a href="#2324-constant-filler">2.3.24 CONSTANT FILLER</a></li>
+<li><a href="#2325-pack32">2.3.25 PACK32</a></li>
 </ul>
 <li><a href="#24-tensor-operator-execution">2.4 Tensor operator execution</a></li>
 <ul>
@@ -233,11 +234,11 @@ body.nav-hidden .side { display:none; }
 </ul>
 <li><a href="#39-floating-point-operators">3.9 FLOATING POINT OPERATORS</a></li>
 <ul>
-<li><a href="#391-conv_float">3.9.1 CONV_FLOAT</a></li>
+<li><a href="#391-from-pcore-accumulators-to-the-fpu">3.9.1 From PCORE accumulators to the FPU</a></li>
 </ul>
 <li><a href="#310-subfield-operators">3.10 SUBFIELD OPERATORS</a></li>
 <ul>
-<li><a href="#3101-n0-n1">3.10.1 N0-N1</a></li>
+<li><a href="#3101-n0-n3">3.10.1 N0-N3</a></li>
 <li><a href="#3102-b0-b1">3.10.2 B0-B1</a></li>
 </ul>
 </ul>
@@ -387,7 +388,7 @@ body.nav-hidden .side { display:none; }
      .class::variable[start:stride:end]...[start:stride:end]</code></pre>
 <table>
 <tr><th>Name</th><th>Description</th></tr>
-<tr><td>dim</td><td>p-cores can be arranged as an 1-D array or 2D array.<br>If dim is not specified, then a 1-D arrangement of all available p-cores is assumed.</td></tr>
+<tr><td>dim</td><td>Arrange PCOREs in one or two dimensions. The default is a one-dimensional array of all PCOREs.</td></tr>
 <tr><td>start</td><td>starting index of dimension range.</td></tr>
 <tr><td>stride</td><td>stride of the dimension range.</td></tr>
 <tr><td>end</td><td>ending index of dimension range.</td></tr>
@@ -405,7 +406,7 @@ body.nav-hidden .side { display:none; }
 <pre><code>SCRATCH(pointer,dim,dim,...)[start:stride:end]...[start:stride:end]</code></pre>
 <table>
 <tr><th>Name</th><th>Description</th></tr>
-<tr><td>pointer</td><td>Tensor memory address in SCRATCH space.<br>0 = start of SCRATCH memory space.<br>SCRATCH maximum size (in bytes) is defined by SRAM_SIZE macro.</td></tr>
+<tr><td>pointer</td><td>Byte offset from the start of SCRATCH. <code>SRAM_SIZE</code> gives the capacity in bytes.</td></tr>
 <tr><td>dim</td><td>tensor dimensions. If omitted than tensor is 1-D spanning the entire SCRATCH memory space.</td></tr>
 <tr><td>start</td><td>starting index of dimension range.</td></tr>
 <tr><td>stride</td><td>stride of the dimension range.</td></tr>
@@ -719,6 +720,16 @@ DTYPE(fmt) PCORE[0].THREAD[0:2].myclass::var[0:3] &lt;= DTYPE(fmt) DDR(p,100,2,2
 <pre><code>&gt;DTYPE(INT8) PCORE(8)[:].THREAD[0:15].myclass::myvar[0:15] &lt;= INT8(0x12);</code></pre>
 <p>Example below fills pcore&#x27;s myvar variables with constant signed 16-bit value 0x123.</p>
 <pre><code>&gt;DTYPE(INT16) PCORE(8)[:].THREAD[0:15].myclass::myvar[0:15] &lt;= INT16(0x123);</code></pre>
+<h4 id="2325-pack32">2.3.25 PACK32</h4>
+<p><code>PACK32</code> interleaves two INT16 vectors from private PCORE memory into one 32-bit word per lane in SCRATCH. The first vector supplies bits 15–0 and the second supplies bits 31–16. The transfer preserves the bit pattern.</p>
+<p>In <a href="https://github.com/ztachip/ztachip/blob/master/SW/apps/llm/kernels/llm.p">llm.p</a>, each thread splits its INT32 accumulator into two vectors.</p>
+<pre><code>y[0] = ACC_LO(acc);
+y[1] = ACC_HI(acc);</code></pre>
+<p><a href="https://github.com/ztachip/ztachip/blob/master/SW/apps/llm/kernels/llm.m">llm.m</a> transfers <code>cnt = nth * VECTOR_WIDTH</code> results per active core. <code>cnt2</code> is the number of active cores.</p>
+<pre><code>&gt; DTYPE(INT16)SCRATCH((uint32_t)ws-&gt;s3,cnt2,cnt,2)[:][:][:] &lt;=
+&gt; PACK32 DTYPE(INT16)PCORE[:].THREAD[0:nth-1].llm::y(2,VECTOR_WIDTH)[:][:];</code></pre>
+<p>Use <code>PACK32</code> only on the source of a direct transfer. Select both complete vectors with <code>[:][:]</code> on a two-vector boundary. The destination must have a final dimension of two and unit stride across output words. The compiler rejects tensor aliases, <code>REPEAT</code>, <code>SCATTER</code>, <code>CONCURRENT</code>, <code>REMAP</code>, <code>PAD</code>, <code>FOR</code> and forks with <code>PACK32</code>.</p>
+<p>SCRATCH then contains <code>lo[0], hi[0], lo[1], hi[1], ...</code>. Read the result as <code>(int32 *)</code> to let the <a href="#25-fpu-operators">FPU</a> convert each signed value to floating point.</p>
 </section>
 <section class="sec"><h3 id="24-tensor-operator-execution">2.4 Tensor operator execution</h3>
 <p>Tensor operators are functions defined in pcore programs. They perform numerical calculation on a set of tensors reside in pcore memory space. Tensor operators will be described in more details at later sections.</p>
@@ -739,49 +750,23 @@ func=ztaBuildKernelFunc($convolution::exe,4,8);
 <p>ztaBuildKernelFunc will be covered in more details at later sections.</p>
 </section>
 <section class="sec"><h3 id="25-fpu-operators">2.5 FPU operators</h3>
-<p>ztachip has a dedicated unit to perform various floating point operators.</p>
-<p>FPU unit operates on data resides in SCRATCH space only. FPU data input must first be transferred from PCORE or DDR space to SCRATCH space.</p>
-<p>FPU results are written to SCRATCH space only. FPU results must then be transferred to PCORE or DDR space from SCRATCH space.</p>
-<p>In similar way as other MCORE operations, FPU operators are assigned to a HART context depending on when it is being issued.</p>
-<p>FPU waits for all data transfers to/from SCRATCH space to be completed before FPU can begin with execution. FPU only waits for the completion of SCRATCH data transfer with the same HART context as FPU HART context.</p>
+<p>The FPU reads scalar inputs or data in SCRATCH and writes results to SCRATCH. Transfer arrays from PCORE or DDR before issuing the operation. The FPU waits for pending SCRATCH transfers on the same HART.</p>
 <h4 id="251-fpu-operators-definitions">2.5.1 FPU operators definitions</h4>
 <h5 id="2511-general-syntax">2.5.1.1 General syntax</h5>
-<p>FPU operators are issued from mcore programs with the following general syntax</p>
-<pre><code>FPU.[V].XXX.[YYY](https://github.com/ztachip/ztachip/blob/master/Documentation/R=REP,P1=(type)V2[:STRIDE],P2=(type)V2[:STRIDE],...);</code></pre>
+<pre><code>&gt;FPU[.V].OP[.QUALIFIER](https://github.com/ztachip/ztachip/blob/master/Documentation/[R=rep,]P1=(type)value1[:stride],P2=(type)value2,...);</code></pre>
+<p>Use <code>FPU.OP</code> for scalar mode or <code>FPU.V.OP</code> for vector mode. The vector width is <code>2^FPU_VECTOR_LOG2_WIDTH</code> lanes. The optional <code>R</code> specifies additional repetitions. A pointer&#x27;s <code>:stride</code> advances its SCRATCH byte address between repetitions.</p>
+<p>Use <code>(type)</code> for a scalar and <code>(type *)</code> for a SCRATCH byte address. The default type is <code>float</code>.</p>
 <table>
-<tr><th>Name</th><th>Description</th></tr>
-<tr><td>V</td><td>This FPU instruction is executed in vector mode.<br>Number of elements in a vector is configured as fpu_gen_max_c in HW/src/config.vhd.<br>When this parameters not present, then this FPU operation operates in scalar mode.</td></tr>
-<tr><td>XXX</td><td>FPU opcode</td></tr>
-<tr><td>YYY</td><td>Optional qualifier for FPU opcode</td></tr>
-<tr><td>R</td><td>If specified then this FPU operation will be repeated REP times.</td></tr>
-<tr><td>P1,P2...</td><td>Parameters of FPU operators</td></tr>
-<tr><td>V1,V2...</td><td>Parameter values.<br>Value definitions are dependent on type<br>type definitions are described below.</td></tr>
-<tr><td>STRIDE</td><td>V1 are incremented automatically by STRIDE amount every time the FPU instruction is repeated. STRIDE is normally specified when R option is present and parameter type is pointer type.</td></tr>
+<tr><th>Type</th><th>Input format</th><th>Runtime format flag</th></tr>
+<tr><td><code>float</code></td><td>FP32</td><td><code>FPU_SET_W_FP32</code></td></tr>
+<tr><td><code>float16</code></td><td>FLOAT16</td><td><code>FPU_SET_W_FP16</code></td></tr>
+<tr><td><code>bfloat</code></td><td>BFLOAT16</td><td><code>FPU_SET_W_BFLOAT</code></td></tr>
+<tr><td><code>int16</code></td><td>Signed INT16</td><td><code>FPU_SET_W_INT16</code></td></tr>
+<tr><td><code>int32</code></td><td>Signed INT32</td><td><code>FPU_SET_W_INT32</code></td></tr>
 </table>
-<p>Every parameter has a type definition.</p>
-<p>If type not defined then parameter must be a floating point numeric constant.</p>
-<p>Parameter type may have the following types</p>
-<table>
-<tr><th>Name</th><th>Description</th></tr>
-<tr><td>float</td><td>Parameter is a scalar variable with float data type.</td></tr>
-<tr><td>bfloat</td><td>Parameter is a scalar variable with bfloat data type</td></tr>
-<tr><td>float *</td><td>Parameter is the SCRATCH address to an array of float numbers<br>SCRATCH address is the offset to SRAM space with a range from 0 to SRAM_SIZE-1</td></tr>
-<tr><td>bfloat *</td><td>Parameter is the SCRATCH address to an array of bfloat numbers<br>SCRATCH address is the offset to SRAM space with a range from 0 to SRAM_SIZE-1</td></tr>
-<tr><td>int8</td><td>Parameter is a scalar variable with int8 data type.</td></tr>
-<tr><td>int8 *</td><td>Parameter is the SCRATCH address to an array of int8 numbers<br>SCRATCH address is the offset to SRAM space with a range from 0 to SRAM_SIZE-1</td></tr>
-<tr><td>zfloat</td><td>Parameter is a 16-bit float variable with format according to 3.9.1. Float numbers generated by pcores (ref 3.9.1) are in this format</td></tr>
-<tr><td>zfloat *</td><td>Parameter is the SCRATCH address to an array of zfloat numbers.<br>SCRATCH address is the offset to SRAM space with a range from 0 to SRAM_SIZE-1</td></tr>
-</table>
-<p>Parameter type may also be a variable with the following values.</p>
-<table>
-<tr><th>Name</th><th>Description</th></tr>
-<tr><td>FPU_SET_W_FP16\</td><td>FPU_SET_M_VALUE</td><td>bfloat</td></tr>
-<tr><td>FPU_SET_W_FP32\</td><td>FPU_SET_M_VALUE</td><td>float</td></tr>
-<tr><td>FPU_SET_W_INT8\</td><td>FPU_SET_M_VALUE</td><td>int8</td></tr>
-<tr><td>FPU_SET_W_FP16\</td><td>FPU_SET_M_ADDR</td><td>(bfloat *)</td></tr>
-<tr><td>FPU_SET_W_FP32\</td><td>FPU_SET_M_ADDR</td><td>(float *)</td></tr>
-<tr><td>FPU_SET_W_INT8\</td><td>FPU_SET_M_ADDR</td><td>int8 *</td></tr>
-</table>
+<p>For a runtime type, combine the format flag with <code>FPU_SET_M_VALUE</code> or <code>FPU_SET_M_ADDR</code> using bitwise OR. See <a href="https://github.com/ztachip/ztachip/blob/master/SW/base/zta.h">zta.h</a>.</p>
+<p>This simplified first-group example from <a href="https://github.com/ztachip/ztachip/blob/master/SW/apps/llm/kernels/llm.m">llm.m</a> uses signed INT32 dot products from <a href="#2325-pack32">PACK32</a>. The FPU converts each dot product, multiplies it by its FLOAT16 weight scale and the shared BFLOAT16 activation scale, and stores an FP32 result.</p>
+<pre><code>&gt;FPU.V.MAC(N=cnt,y=(float *)out,A=0.0,x1=(int32 *)s3,x2=(float16 *)s1,c=(bfloat *)s2);</code></pre>
 <h5 id="2512-fpuvmac">2.5.1.2 FPU.[V].MAC</h5>
 <p>Syntax</p>
 <pre><code>&gt;FPU.MAC(N=n,Y=y,A=a,X1=x1,X2=x2,C=c);</code></pre>
@@ -806,12 +791,8 @@ func=ztaBuildKernelFunc($convolution::exe,4,8);
 <pre><code>y[i] = 1/x[i]; i=0..n-1</code></pre>
 <p>This is normally used to provide the first approximation to Taylor expansion to y=1/x</p>
 <h5 id="2514-fpuvexp">2.5.1.4 FPU.[V].EXP</h5>
-<p>Syntax:</p>
-<pre><code>&gt;FPU.EXP(N=n,Y=y,X=x);</code></pre>
-<p>performs the approximation to arithmetic below</p>
-<pre><code>y[i] = exp(x[i]); i=0..n-1</code></pre>
-<p>Note: x must be int8 or int8* data type.</p>
-<p>This is normally used to provide the first approximation to Taylor expansion to y=exp(x)</p>
+<p>For each integer exponent <code>k</code>, <code>EXP</code> computes <code>2^k</code>. The softmax kernel in <a href="https://github.com/ztachip/ztachip/blob/master/SW/apps/llm/kernels/llm.m">llm.m</a> uses INT16 exponents and FP32 results.</p>
+<pre><code>&gt;FPU.V.EXP(n=N,y=(float *)tmp3,x=(int16 *)tmp2)...;</code></pre>
 <h5 id="2515-fpuvfma">2.5.1.5 FPU.[V].FMA</h5>
 <p>Syntax:</p>
 <pre><code>&gt;FPU.FMA(N=n,Y=y,A=a,X1=x1,X2=x2);</code></pre>
@@ -920,7 +901,7 @@ void my_kernel()
 <p>Parameters</p>
 <table>
 <tr><th>Name</th><th>Description</th></tr>
-<tr><td>_func</td><td>Identifier of tensor operator.<br>Tensor operator is identified as $class::operator</td></tr>
+<tr><td>_func</td><td>Tensor operator identifier in the form <code>$class::operator</code>.</td></tr>
 <tr><td>num_pcore</td><td>Number of pcores to be used for the execution of this tensor operator.</td></tr>
 <tr><td>num_tid</td><td>Number of p-threads per pcore to be used for the execution of this tensor operator.</td></tr>
 </table>
@@ -955,7 +936,7 @@ func=ztaBuildKernelFunc($convolution::exe,4,8);
 <p>Parameters</p>
 <table>
 <tr><th>Name</th><th>Description</th></tr>
-<tr><td>numSpuImg</td><td>Number of data-remapping functions to be generated.<br>Up to 4 different data-remapping functions are allowed.<br>The following 4 parameters below are to be repeated numSpuImg times.</td></tr>
+<tr><td>numSpuImg</td><td>Number of remapping functions (up to four). Repeat the next four parameters once per function.</td></tr>
 <tr><td>remap_func</td><td>Function that represents the data remapping.<br>This function will be called to get the expected remapping output for every possible input.<br>remap_func has the following definition:<br>int16_t remap_func( // Return expected remapping output for an input<br>int16_t in, // Input<br>void *pparm, // Same as pparm below<br>uint32_t parm, // Same as parm below<br>uint32_t parm2 // Same as parm2 below<br>)</td></tr>
 <tr><td>pparm</td><td>Parameter to be passed to remap_func</td></tr>
 <tr><td>parm</td><td>Parameter to be passed to remap_func</td></tr>
@@ -989,7 +970,7 @@ int16_t remap2(int16_t input,void *pparm,uint32_t parm,uint32_t parm2) {
 <p>Parameters</p>
 <table>
 <tr><th>Name</th><th>Description</th></tr>
-<tr><td>_image</td><td>Pointer to memory block that holds pcore compiled binary image.<br>ztachip toolchain generates pcore binary image as it compiles pcore programs.<br>For example, a file named example.p.img is generated as ztachip toolchain compiles a pcore program named example.p.<br>Defined in example.p.img is a array called zta_pcore_img[] that is initialized with the pcore binary image.<br>zta_pcore_img is then used as parameter to ztaInitPcore to upload the pcore image to ztachip.</td></tr>
+<tr><td>_image</td><td>Pointer to the compiled PCORE image. For <code>example.p</code> the compiler generates <code>example.p.img</code>. Pass its <code>zta_pcore_img</code> array to <code>ztaInitPcore</code>.</td></tr>
 </table>
 <p>Return value:</p>
 <p>None</p>
@@ -1020,7 +1001,7 @@ int16_t remap2(int16_t input,void *pparm,uint32_t parm,uint32_t parm2) {
 <p>Parameters</p>
 <table>
 <tr><th>Name</th><th>Description</th></tr>
-<tr><td>resp</td><td>To return the identifier of the completed task.<br>The task identifier is specified in the function call ztaJobDone()</td></tr>
+<tr><td>resp</td><td>Completed task ID supplied to <code>ztaJobDone()</code>.</td></tr>
 </table>
 <p>Return value:</p>
 <p>true if there is a message available, false otherwise.</p>
@@ -1289,37 +1270,34 @@ _VMASK=NE(v1,v2);
 v1=v2;</code></pre>
 </section>
 <section class="sec"><h3 id="39-floating-point-operators">3.9 FLOATING POINT OPERATORS</h3>
-<h4 id="391-conv_float">3.9.1 CONV_FLOAT</h4>
-<p>This function converts pcore&#x27;s 32-bit accumulator to a proprietary 16-bit float number.</p>
-<p>It has higher accuracy than standard FLOAT16 format.</p>
-<p>The generated 16-bit float format is proprietary with the format below</p>
-<pre><code>Format: SEEEEMMMMMMMMMMM
-S: sign bit
-E: 4-bit exponent
-M : 11-bit mantissa
-IF E=0
-    number = 0MMMMMMMMMMM
-ELSE
-    number = 1MMMMMMMMMMM x 2**(EEEE)</code></pre>
+<h4 id="391-from-pcore-accumulators-to-the-fpu">3.9.1 From PCORE accumulators to the FPU</h4>
+<p><a href="https://github.com/ztachip/ztachip/blob/master/SW/apps/llm/kernels/llm.p">llm.p</a> multiplies packed weights by signed INT16 activations. Each lane accumulates a signed INT32 dot product. For INT4 weights, one word supplies four products.</p>
+<pre><code>acc += N0(w[0])*x[0][0];
+acc += N1(w[0])*x[0][1];
+acc += N2(w[0])*x[0][2];
+acc += N3(w[0])*x[0][3];</code></pre>
+<p>For INT8 weights, one word supplies two products.</p>
+<pre><code>acc += B0(w[0])*x[0][0];
+acc += B1(w[0])*x[0][1];</code></pre>
+<p>After the group is complete, <code>ACC_LO</code> and <code>ACC_HI</code> export the two halves of each accumulator. <a href="#2325-pack32">PACK32</a> reassembles them in SCRATCH. The <a href="#25-fpu-operators">FPU</a> reads INT32 values and applies the scales once per group.</p>
 </section>
 <section class="sec"><h3 id="310-subfield-operators">3.10 SUBFIELD OPERATORS</h3>
-<h4 id="3101-n0-n1">3.10.1 N0-N1</h4>
-<p>This function extracts a nibble value from a word int16</p>
-<p>This opcode is executed the same time with other opcodes in the same VLIM instruction.</p>
+<p>The operators below extract and sign-extend a field from each 16-bit lane as part of the multiply. Field zero starts at the least significant bit.</p>
+<h4 id="3101-n0-n3">3.10.1 N0-N3</h4>
+<p>Each nibble represents a signed INT4 weight from −8 to 7.</p>
 <table>
-<tr><th>Name</th><th>Description</th></tr>
-<tr><td>N0</td><td>Extract bit field [3:0]; sign extended</td></tr>
-<tr><td>N1</td><td>Extract bit field [7:4]; sign extended</td></tr>
-<tr><td>N2</td><td>Extract bit field [11:8]; sign extended</td></tr>
-<tr><td>N3</td><td>Extract bit field [15:12]; sign extended</td></tr>
+<tr><th>Operator</th><th>Bits</th><th>Result for <code>0x8F21</code></th></tr>
+<tr><td><code>N0</code></td><td>[3:0]</td><td>1</td></tr>
+<tr><td><code>N1</code></td><td>[7:4]</td><td>2</td></tr>
+<tr><td><code>N2</code></td><td>[11:8]</td><td>−1</td></tr>
+<tr><td><code>N3</code></td><td>[15:12]</td><td>−8</td></tr>
 </table>
 <h4 id="3102-b0-b1">3.10.2 B0-B1</h4>
-<p>This function extracts a byte value from a word int16</p>
-<p>This opcode is executed the same time with other opcodes in the same VLIM instruction.</p>
+<p>Each byte represents a signed INT8 weight from −128 to 127.</p>
 <table>
-<tr><th>Name</th><th>Description</th></tr>
-<tr><td>B0</td><td>Extract byte [7:0]; sign extended</td></tr>
-<tr><td>B1</td><td>Extract byte [15:8]; sign extended</td></tr>
+<tr><th>Operator</th><th>Bits</th><th>Result for <code>0x8F21</code></th></tr>
+<tr><td><code>B0</code></td><td>[7:0]</td><td>33</td></tr>
+<tr><td><code>B1</code></td><td>[15:8]</td><td>−113</td></tr>
 </table>
 </section>
 <section class="sec"><h2 id="4-debugging">4. DEBUGGING</h2>

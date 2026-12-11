@@ -310,7 +310,7 @@ source create_project.tcl</code></pre>
 <p><img src="media/Documentation_images_camera_and_arty_connect.bmp" alt="Camera connected to Arty A7"></p>
 </section>
 <section class="sec"><h3 id="32-open-the-serial-port">3.2 Open the Serial Port</h3>
-<p>When running the ztachip MicroPython image, connect to the serial port provided through the Arty A7 USB interface.</p>
+<p>Both demos accept input through the Arty A7 USB serial port. For MicroPython, configure Enter to send only a carriage return (CR).</p>
 <p>Serial-port flow control must be disabled.</p>
 <p>For example:</p>
 <pre><code>sudo minicom -w -D /dev/ttyUSB1</code></pre>
@@ -350,17 +350,19 @@ sudo src/openocd \
 <p>Keep OpenOCD running while using GDB.</p>
 </section>
 <section class="sec"><h3 id="35-demo-preparation">3.5 Demo Preparation</h3>
-<p>The demo requires LLM model files to be available.</p>
-<p>A <strong>TFTP server</strong> must be running on the PC Ethernet interface connected to the Arty A7 board.</p>
-<p>Configure the PC Ethernet interface with the following IP address:</p>
-<pre><code>10.10.10.10</code></pre>
-<p>Copy the following two model files into the TFTP server&#x27;s download directory:</p>
+<p>The chatbot loads two ZUF files over Ethernet. On the host PC, start in the repository root with 64-bit Python 3.11 or later. Use a fresh output directory.</p>
+<pre><code>cd SW/apps/llm/models
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python generate_zuf.py --out-dir generated --embedding INT8 --fp16-subnormals off</code></pre>
+<p>The <a href="https://github.com/ztachip/ztachip/blob/master/SW/apps/llm/models/generate_zuf.py">generator</a> downloads a pinned revision of <code>HuggingFaceTB/SmolVLM2-256M-Video-Instruct</code> from Hugging Face. The defaults match the demo firmware. The text model uses INT8 token embeddings, and the generator sets FLOAT16 subnormals to zero in both models because the target FPU does not support them. See the <a href="https://github.com/ztachip/ztachip/blob/master/SW/apps/llm/models/README.md">model instructions</a> for Windows setup or a local checkpoint.</p>
+<p>Set the PC Ethernet interface connected to the board to <code>10.10.10.10</code>. Copy these files directly into the TFTP server&#x27;s root directory, preserving the filenames and case.</p>
 <ul>
-<li><a href="https://github.com/ztachip/ztachip/releases/download/AI_agents/SMOLLM2.ZUF">SMOLLM2.ZUF</a></li>
-<li><a href="https://github.com/ztachip/ztachip/releases/download/AI_agents/SMOLFC.ZUF">SMOLFC.ZUF</a></li>
+<li><code>generated/TEXT_ZTA.ZUF</code> contains the language model and tokenizer.</li>
+<li><code>generated/VISION_ZTA_Z.ZUF</code> contains the vision encoder and projector.</li>
 </ul>
-<p>These files contain quantized versions of the LLM models.</p>
-<p>See the <a href="https://github.com/ztachip/ztachip/blob/master/Documentation/QuantizeProcedure.md">Model Quantization Procedure</a> for instructions on creating the quantized models.</p>
+<p>Start the TFTP server on that interface and keep it running while the board downloads the models.</p>
 </section>
 <section class="sec"><h3 id="36-upload-the-software-image-with-gdb">3.6 Upload the Software Image with GDB</h3>
 <h4 id="361-bare-metal-mode">3.6.1 Bare-Metal Mode</h4>
@@ -388,11 +390,17 @@ monitor reset halt
 load</code></pre>
 </section>
 <section class="sec"><h3 id="38-run-the-program">3.8 Run the Program</h3>
-<p>After the program has been successfully loaded, run it from the GDB prompt:</p>
+<p>After GDB finishes loading the program, resume execution at the GDB prompt.</p>
 <pre><code>continue</code></pre>
-<p>If running in bare-metal mode, press any button to move between different vision/LLM demos.</p>
-<p>If running in MicroPython mode, at the serial console, hit CTRL+E, then paste one of the Python programs from this <a href="https://github.com/ztachip/ztachip/blob/master/micropython/examples">folder</a> and hit CTRL+D to run. Then hit any button to stop and return to the Python console.</p>
-<p>A demonstration showing how to run the demo is available in this <a href="https://www.youtube.com/watch?v=ng0nCEYE6fc&amp;t=499s">video</a>.</p>
+<ul>
+<li><strong>Bare metal</strong> starts in chatbot mode. Press a board button to cycle through the demos.</li>
+<li><strong>MicroPython</strong> starts at the serial console. Press <strong>Ctrl+E</strong>, paste <a href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/chatbot.py">chatbot.py</a>, then press <strong>Ctrl+D</strong> to run it. A board button returns you to the console.</li>
+</ul>
+<p>Wait for the models to download and the input cursor to appear on the display. For text-only chat, type a question in the serial terminal and press Enter.</p>
+<p>To ask about the camera image, enter <code>$IMAGE</code> on a line by itself. Wait for <code>Ask something about the image</code>, then enter a question such as <code>What do you see?</code></p>
+<p>The first question processes the image tokens. Later questions reuse the same image, but each starts without the previous questions and answers. Enter <code>$IMAGE</code> again to capture a new frame.</p>
+<p><strong>Any key cancels image processing or answer generation.</strong> Wait for the cursor before typing the next command.</p>
+<p><a href="https://www.youtube.com/watch?v=ng0nCEYE6fc&amp;t=499s">Demo video</a> · <a href="https://github.com/ztachip/ztachip/blob/master/micropython/examples">More MicroPython examples</a></p>
 </section>
 <section class="sec"><h3 id="39-benchmark">3.9 Benchmark</h3>
 <p>Small LLM inference performance on edge devices is largely constrained by <strong>memory bandwidth</strong>. In these scenarios, additional compute capability provides limited benefit when processing cores spend most of their time waiting for model data to be transferred from memory.</p>

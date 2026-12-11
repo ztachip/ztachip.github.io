@@ -191,7 +191,7 @@ body.nav-hidden .side { display:none; }
 <tr><td><a href="https://github.com/ztachip/ztachip/blob/master/HW/src/top/ddr_tx.vhd">ddr_tx</a></td><td>Handling DMA transfer from core&#x27;s internal memory to external DDR memory</td></tr>
 <tr><td><a href="https://github.com/ztachip/ztachip/blob/master/HW/src/pcore/core.vhd">core</a></td><td>This is the tensor arithmetic execution unit which is composed of an array of lightweight VLIW processors.</td></tr>
 <tr><td><a href="https://github.com/ztachip/ztachip/blob/master/HW/src/dp/dp_core.vhd">dp_core</a></td><td>This is the central tensor processor unit that coordinates all activities within ztachip including memory transfer and launching execution on the VLIW processor array.</td></tr>
-<tr><td><a href="https://github.com/ztachip/ztachip/blob/master/HW/src/fpu/fpu.vhd">fpu</a></td><td>Handling tensor floating point arithmetics (FLOAT32/BFLOAT) and aggregate arithmetics such as MAX,SUM,DOT-PRODUCT-SUM.</td></tr>
+<tr><td><a href="https://github.com/ztachip/ztachip/blob/master/HW/src/fpu/fpu.vhd">fpu</a></td><td>Performs floating-point arithmetic and reductions such as MAX, SUM and dot products.</td></tr>
 </table>
 </section>
 <section class="sec"><h3 id="13-functions">1.3 Functions</h3>
@@ -200,10 +200,7 @@ body.nav-hidden .side { display:none; }
 <p><a href="https://github.com/ztachip/ztachip/blob/master/HW/src/dp/dp_core.vhd">dp_core</a> receives tensor instructions from RISCV via axilite_* interface.</p>
 <p><a href="https://github.com/ztachip/ztachip/blob/master/HW/src/dp/dp_core.vhd">dp_core</a> then executes the tensor instructions by performing the following:</p>
 <ul>
-<li>Coordinating tensor data operations which transfer tensor data between <a href="https://github.com/ztachip/ztachip/blob/master/HW/src/top/sram_core.vhd">sram_core</a>,</li>
-</ul>
-<p><a href="https://github.com/ztachip/ztachip/blob/master/HW/src/pcore/core.vhd">core</a>&#x27;s internal memory and external DDR memory. Tensor data operations may also include other complex functions such as transpose, dimension resize, data-remap...</p>
-<ul>
+<li>Coordinating tensor data operations which transfer tensor data between <a href="https://github.com/ztachip/ztachip/blob/master/HW/src/top/sram_core.vhd">sram_core</a>, <a href="https://github.com/ztachip/ztachip/blob/master/HW/src/pcore/core.vhd">core</a>&#x27;s internal memory and external DDR memory. Tensor data operations may also include other complex functions such as transpose, dimension resize, data-remap...</li>
 <li>Dispatching tensor operator execution requests to <a href="https://github.com/ztachip/ztachip/blob/master/HW/src/pcore/core.vhd">core</a> which then in turn dispatch the execution to an array of VLIW processors.</li>
 <li>Dispatching tensor floating point and aggregate arithmetic executions to <a href="https://github.com/ztachip/ztachip/blob/master/HW/src/fpu/fpu.vhd">fpu</a></li>
 </ul>
@@ -235,16 +232,10 @@ body.nav-hidden .side { display:none; }
 <section class="sec"><h3 id="23-functions">2.3 Functions</h3>
 <p>This component is the main tensor processor of ztachip. It performs the following functions:</p>
 <ul>
-<li><a href="https://github.com/ztachip/ztachip/blob/master/HW/src/dp/dp_fetch.vhd">dp_fetch</a> receives tensor instructions from RISCV. Each tensor instruction are associated</li>
-</ul>
-<p>with a hardware thread. There are 2 hardware threads available. Hardware threads are useful to provide the ability to overlay the tensor operator execution phase of one thread with the data transfer phase of the other threads.</p>
-<ul>
+<li><a href="https://github.com/ztachip/ztachip/blob/master/HW/src/dp/dp_fetch.vhd">dp_fetch</a> receives tensor instructions from RISCV. Each tensor instruction are associated with a hardware thread. There are 2 hardware threads available. Hardware threads are useful to provide the ability to overlay the tensor operator execution phase of one thread with the data transfer phase of the other threads.</li>
 <li>Decodes the tensor instructions.</li>
 <li>Tensor instructions may be executed out-of-order but applications can enforce the order.</li>
-<li>Data operations are then processed by <a href="https://github.com/ztachip/ztachip/blob/master/HW/src/dp/dp_gen_core.vhd">dp_gen_core</a>,</li>
-</ul>
-<p><a href="https://github.com/ztachip/ztachip/blob/master/HW/src/dp/dp_source.vhd">dp_source</a> and <a href="https://github.com/ztachip/ztachip/blob/master/HW/src/dp/dp_sink.vhd">dp_sink</a>. There can be up to 2 data operations executing at the same time. For example, data transfer from the <a href="https://github.com/ztachip/ztachip/blob/master/HW/src/pcore/core.vhd">core</a>&#x27;s internal memory to DDR external memory can occur at the same time as data transfer from the scratch-pad to <a href="https://github.com/ztachip/ztachip/blob/master/HW/src/pcore/core.vhd">core</a>&#x27;s internal memory.</p>
-<ul>
+<li>Data operations are then processed by <a href="https://github.com/ztachip/ztachip/blob/master/HW/src/dp/dp_gen_core.vhd">dp_gen_core</a>, <a href="https://github.com/ztachip/ztachip/blob/master/HW/src/dp/dp_source.vhd">dp_source</a> and <a href="https://github.com/ztachip/ztachip/blob/master/HW/src/dp/dp_sink.vhd">dp_sink</a>. There can be up to 2 data operations executing at the same time. For example, data transfer from the <a href="https://github.com/ztachip/ztachip/blob/master/HW/src/pcore/core.vhd">core</a>&#x27;s internal memory to DDR external memory can occur at the same time as data transfer from the scratch-pad to <a href="https://github.com/ztachip/ztachip/blob/master/HW/src/pcore/core.vhd">core</a>&#x27;s internal memory.</li>
 <li>Tensor operator execution is forwarded to <a href="https://github.com/ztachip/ztachip/blob/master/HW/src/pcore/core.vhd">core</a> via interface signal task*</li>
 <li>Before tensor operator execution can be issued, all memory transfer with <a href="https://github.com/ztachip/ztachip/blob/master/HW/src/pcore/core.vhd">core</a>&#x27;s internal memory must be completed. Since there is a separate <a href="https://github.com/ztachip/ztachip/blob/master/HW/src/pcore/core.vhd">core</a>&#x27;s internal memory for each hardware thread, for example, memory transfer to <a href="https://github.com/ztachip/ztachip/blob/master/HW/src/pcore/core.vhd">core</a>&#x27;s internal memory belonging to thread#1 can still be running at the same time while <a href="https://github.com/ztachip/ztachip/blob/master/HW/src/pcore/core.vhd">core</a> is busy performing tensor operator execution but on thread#2.</li>
 </ul>
@@ -273,18 +264,8 @@ body.nav-hidden .side { display:none; }
 </table>
 </section>
 <section class="sec"><h3 id="33-functions">3.3 Functions</h3>
-<p>FPU supports floating point arithmetic with different precision below</p>
-<ul>
-<li>FP32: Many transformer intermediate calculations should stay in FP32</li>
-<li>BFLOAT: Transformer activations are normally stored in BFLOAT</li>
-</ul>
-<p>Aggregate functions are also better supported by FPU. Aggregate functions are inherently serial operations and better supported with FPU&#x27;s data flow architecture instead. The following aggregate functions are supported</p>
-<ul>
-<li>MAX</li>
-<li>SUM</li>
-<li>DOT-PRODUCT-SUM</li>
-</ul>
-<p>FPU operates in vector mode. FPU input/output are vectors of float numbers. FPU vector width is configured in <a href="https://github.com/ztachip/ztachip/blob/master/HW/src/config.vhd">config.vhd</a> as fpu_gen_max_c.</p>
+<p>The FPU accepts FP32, FLOAT16 and BFLOAT16 inputs. It also converts signed INT16 and INT32 inputs for floating-point arithmetic. For example, the LLM kernels scale INT32 dot products from the PCOREs.</p>
+<p>The FPU supports MAX, SUM and dot-product reductions. The vector width is <code>2^FPU_VECTOR_LOG2_WIDTH</code> lanes, configured in <a href="https://github.com/ztachip/ztachip/blob/master/HW/src/config.vhd">config.vhd</a>.</p>
 <p>FPU execution is fully pipelined. For example, for the all important FMA operations found in LLM attention stage, it can execute up to 2*fpu_gen_max_c float operations (FMA=1ADD+1MUL) per clock cycle.</p>
 <p>Data fetching is streamed to FPU from SRAM. Data fetching are overlapped with execution, therefore adding no delay to FPU execution.</p>
 <p>FPU operates from SRAM memory space only</p>
@@ -320,9 +301,8 @@ body.nav-hidden .side { display:none; }
 <li>This component is responsible for all tensor operator execution tasks.</li>
 <li>It is composed of an array of <a href="https://github.com/ztachip/ztachip/blob/master/HW/src/pcore/pcore.vhd">pcores</a>. And each pcore is a VLIW vector processor.</li>
 <li>Requests for tensor operator execution are coming from <a href="https://github.com/ztachip/ztachip/blob/master/HW/src/dp/dp_core.vhd">dp_core</a> via task* interface signal.</li>
-<li>The component <a href="https://github.com/ztachip/ztachip/blob/master/HW/src/pcore/instr.vhd">instr</a> is controlling the execution of all pcore&#x27;s VLIW processors.</li>
+<li>The component <a href="https://github.com/ztachip/ztachip/blob/master/HW/src/pcore/instr.vhd">instr</a> is controlling the execution of all pcore&#x27;s VLIW processors. VLIW processors are very lightweight processors that are mostly just ALU with memory running in lock-step mode with each other.</li>
 </ul>
-<p>VLIW processors are very lightweight processors that are mostly just ALU with memory running in lock-step mode with each other.</p>
 </section>
 <section class="sec"><h2 id="5-ztachipcorestream">5. ztachip.core.stream</h2>
 <p><img src="media/Documentation_images_hw_stream.png" alt="hw_stream"></p>
@@ -371,9 +351,8 @@ body.nav-hidden .side { display:none; }
 <li>Performing integer calculations on <a href="https://github.com/ztachip/ztachip/blob/master/HW/src/ialu/ialu.vhd">ialu</a>.</li>
 <li>Perform vector calculation on the bank of <a href="https://github.com/ztachip/ztachip/blob/master/HW/src/alu/alu.vhd">alu</a>.</li>
 <li><a href="https://github.com/ztachip/ztachip/blob/master/HW/src/alu/alu.vhd">alu</a> may produce results as 32-bit accumulator, save these values to <a href="https://github.com/ztachip/ztachip/blob/master/HW/src/pcore/xregister_file.vhd">xregister_file</a>.</li>
-<li><a href="https://github.com/ztachip/ztachip/blob/master/HW/src/alu/alu.vhd">alu</a> may produce results as 12-bit word vector. Save these results back to</li>
+<li><a href="https://github.com/ztachip/ztachip/blob/master/HW/src/alu/alu.vhd">alu</a> may produce results as 12-bit word vector. Save these results back to <a href="https://github.com/ztachip/ztachip/blob/master/HW/src/pcore/register_bank.vhd">register_bank</a>.</li>
 </ul>
-<p><a href="https://github.com/ztachip/ztachip/blob/master/HW/src/pcore/register_bank.vhd">register_bank</a>.</p>
 <p>Since all the functions above are simultaneously performed in one single VLIW instruction, the instruction pipeline is as long as 14 clocks. However, with hardware multi-threading execution, each stage of the execution pipeline is occupied by different threads. Therefore we have an effective execution rate of one VLIW instruction per clock per pcore.</p>
 <p>For example, the code below is compiled into one single VLIW instruction. All data operations and arithmetic calculation together take just one clock of execution and also without any memory stall cycles. This same code using traditional RISCV instructions would take up to 10 RISCV instructions that may also incur memory stall cycles in addition.</p>
 <pre><code>z[i++] = x[i+2]+y[i+3];</code></pre>
@@ -424,9 +403,8 @@ body.nav-hidden .side { display:none; }
 <ul>
 <li>operation on <a href="https://github.com/ztachip/ztachip/blob/master/HW/src/alu/alu.vhd">pcore.alu</a>: To perform math operations on vector data</li>
 <li>operation on <a href="https://github.com/ztachip/ztachip/blob/master/HW/src/ialu/ialu.vhd">pcore.ialu</a>: To perform simple scalar integer operation.</li>
-<li>branching operation. But this is performed by master processor <a href="https://github.com/ztachip/ztachip/blob/master/HW/src/pcore/instr.vhd">core.instr</a> since</li>
+<li>branching operation. But this is performed by master processor <a href="https://github.com/ztachip/ztachip/blob/master/HW/src/pcore/instr.vhd">core.instr</a> since all VLIW processors are running in lockstep therefore sharing the same branching operation. ztachip currently does not support yet thread branching/divergence as commonly implemented in GPU, therefore all threads must have the same branching condition. However you can still perform the equivalent of branching with conditional execution using VMASK register as described in next section. Most AI/Vision processing tasks however are mostly predictable computing with minimum or no branching.</li>
 </ul>
-<p>all VLIW processors are running in lockstep therefore sharing the same branching operation. ztachip currently does not support yet thread branching/divergence as commonly implemented in GPU, therefore all threads must have the same branching condition. However you can still perform the equivalent of branching with conditional execution using VMASK register as described in next section. Most AI/Vision processing tasks however are mostly predictable computing with minimum or no branching.</p>
 <p>VLIW instructions are 128 bit long and have the following format</p>
 <pre><code>MU                 -- pcore.alu instruction
    oc         5    -- opcode

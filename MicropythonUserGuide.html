@@ -137,7 +137,7 @@ body.nav-hidden .side { display:none; }
 <li><a href="#11-tensor-objects">1.1 Tensor objects</a></li>
 <li><a href="#12-graphnode-objects">1.2 GraphNode objects</a></li>
 <ul>
-<li><a href="#121-graphnodecopyandtransforminputoutputcolorformatrowcol">1.2.1 GraphNodeCopyAndTransform</a></li>
+<li><a href="#121-graphnodecopyandtransform">1.2.1 GraphNodeCopyAndTransform</a></li>
 <li><a href="#122-graphnodecannyinputoutput">1.2.2 GraphNodeCanny</a></li>
 <li><a href="#123-graphnodegaussianinputoutput">1.2.3 GraphNodeGaussian</a></li>
 <li><a href="#124-graphnodeharrisinput">1.2.4 GraphNodeHarris</a></li>
@@ -145,6 +145,8 @@ body.nav-hidden .side { display:none; }
 <li><a href="#126-graphnoderesizewidthheight">1.2.6 GraphNodeResize</a></li>
 <li><a href="#127-graphnodeimageclassifierinput">1.2.7 GraphNodeImageClassifier</a></li>
 <li><a href="#128-graphnodeobjectdetectioninput">1.2.8 GraphNodeObjectDetection</a></li>
+<li><a href="#129-graphnodellm">1.2.9 GraphNodeLLM</a></li>
+<li><a href="#1210-graphnodevisionencoder">1.2.10 GraphNodeVisionEncoder</a></li>
 </ul>
 </ul>
 <li><a href="#2-graph-object">2. Graph object</a></li>
@@ -152,6 +154,7 @@ body.nav-hidden .side { display:none; }
 <li><a href="#21-graphrun">2.1 Graph.Run</a></li>
 <li><a href="#22-graphrunwithtimeouttimeout_in_ms">2.2 Graph.RunWithTimeout</a></li>
 <li><a href="#23-graphisbusy">2.3 Graph.IsBusy</a></li>
+<li><a href="#24-graphabort">2.4 Graph.Abort</a></li>
 </ul>
 <li><a href="#3-drawing-functions">3. Drawing functions</a></li>
 <ul>
@@ -194,8 +197,9 @@ body.nav-hidden .side { display:none; }
 </ul>
 </section>
 <section class="sec"><h3 id="12-graphnode-objects">1.2 GraphNode objects</h3>
-<h4 id="121-graphnodecopyandtransforminputoutputcolorformatrowcol">1.2.1 GraphNodeCopyAndTransform(input,output,color,format,[row,col])</h4>
-<p>This GraphNode performs data copy from input tensor to output tensor. Perform some color and format conversion if required.</p>
+<a id="121-graphnodecopyandtransforminputoutputcolorformatrowcol"></a>
+<h4 id="121-graphnodecopyandtransform">1.2.1 GraphNodeCopyAndTransform</h4>
+<p><code>zta.GraphNodeCopyAndTransform(input, output, color, format, dtype)</code> copies and converts a tensor. Append either <code>row, col</code> for display placement or eight region arguments as in the <a href="#1210-graphnodevisionencoder">vision encoder example</a>.</p>
 <p>Parameters:</p>
 <table>
 <tr><th>Name</th><th>Description</th></tr>
@@ -203,7 +207,10 @@ body.nav-hidden .side { display:none; }
 <tr><td>output</td><td>output tensor from this GraphNode</td></tr>
 <tr><td>color</td><td>color of the resulted output tensor<br>zta.MONO1: Single channel monochrome<br>zta.MONO3: 3-channel monochrome where R,G,B channels have same value.<br>zta.COLOR: 3-channel RGB color.</td></tr>
 <tr><td>format</td><td>Format of the resulted output tensor<br>zta.PLANAR: channels are separated as RRR....GGG....BBB....<br>zta.INTERLEAVED: channels are separated as RGBRGBRGB....</td></tr>
-<tr><td>row,col</td><td>Apply when output tensor is DisplayTensor. Specify where on the display to copy the tensor to. If not specified then [0,0] is assumed.</td></tr>
+<tr><td>dtype</td><td>Output element type, for example <code>zta.UINT8</code> or <code>zta.INT8</code>.</td></tr>
+<tr><td>row, col</td><td>Display position, defaulting to (0, 0).</td></tr>
+<tr><td>clip_x, clip_y, clip_w, clip_h</td><td>Source rectangle in pixels.</td></tr>
+<tr><td>dst_x, dst_y, dst_w, dst_h</td><td>Destination origin and output dimensions in pixels.</td></tr>
 </table>
 <h4 id="122-graphnodecannyinputoutput">1.2.2 GraphNodeCanny(input,output)</h4>
 <p>This graphNode performs Canny edge detection algorithm.</p>
@@ -263,24 +270,73 @@ body.nav-hidden .side { display:none; }
 <tr><th>Name</th><th>Description</th></tr>
 <tr><td>input</td><td>Input tensor. This node expects input to have color=zta.COLOR and format=zta.PLANAR and image size=300x300</td></tr>
 </table>
+<h4 id="129-graphnodellm">1.2.9 GraphNodeLLM</h4>
+<p><code>zta.GraphNodeLLM(modelFile, systemPrompt, temperature, top_p, min_p, top_k, maxTokenResponse)</code> loads the text model and queues the system prompt. Pass all seven arguments in order. A temperature of zero selects greedy decoding and ignores the three sampling filters. This example limits each reply to 40 tokens.</p>
+<pre><code>import zta
+
+system = &quot;You are a helpful assistant&quot;
+llm = zta.GraphNodeLLM(&quot;TEXT_ZTA.ZUF&quot;, system, 0.0, 0.0, 0.0, 0, 40)
+chat = zta.Graph(llm)
+
+def ask(question):
+    llm.UserPrompt(question)
+    while True:
+        chat.RunWithTimeout(40)
+        print(llm.Response(), end=&quot;&quot;)
+        if not chat.IsBusy():
+            break
+    print()
+    llm.Clear()</code></pre>
+<p>Call <code>ask(&quot;What is a neural network?&quot;)</code> for text chat. Prompts run in submission order when the graph executes. Only a user prompt requests an answer.</p>
+<table>
+<tr><th>Method</th><th>Effect</th></tr>
+<tr><td><code>SystemPrompt(text)</code></td><td>Queue the initial instructions on an empty context. Call once after <code>Reset()</code>.</td></tr>
+<tr><td><code>VisionPrompt(tokens)</code></td><td>Place one image after the system prompt, replacing the previous image and dialogue. Keep the tensor alive and unchanged through the first answer.</td></tr>
+<tr><td><code>UserPrompt(text)</code></td><td>Queue a question after the pending system and image prompts. No separate graph run is needed between prompts.</td></tr>
+<tr><td><code>Response()</code></td><td>Return and remove the text generated since the last read. Read once more after the final execution slice before clearing.</td></tr>
+<tr><td><code>Clear()</code></td><td>Discard queued requests, unprocessed input, unread output and dialogue. Rewind the key/value (KV) cache to the completed system and image tokens. Keep working memory allocated.</td></tr>
+<tr><td><code>Reset()</code></td><td>Also discard the entire KV cache and release working memory. The weights and tokenizer stay loaded.</td></tr>
+</table>
+<h4 id="1210-graphnodevisionencoder">1.2.10 GraphNodeVisionEncoder</h4>
+<p><code>zta.GraphNodeVisionEncoder(modelFile, image, tokens)</code> converts a planar RGB INT8 image of shape <code>[3, 512, 512]</code> to <code>[64, 576]</code> FP32 image embeddings. Use separate input and output tensors. Each input channel uses <code>max(-127, pixel - 128)</code> for an unsigned 8-bit pixel. The copy node below centers the 512 × 512 region on the 640 × 480 camera frame.</p>
+<pre><code>camera = zta.TensorCamera()
+image = zta.Tensor()
+tokens = zta.Tensor()
+copy = zta.GraphNodeCopyAndTransform(camera, image, zta.COLOR, zta.PLANAR,
+                                     zta.INT8, 64, -16, 512, 512, 0, 0, 512, 512)
+encoder = zta.GraphNodeVisionEncoder(&quot;VISION_ZTA_Z.ZUF&quot;, image, tokens)
+vision = zta.Graph(copy, encoder)
+
+# Run once per new image, using llm and ask() from the previous section.
+llm.Reset()
+while not zta.CameraCapture():
+    pass
+vision.Run()
+encoder.Reset()
+llm.SystemPrompt(system)
+llm.VisionPrompt(tokens)
+ask(&quot;What do you see?&quot;)
+ask(&quot;What colors do you see?&quot;)</code></pre>
+<p>The two graphs take turns using working memory. <code>encoder.Reset()</code> releases the encoder workspace and keeps its weights and output tensor. The first question processes the image tokens. Later calls to <code>ask()</code> reuse their cached state. See <a href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/chatbot.py">chatbot.py</a> for camera capture with interruptible execution.</p>
 </section>
 <section class="sec"><h2 id="2-graph-object">2. Graph object</h2>
-<p>Graph is constructed from a list of GraphNodes objects described earlier.</p>
-<p>Graph execution is performed with the following functions:</p>
+<p>Pass nodes to <code>zta.Graph(...)</code> in execution order.</p>
 </section>
 <section class="sec"><h3 id="21-graphrun">2.1 Graph.Run()</h3>
-<p>To execute the graph until completion.</p>
+<p>Run the graph to completion before returning.</p>
 </section>
 <section class="sec"><h3 id="22-graphrunwithtimeouttimeout_in_ms">2.2 Graph.RunWithTimeout(timeout_in_ms)</h3>
-<p>To execute the graph but only up to a time limit.</p>
-<p>Parameters:</p>
-<table>
-<tr><th>Name</th><th>Description</th></tr>
-<tr><td>timeout_in_ms</td><td>Time limit in milliseconds.</td></tr>
-</table>
+<p>Start or resume the graph for one time slice. The timeout is a cooperative budget in milliseconds. A running operation may take longer.</p>
 </section>
 <section class="sec"><h3 id="23-graphisbusy">2.3 Graph.IsBusy()</h3>
-<p>To check if graph is still busy running. Normally used in conjunction with RunWithTimeout.</p>
+<p>Return <code>True</code> while execution is incomplete. Call <code>RunWithTimeout()</code> again to continue, as in <a href="#129-graphnodellm">ask()</a>.</p>
+</section>
+<section class="sec"><h3 id="24-graphabort">2.4 Graph.Abort()</h3>
+<p><code>graph.Abort()</code> calls <code>Graph::Abort()</code>. It waits for hardware requests already submitted, skips the remaining steps and returns the graph to idle. The next run starts at the first node. Nodes retain their own state and memory.</p>
+<ul>
+<li>To cancel a reply, call <code>chat.Abort()</code> followed by <code>llm.Clear()</code>. Resubmit any system or image prompt interrupted before its tokens were cached.</li>
+<li>To cancel image encoding, call <code>vision.Abort()</code> followed by <code>encoder.Reset()</code>. Discard the unfinished output. If the decoder was reset, call <code>llm.SystemPrompt(system)</code> before resuming text chat.</li>
+</ul>
 </section>
 <section class="sec"><h2 id="3-drawing-functions">3. Drawing functions</h2>
 <p>Drawing is done on a canvas work area defined by TensorDisplay and not directly to the display.</p>
