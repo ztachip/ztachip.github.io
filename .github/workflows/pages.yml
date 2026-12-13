@@ -39,6 +39,10 @@ jobs:
       - name: '📄 Configure Pages'
         uses: actions/configure-pages@v5
 
+      # Keep both URLs public without checking out two case-only filenames.
+      - name: Add legacy overview redirect
+        run: cp .github/redirects/overview.html overview.html
+
       - name: '📦 Upload site'
         uses: actions/upload-pages-artifact@v3
         with:
