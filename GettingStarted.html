@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Getting Started: Running a Vision/AI Demo on Artix-7 FPGA</title>
+<title>Getting Started with ztachip on an FPGA or PC</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%2222%22%20y%3D%222%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%2242%22%20y%3D%222%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%222%22%20y%3D%2222%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%232fd3c0%22/%3E%3Crect%20x%3D%2242%22%20y%3D%2222%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%222%22%20y%3D%2242%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2242%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%2242%22%20y%3D%2242%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3C/svg%3E">
 <style>
 :root { color-scheme: light; }
@@ -129,7 +129,7 @@ body.nav-hidden .side { display:none; }
 </head>
 <body>
 <div class="layout"><div class="side">
-<div class="plate">Getting Started: Running a Vision/AI Demo on Artix-7 FPGA</div>
+<div class="plate">Getting Started with ztachip on an FPGA or PC</div>
 <b>Contents</b>
 <ul>
 <li><a href="#1-software-build-procedure">1. Software Build Procedure</a></li>
@@ -171,20 +171,45 @@ body.nav-hidden .side { display:none; }
 <li><a href="#392-conclusion">3.9.2 Conclusion</a></li>
 </ul>
 </ul>
-<li><a href="#4-porting-ztachip-to-other-fpgas-asics-and-socs">4. Porting ztachip to Other FPGAs, ASICs, and SoCs</a></li>
+<li><a href="#4-running-ztachip-in-pc-simulation-mode">4. Running ztachip in PC Simulation Mode</a></li>
 <ul>
-<li><a href="#41-porting-the-hardware-stack">4.1 Porting the Hardware Stack</a></li>
-<li><a href="#42-porting-the-software-stack">4.2 Porting the Software Stack</a></li>
-</ul>
-<li><a href="#5-running-ztachip-in-simulation">5. Running ztachip in Simulation</a></li>
+<li><a href="#41-pc-requirements-and-setup">4.1 PC Requirements and Setup</a></li>
 <ul>
-<li><a href="#51-build-the-simulation-image">5.1 Build the Simulation Image</a></li>
-<li><a href="#52-compile-and-run-the-rtl">5.2 Compile and Run the RTL</a></li>
+<li><a href="#411-windows-setup">4.1.1 Windows Setup</a></li>
+<li><a href="#412-linux-setup">4.1.2 Linux Setup</a></li>
+<li><a href="#413-get-the-source-code">4.1.3 Get the Source Code</a></li>
+</ul>
+<li><a href="#42-generate-the-pc-zuf-files">4.2 Generate the PC ZUF Files</a></li>
+<ul>
+<li><a href="#421-windows-powershell">4.2.1 Windows PowerShell</a></li>
+<li><a href="#422-linux-shell">4.2.2 Linux Shell</a></li>
+<li><a href="#423-verify-the-export">4.2.3 Verify the Export</a></li>
+</ul>
+<li><a href="#43-create-and-build-the-windows-project">4.3 Create and Build the Windows Project</a></li>
+<li><a href="#44-create-and-build-the-linux-project">4.4 Create and Build the Linux Project</a></li>
+<li><a href="#45-build-and-debug-with-vs-code">4.5 Build and Debug with VS Code</a></li>
+<li><a href="#46-test-the-chatbot">4.6 Test the Chatbot</a></li>
+<ul>
+<li><a href="#461-use-another-image-or-model-directory">4.6.1 Use Another Image or Model Directory</a></li>
+</ul>
+<li><a href="#47-troubleshooting-pc-simulation">4.7 Troubleshooting PC Simulation</a></li>
+</ul>
+<li><a href="#5-porting-ztachip-to-other-fpgas-asics-and-socs">5. Porting ztachip to Other FPGAs, ASICs, and SoCs</a></li>
+<ul>
+<li><a href="#51-porting-the-hardware-stack">5.1 Porting the Hardware Stack</a></li>
+<li><a href="#52-porting-the-software-stack">5.2 Porting the Software Stack</a></li>
+</ul>
+<li><a href="#6-running-ztachip-in-rtl-simulation">6. Running ztachip in RTL Simulation</a></li>
+<ul>
+<li><a href="#61-build-the-simulation-image">6.1 Build the Simulation Image</a></li>
+<li><a href="#62-compile-and-run-the-rtl">6.2 Compile and Run the RTL</a></li>
 </ul>
 </ul>
-</div><div class="main"><div class="navbar"><button class="navbtn navtoggle" onclick="navToggle()" title="Show or hide the contents" aria-label="Contents"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="2" rx="1"/><rect x="1" y="5" width="14" height="2" rx="1"/><rect x="1" y="9" width="14" height="2" rx="1"/><rect x="1" y="13" width="14" height="2" rx="1"/></svg></button><a class="navbtn" href="index.html" title="Home" aria-label="Home"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2 0.7 7.6h1.9V14.6h4V10.4h2.8v4.2h4V7.6h1.9z"/></svg></a><span class="gap"></span><button class="navbtn" id="secprev" onclick="secStep(-1)" title="Previous section" aria-label="Previous section"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.4 14.1 9.5 12.7 10.9 8 6.2 3.3 10.9 1.9 9.5z"/></svg></button><button class="navbtn" id="secnext" onclick="secStep(1)" title="Next section" aria-label="Next section"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12.6 1.9 6.5 3.3 5.1 8 9.8 12.7 5.1 14.1 6.5z"/></svg></button></div><section class="sec on"><h1 id="getting-started-running-a-visionai-demo-on-artix-7-fpga">Getting Started: Running a Vision/AI Demo on Artix-7 FPGA</h1>
-<p>This guide walks through everything needed to see ztachip running: building the software, building the FPGA image, and loading and running the vision and AI demos on a Digilent Arty A7 board, together with the benchmark results measured on that board.</p>
-<p>The Arty A7 is only the reference platform. The last two chapters cover the two other ways to run ztachip: <strong>porting it to another FPGA, ASIC or SoC</strong>, and <strong>running it in simulation</strong>, which needs no hardware at all.</p>
+</div><div class="main"><div class="navbar"><button class="navbtn navtoggle" onclick="navToggle()" title="Show or hide the contents" aria-label="Contents"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="2" rx="1"/><rect x="1" y="5" width="14" height="2" rx="1"/><rect x="1" y="9" width="14" height="2" rx="1"/><rect x="1" y="13" width="14" height="2" rx="1"/></svg></button><a class="navbtn" href="index.html" title="Home" aria-label="Home"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2 0.7 7.6h1.9V14.6h4V10.4h2.8v4.2h4V7.6h1.9z"/></svg></a><span class="gap"></span><button class="navbtn" id="secprev" onclick="secStep(-1)" title="Previous section" aria-label="Previous section"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.4 14.1 9.5 12.7 10.9 8 6.2 3.3 10.9 1.9 9.5z"/></svg></button><button class="navbtn" id="secnext" onclick="secStep(1)" title="Next section" aria-label="Next section"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12.6 1.9 6.5 3.3 5.1 8 9.8 12.7 5.1 14.1 6.5z"/></svg></button></div><section class="sec on"><h1 id="getting-started-with-ztachip-on-an-fpga-or-pc">Getting Started with ztachip on an FPGA or PC</h1>
+<a id="getting-started-running-a-visionai-demo-on-artix-7-fpga"></a>
+<p>Use Sections 1–3 to build and run the vision and AI demos on a Digilent Arty A7 board and review the benchmark results.</p>
+<p><strong>Running on a PC?</strong> Go directly to <a href="#4-running-ztachip-in-pc-simulation-mode">Section 4</a> to build the chatbot on Windows or Linux, generate its ZUF models and ask questions about a local image.</p>
+<p><a href="#5-porting-ztachip-to-other-fpgas-asics-and-socs">Section 5</a> covers porting ztachip to another FPGA, ASIC or SoC. <a href="#6-running-ztachip-in-rtl-simulation">Section 6</a> describes how to simulate the hardware design.</p>
 <h2 id="1-software-build-procedure">1. Software Build Procedure</h2>
 <h3 id="11-prerequisites-ubuntu">1.1 Prerequisites (Ubuntu)</h3>
 <p>Install the required Ubuntu packages:</p>
@@ -430,11 +455,144 @@ load</code></pre>
 </ul>
 <p>This efficiency is particularly important for low-cost and resource-constrained edge AI platforms, where memory bandwidth and power are often more limited than compute capability.</p>
 </section>
-<section class="sec"><h2 id="4-porting-ztachip-to-other-fpgas-asics-and-socs">4. Porting ztachip to Other FPGAs, ASICs, and SoCs</h2>
+<section class="sec"><h2 id="4-running-ztachip-in-pc-simulation-mode">4. Running ztachip in PC Simulation Mode</h2>
+<p>Run the ztachip vision-language chatbot on a Windows or Linux PC. <strong>You can start here and skip Sections 1–3.</strong> The chatbot runs on the CPU and reads a local photo. You do not need an FPGA, GPU, camera, RISC-V toolchain, Vivado, OpenOCD or TFTP server.</p>
+<p>The project in <code>SW/sim_pc/vlm</code> runs the same vision encoder and language model graph nodes as the board. CMake sets <code>ZTA_SIM=1</code> and selects the CPU reference kernels. Use this mode to test the application and step through the C++ code. Its timing reflects the host CPU. For hardware simulation, see <a href="#6-running-ztachip-in-rtl-simulation">Section 6</a>.</p>
+<p>For the first run, <a href="#41-pc-requirements-and-setup">install the tools and get the source</a>, <a href="#42-generate-the-pc-zuf-files">generate the PC models</a>, then follow the <a href="#43-create-and-build-the-windows-project">Windows</a> or <a href="#44-create-and-build-the-linux-project">Linux</a> instructions. Both builds use the same <a href="#46-test-the-chatbot">chatbot commands</a>.</p>
+</section>
+<section class="sec"><h3 id="41-pc-requirements-and-setup">4.1 PC Requirements and Setup</h3>
+<p>Use a 64-bit PC. For the supplied SmolVLM2-256M example, a practical starting point is <strong>8 GB of RAM and 4 GB of free disk space</strong> after installing the development tools. The first export downloads about 1 GB of model data and writes about 227 MB of ZUF files. Once the files are available, inference runs locally without an Internet connection.</p>
+<table>
+<tr><th>Component</th><th>Windows x64</th><th>Linux x86-64</th></tr>
+<tr><td>C++17 compiler and build tools</td><td>Visual Studio 2022, MSVC v143 x64/x86 tools and Windows SDK</td><td>GCC with G++ and GNU Make</td></tr>
+<tr><td>Project generator</td><td>CMake 3.21 or later on PATH</td><td>CMake 3.21 or later on PATH</td></tr>
+<tr><td>Model generation only</td><td>64-bit Python 3.12 with the <code>py</code> launcher, pip and venv</td><td>64-bit Python 3.11 or later with pip and venv, preferably 3.12</td></tr>
+<tr><td>Optional tools</td><td>Git for cloning, VS Code for editing and debugging</td><td>Git for cloning, VS Code and GDB for debugging</td></tr>
+</table>
+<h4 id="411-windows-setup">4.1.1 Windows Setup</h4>
+<p>Install <a href="https://visualstudio.microsoft.com/vs/older-downloads/">Visual Studio 2022</a>. In Visual Studio Installer, select <strong>Modify</strong> and enable <a href="https://learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation?view=msvc-170">Desktop development with C++</a>. Include MSVC v143, a Windows SDK and <strong>C++ CMake tools for Windows</strong>. You can also install <a href="https://cmake.org/download/">CMake</a> separately and add it to PATH.</p>
+<p>To generate the models, install <a href="https://www.python.org/downloads/windows/">Python for Windows</a> with the 64-bit Python 3.12 runtime and the <code>py</code> launcher. If you use the Python install manager, run <code>pymanager install 3.12</code>. Install <a href="https://git-scm.com/downloads/win">Git for Windows</a> if you plan to clone the repository. Open <strong>Developer PowerShell for VS 2022</strong> from the Start menu and check the tools. Skip the Python check if you already have the PC ZUF files.</p>
+<pre><code>Get-Command cl.exe
+cmake --version
+py -3.12 --version</code></pre>
+<h4 id="412-linux-setup">4.1.2 Linux Setup</h4>
+<p>On Ubuntu 24.04, install the following packages. On another distribution, install the equivalent packages and check the versions against the table above.</p>
+<pre><code>sudo apt update
+sudo apt install git build-essential cmake python3 python3-venv python3-pip
+g++ --version
+cmake --version
+python3 --version</code></pre>
+<p>For VS Code debugging on Ubuntu, also run <code>sudo apt install gdb</code>. If your distribution supplies an older CMake, install <a href="https://cmake.org/download/">CMake 3.21 or later</a> and check that <code>cmake --version</code> finds it.</p>
+<h4 id="413-get-the-source-code">4.1.3 Get the Source Code</h4>
+<p>If you already have ztachip, open a terminal at the repository root, the directory containing <code>SW</code> and <code>HW</code>. Otherwise, run these commands in PowerShell or a Linux shell.</p>
+<pre><code>git clone https://github.com/ztachip/ztachip.git
+cd ztachip</code></pre>
+<p>Check that your checkout contains <code>SW/sim_pc/vlm/CMakePresets.json</code> and that <code>SW/apps/llm/models/generate_zuf.py</code> supports <code>--target sim_pc</code>. If you received the PC simulator as a separate update, apply it at the repository root before continuing.</p>
+</section>
+<section class="sec"><h3 id="42-generate-the-pc-zuf-files">4.2 Generate the PC ZUF Files</h3>
+<p>The chatbot loads <strong>both</strong> the text and vision models at startup, even for a text-only question. If you already have the two PC files listed below, reuse them and skip the export. Rebuilding the C++ program does not require regenerating the models.</p>
+<p>Use <strong><code>--target sim_pc</code></strong> on Windows and Linux. The <a href="https://github.com/ztachip/ztachip/blob/master/SW/apps/llm/models/generate_zuf.py">generator</a> keeps the matrix weights and scales in row-major order for the reference kernels. Section 3.5 generates packed weights for the FPGA. Renaming those files will not convert them.</p>
+<p>Run <strong>one</strong> of the following blocks from the repository root. The commands create an isolated Python environment and use its interpreter directly, so no activation step is needed. The first export downloads the pinned <code>HuggingFaceTB/SmolVLM2-256M-Video-Instruct</code> checkpoint from Hugging Face.</p>
+<p>If you already downloaded the checkpoint, append <code>--checkpoint &quot;PATH_TO_CHECKPOINT&quot;</code> to the <code>generate_zuf.py</code> command. Supply the directory containing the model weights and JSON files. See the <a href="https://github.com/ztachip/ztachip/blob/master/SW/apps/llm/models/README.md">model generator instructions</a> for the required filenames.</p>
+<h4 id="421-windows-powershell">4.2.1 Windows PowerShell</h4>
+<pre><code>Push-Location SW\apps\llm\models
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe generate_zuf.py --target sim_pc --out-dir generated_pc --verify-known
+Pop-Location</code></pre>
+<h4 id="422-linux-shell">4.2.2 Linux Shell</h4>
+<pre><code>cd SW/apps/llm/models
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python generate_zuf.py --target sim_pc --out-dir generated_pc --verify-known
+cd ../../../..</code></pre>
+<h4 id="423-verify-the-export">4.2.3 Verify the Export</h4>
+<p>Keep the defaults for INT8 token embeddings and disabled FP16 subnormals. With <code>--verify-known</code>, the generator checks the SHA-256 digest of each output against the expected PC model. Wait for <code>Completed. Report:</code> and check <code>SW/apps/llm/models/generated_pc/</code>.</p>
+<table>
+<tr><th>File</th><th>Purpose</th></tr>
+<tr><td><code>VISION_SIM_PC.ZUF</code></td><td>Vision encoder and projector, 105,502,337 bytes</td></tr>
+<tr><td><code>TEXT_SIM_PC.ZUF</code></td><td>Language model, token embeddings and tokenizer, 121,099,489 bytes</td></tr>
+<tr><td><code>build_report.json</code></td><td>Export settings, file hashes and verification results</td></tr>
+</table>
+<p>The report should show <code>&quot;target&quot;: &quot;sim_pc&quot;</code> and <code>&quot;requested_comparisons_passed&quot;: true</code>. Generate the files once and reuse them on both operating systems. Keep them in the directory above or pass their directory when launching the chatbot.</p>
+</section>
+<section class="sec"><h3 id="43-create-and-build-the-windows-project">4.3 Create and Build the Windows Project</h3>
+<p>In <strong>Developer PowerShell for VS 2022</strong>, start at the repository root. Run these commands on the Windows host, including when the source folder is shared with a Linux VM.</p>
+<pre><code>Set-Location SW\sim_pc\vlm
+cmake --list-presets
+cmake --preset windows
+cmake --build --preset windows
+.\build\windows\RelWithDebInfo\vlm.exe</code></pre>
+<p>The <code>windows</code> preset generates an x64 Visual Studio 2022 solution under <code>build\windows</code>. The build uses <strong>RelWithDebInfo</strong> for optimized CPU inference with debug symbols. When <code>You&gt;</code> appears, continue with <a href="#46-test-the-chatbot">Section 4.6</a>.</p>
+<p><strong>To work in Visual Studio</strong>, open <code>build\windows\ztachip_vlm.sln</code> after the configure step. Select <strong>RelWithDebInfo</strong> and <strong>x64</strong>. If needed, right-click <strong>vlm</strong> and choose <strong>Set as Startup Project</strong>. Press <strong>Ctrl+Shift+B</strong> to build and <strong>F5</strong> to run. CMake sets the debugger working directory to <code>SW\sim_pc\vlm</code>.</p>
+<p>For unoptimized single-stepping, select <strong>Debug</strong> in Visual Studio or run the following commands from <code>SW\sim_pc\vlm</code>. Image processing will be slower in this configuration.</p>
+<pre><code>cmake --build build\windows --config Debug
+.\build\windows\Debug\vlm.exe</code></pre>
+</section>
+<section class="sec"><h3 id="44-create-and-build-the-linux-project">4.4 Create and Build the Linux Project</h3>
+<p>In a Linux terminal, start at the repository root. Use this procedure inside an Ubuntu VM, even if Windows hosts the VM.</p>
+<pre><code>cd SW/sim_pc/vlm
+cmake --list-presets
+cmake --preset linux
+cmake --build --preset linux
+./build/linux/vlm</code></pre>
+<p>The <code>linux</code> preset creates Makefiles in <code>build/linux</code> and builds the optimized <strong>RelWithDebInfo</strong> executable. Windows and Linux use different build directories, so the source tree and PC models can be shared. When <code>You&gt;</code> appears, continue with <a href="#46-test-the-chatbot">Section 4.6</a>.</p>
+<p>For unoptimized single-stepping, create a separate Debug build from <code>SW/sim_pc/vlm</code>.</p>
+<pre><code>cmake -S . -B build/debug -DCMAKE_BUILD_TYPE=Debug
+cmake --build build/debug -j 4
+./build/debug/vlm</code></pre>
+</section>
+<section class="sec"><h3 id="45-build-and-debug-with-vs-code">4.5 Build and Debug with VS Code</h3>
+<p><a href="https://code.visualstudio.com/download">Visual Studio Code</a> is optional. Install the compiler and CMake for your operating system as described in <a href="#41-pc-requirements-and-setup">Section 4.1</a>. Generate the PC models before starting the debugger.</p>
+<ul>
+<li>Choose <strong>File &gt; Open Folder</strong> and open <code>SW/sim_pc/vlm</code>. This folder contains the CMake presets, build tasks and launch profiles.</li>
+<li>Install the Microsoft <strong>C/C++</strong> and <strong>CMake Tools</strong> extensions recommended by the workspace. Linux debugging also requires GDB.</li>
+<li>Press <strong>Ctrl+Shift+B</strong> to configure and build with the host preset.</li>
+<li>Open <strong>Run and Debug</strong>. Select <strong>VLM (Windows MSVC)</strong> on Windows or <strong>VLM (Linux GDB)</strong> on Linux.</li>
+<li>Press <strong>F5</strong> and enter commands in the integrated terminal. To step through image loading, set a breakpoint in <code>ReadImage</code> in <code>photo.cpp</code> and enter <code>$IMAGE</code>.</li>
+</ul>
+</section>
+<section class="sec"><h3 id="46-test-the-chatbot">4.6 Test the Chatbot</h3>
+<p>Run the executable from <code>SW/sim_pc/vlm</code> so the default paths resolve. Wait for the program to display <code>You&gt;</code> before entering each line. PowerShell treats words beginning with <code>$</code> as variables if you enter them directly in the shell.</p>
+<pre><code>$IMAGE
+What do you see?
+How many cats are there?
+$CLEAR
+What is 2+2?
+$QUIT</code></pre>
+<p>After <code>$IMAGE</code>, wait for <code>Ask something about the image</code>. The sample <a href="https://github.com/ztachip/ztachip/blob/master/SW/fs/photo.bmp">photo.bmp</a> shows two cats on a pink blanket. The first question processes the image embeddings. Later questions reuse the image, and each answer starts without the previous conversation. The exact wording can vary.</p>
+<ul>
+<li><strong><code>$IMAGE</code></strong> rereads the BMP and runs the vision encoder once. You can replace the photo and repeat this command.</li>
+<li><strong><code>$CLEAR</code></strong> drops the image and returns to text-only chat. You can also start with a text question.</li>
+<li><strong>Ctrl+C</strong> during inference requests cancellation after the current graph poll.</li>
+<li><strong><code>$QUIT</code></strong> exits the program at the next prompt.</li>
+</ul>
+<h4 id="461-use-another-image-or-model-directory">4.6.1 Use Another Image or Model Directory</h4>
+<p>The command format is <code>vlm [model-directory [photo.bmp]]</code>. To select a different BMP, supply the model directory as the first argument. The application reads an uncompressed 640 × 480, 24-bit BMP directly into the vision input tensor. It crops the center 512 columns and adds 16 black rows above and below. The default input is <code>SW/fs/photo.bmp</code>.</p>
+<p>For example, place <code>test.bmp</code> beside <code>photo.bmp</code> and run the command for your operating system from <code>SW/sim_pc/vlm</code>.</p>
+<p><strong>Windows PowerShell</strong></p>
+<pre><code>.\build\windows\RelWithDebInfo\vlm.exe ..\..\apps\llm\models\generated_pc ..\..\fs\test.bmp</code></pre>
+<p><strong>Linux shell</strong></p>
+<pre><code>./build/linux/vlm ../../apps/llm/models/generated_pc ../../fs/test.bmp</code></pre>
+</section>
+<section class="sec"><h3 id="47-troubleshooting-pc-simulation">4.7 Troubleshooting PC Simulation</h3>
+<table>
+<tr><th>Symptom</th><th>What to check</th></tr>
+<tr><td>CMake treats <code>windows</code> as a source directory or cannot find a preset</td><td>Run <code>cmake --version</code> and check for 3.21 or later. Change to <code>SW/sim_pc/vlm</code>, then run <code>cmake --list-presets</code>. Use <code>cmake --preset windows</code> in Windows PowerShell and <code>cmake --preset linux</code> in a Linux shell.</td></tr>
+<tr><td>CMake cannot find a compiler</td><td>On Windows, check the Visual Studio 2022 C++ workload and reopen Developer PowerShell. On Ubuntu, install <code>build-essential</code> and check <code>g++ --version</code>.</td></tr>
+<tr><td>The generator reports <code>Output already exists</code></td><td>Reuse the verified files or choose a fresh <code>--out-dir</code> and pass that directory to the executable. The generator protects existing output files, including the report.</td></tr>
+<tr><td>The program reports <code>Cannot load</code></td><td>Check the working directory, both filenames and the report&#x27;s <code>sim_pc</code> target. Both models must be present, even for text-only use.</td></tr>
+<tr><td><code>$IMAGE</code> reports an invalid BMP</td><td>Check the path, dimensions, bit depth and compression. Try the supplied <code>SW/fs/photo.bmp</code> first.</td></tr>
+<tr><td>Processing the image takes a long time</td><td>Use <strong>RelWithDebInfo</strong>. CPU reference kernels can take time to complete. Wait for the next prompt before typing.</td></tr>
+</table>
+</section>
+<section class="sec"><h2 id="5-porting-ztachip-to-other-fpgas-asics-and-socs">5. Porting ztachip to Other FPGAs, ASICs, and SoCs</h2>
+<a id="4-porting-ztachip-to-other-fpgas-asics-and-socs"></a>
 <p>ztachip is designed so that the architecture and its applications can be ported to other hardware platforms.</p>
 <p>The example provided with this repository is a reference design, implemented on the Arty A7 development kit from Digilent and based on the Xilinx Artix-7 FPGA. However, ztachip — both the software and the hardware stack — can be ported to any FPGA, ASIC or SoC platform by following the procedure described below.</p>
 </section>
-<section class="sec"><h3 id="41-porting-the-hardware-stack">4.1 Porting the Hardware Stack</h3>
+<section class="sec"><h3 id="51-porting-the-hardware-stack">5.1 Porting the Hardware Stack</h3>
+<a id="41-porting-the-hardware-stack"></a>
 <ul>
 <li>Update <a href="https://github.com/ztachip/ztachip/blob/master/HW/src/config.vhd">HW/src/config.vhd</a> to match your platform or FPGA capabilities, such as resource availability, memory block size and SDRAM bus width.</li>
 <li>Compile all files under <a href="https://github.com/ztachip/ztachip/blob/master/HW/src">HW/src</a>. They are generic VHDL code without any special primitives, so they are ready to be ported to any FPGA or ASIC.</li>
@@ -442,7 +600,8 @@ load</code></pre>
 <li>Reference <a href="https://github.com/ztachip/ztachip/blob/master/HW/examples/GHRD/main.v">HW/examples/GHRD/main.v</a>. This is the top component of the reference design. Base the top component of your own design on this example.</li>
 </ul>
 </section>
-<section class="sec"><h3 id="42-porting-the-software-stack">4.2 Porting the Software Stack</h3>
+<section class="sec"><h3 id="52-porting-the-software-stack">5.2 Porting the Software Stack</h3>
+<a id="42-porting-the-software-stack"></a>
 <ul>
 <li>Update <code>NUM_PCORE</code> in <a href="https://github.com/ztachip/ztachip/blob/master/SW/base/zta.h">SW/base/zta.h</a> to be 8 for the large version and 4 for the small version. This must be the same value as <code>pid_gen_max_c</code> configured in <a href="https://github.com/ztachip/ztachip/blob/master/HW/src/config.vhd">HW/src/config.vhd</a>.</li>
 <li>Update the linker file <a href="https://github.com/ztachip/ztachip/blob/master/SW/linker.ld">SW/linker.ld</a> to match your SoC&#x27;s DDR memory size. The important parameters are <code>RAM</code>, <code>_heap_size</code> and <code>_stack_size</code>.</li>
@@ -451,10 +610,12 @@ load</code></pre>
 <li>Refer <a href="https://github.com/ztachip/ztachip/blob/master/HW/riscv/README.md">here</a> if you would like to use a different RISC-V implementation. ztachip uses <a href="https://github.com/SpinalHDL/VexRiscv">VexRiscv</a> by default.</li>
 </ul>
 </section>
-<section class="sec"><h2 id="5-running-ztachip-in-simulation">5. Running ztachip in Simulation</h2>
+<section class="sec"><h2 id="6-running-ztachip-in-rtl-simulation">6. Running ztachip in RTL Simulation</h2>
+<a id="5-running-ztachip-in-simulation"></a>
 <p>ztachip can also be run under an RTL simulator, without any board. The example test programs exercise the tensor processor and report their results by blinking a simulated LED.</p>
 </section>
-<section class="sec"><h3 id="51-build-the-simulation-image">5.1 Build the Simulation Image</h3>
+<section class="sec"><h3 id="61-build-the-simulation-image">6.1 Build the Simulation Image</h3>
+<a id="51-build-the-simulation-image"></a>
 <p>First, build the example test program used for simulation.</p>
 <p>The example test applications are located under:</p>
 <pre><code>SW/apps/test
@@ -475,7 +636,8 @@ make clean all -f makefile.sim</code></pre>
 <p>Copy this file into the directory where you run your simulator.</p>
 <p>The image will be loaded into the simulated memory.</p>
 </section>
-<section class="sec"><h3 id="52-compile-and-run-the-rtl">5.2 Compile and Run the RTL</h3>
+<section class="sec"><h3 id="62-compile-and-run-the-rtl">6.2 Compile and Run the RTL</h3>
+<a id="52-compile-and-run-the-rtl"></a>
 <p>Compile the RTL sources from the following directories:</p>
 <pre><code>HW/src
 HW/platform/simulation
