@@ -174,32 +174,18 @@ TENSOR_B &lt;= DATA_TRANSFORMATION &lt;= TENSOR_A
 <p>The reason for the above constraints is that we would like data plane operations to be decoupled from computing operations. Tensor data operations are used to move data between external memory and internal memory. And tensor computing operations are performed strictly from internal memory only. This strategy provides many advantages to the hardware design including</p>
 <ul>
 <li>Memory transfer to/from external memory is streaming with prefetching and without round trip delay</li>
-<li>Tensor data operations specify exactly the data required for later execution. This</li>
+<li>Tensor data operations specify exactly the data required for later execution. This eliminates the need for caching.</li>
+<li>Computing operations are presented as tensor operators. This is an intuitive way to specify algorithm parallelism. Many hardware threads can then be mapped to a large number of parallel tasks. For example with vector addition, each element-wise addition can be mapped to a thread.</li>
+<li>Tensor computing involves only internal memory, greatly simplifying the hardware design since there are no memory stall cycles to contend with.</li>
 </ul>
-<p>eliminates the need for caching.</p>
-<ul>
-<li>Computing operations are presented as tensor operators. This is an intuitive way</li>
-</ul>
-<p>to specify algorithm parallelism. Many hardware threads can then be mapped to a large number of parallel tasks. For example with vector addition, each element-wise addition can be mapped to a thread.</p>
-<ul>
-<li>Tensor computing involves only internal memory, greatly simplifying</li>
-</ul>
-<p>the hardware design since there are no memory stall cycles to contend with.</p>
 </section>
 <section class="sec"><h2 id="4-what-are-provided-with-ztachip">4. What are provided with ztachip</h2>
 <p>ztachip provides the following DSA components:</p>
 <ul>
-<li>Hardware stack with all the RTL source codes that can be ported to different</li>
+<li>Hardware stack with all the RTL source codes that can be ported to different FPGA and ASIC.</li>
+<li>A compiler to implement the necessary Domain Specific Language (DSL) to hide the complexities from users. This means software engineers don&#x27;t have to know about the hardware aspects and the same software can then be ported to different hardware with different capacities with just a recompilation</li>
+<li>Software stack is provided that implements many vision and AI algorithms. Native support for TensorFlow without retraining is also provided.</li>
 </ul>
-<p>FPGA and ASIC.</p>
-<ul>
-<li>A compiler to implement the necessary Domain Specific Language (DSL) to</li>
-</ul>
-<p>hide the complexities from users. This means software engineers don&#x27;t have to know about the hardware aspects and the same software can then be ported to different hardware with different capacities with just a recompilation</p>
-<ul>
-<li>Software stack is provided that implements many vision and AI algorithms. Native support</li>
-</ul>
-<p>for TensorFlow without retraining is also provided.</p>
 <p><img src="media/Documentation_images_dsa_component.bmp" alt="dsa_component"></p>
 </section>
 <section class="sec"><h2 id="5-results">5. Results</h2>
