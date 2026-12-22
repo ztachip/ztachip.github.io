@@ -125,12 +125,32 @@ body.nav-hidden .side { display:none; }
   .pgcount { display:none; }
   .pbtn { max-width:48%; }
 }
+
+.feature { grid-column:1/-1; display:flex; align-items:center; gap:22px;
+    color:#0b2545; background:#ebfaf7; border:1px solid #80d0c3;
+    border-radius:12px; padding:22px 24px; text-decoration:none; }
+.feature strong, .feature small { display:block; }
+.feature strong { font-size:26px; line-height:1.25; margin:0 0 6px; }
+.feature small { font-size:16px; line-height:1.5; max-width:600px; }
+.feature .action { flex:none; padding:16px 24px; font-weight:bold; border-radius:8px;
+    background:#0b2545; color:white; margin-left:auto; }
+.feature .action span { color:#2fd3c0; margin-left:10px; }
+.feature:hover .action, .feature:focus-visible .action { background:#00645b; }
+@media(max-width:740px) {
+    .page { padding:14px; }
+    .cards { grid-template-columns:minmax(0,1fr); margin-top:16px; }
+    .feature { display:block; padding:18px; }
+    .feature .action { display:block; margin-top:16px; text-align:center; }
+    .hero { padding:24px 16px; }
+    .hero h1 { font-size:28px; }
+}
 </style>
 </head>
 <body>
 <div class="page"><div class="hero"><svg class="mark" aria-hidden="true" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="16" height="16" rx="4" fill="#ffffff"/><rect x="22" y="2" width="16" height="16" rx="4" fill="#ffffff"/><rect x="42" y="2" width="16" height="16" rx="4" fill="#ffffff"/><rect x="2" y="22" width="16" height="16" rx="4" fill="#ffffff"/><rect x="22" y="22" width="16" height="16" rx="4" fill="#2fd3c0"/><rect x="42" y="22" width="16" height="16" rx="4" fill="#ffffff"/><rect x="2" y="42" width="16" height="16" rx="4" fill="#ffffff"/><rect x="22" y="42" width="16" height="16" rx="4" fill="#ffffff"/><rect x="42" y="42" width="16" height="16" rx="4" fill="#ffffff"/></svg><h1 id="ztachip-documentation">ztachip Documentation</h1><p>A multicore, data-aware, embedded RISC-V accelerator for edge vision and AI inference. Fully open source — hardware and software — under the Apache 2.0 license.</p></div>
 <div class="cards">
-<a class="card start" href="GettingStarted.html"><span class="t">Getting Started with ztachip on an FPGA or PC &#8594;</span><span class="d">Build the vision and AI demos for the Digilent Arty A7, or start at Section 4 to run the chatbot on a Windows or Linux PC. The guide covers PC requirements, model generation, CMake builds and a sample conversation about a photo. It also includes FPGA benchmarks, porting instructions and RTL simulation.</span></a>
+<a class="feature" href="AI.html"><span><strong>From C++ to FPGA with AI</strong><small>Build a C++ application on your PC with an AI agent. Accelerate one kernel at a time and check the results in VS Code with GDB.</small></span><span class="action">Build with AI <span aria-hidden="true">&#8594;</span></span></a>
+<a class="card start" href="GettingStarted.html"><span class="t">Getting Started with ztachip on an FPGA &#8594;</span><span class="d">Build the vision and AI demos for the Digilent Arty A7, program the FPGA and run the demos. Includes benchmarks, porting instructions and RTL simulation.</span></a>
 <a class="card" href="Overview.html"><span class="t">Technical Overview &#8594;</span><span class="d">What ztachip is, the problem it solves and what it achieves. Explains why a domain-specific architecture is needed for edge AI, what the project provides, and how it compares on performance and power.</span></a>
 <a class="card" href="HardwareDesign.html"><span class="t">Hardware Architecture &#8594;</span><span class="d">How the hardware is put together, component by component: the tensor processor that coordinates everything, the engines that move tensor data to and from memory, the floating point unit, and the array of VLIW cores that do the arithmetic. Each component links to its RTL source.</span></a>
 <a class="card" href="ztachip_programmer_guide.html"><span class="t">Programmer&#x27;s Guide &#8594;</span><span class="d">How to program ztachip directly, in its own tensor language. Covers describing data as tensors, moving them between memories, and running operators on them, plus the pcore programs that define those operators, with complete worked examples.</span></a>
