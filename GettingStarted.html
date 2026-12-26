@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Getting started with ZTACHIP on the Arty A7-100T</title>
+<title>Run ZTACHIP on the Arty A7-100T</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%2222%22%20y%3D%222%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%2242%22%20y%3D%222%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%222%22%20y%3D%2222%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%232fd3c0%22/%3E%3Crect%20x%3D%2242%22%20y%3D%2222%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%222%22%20y%3D%2242%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2242%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%2242%22%20y%3D%2242%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3C/svg%3E">
 <style>
 :root { color-scheme: light; }
@@ -35,447 +35,650 @@ th, td { border:1px solid #c9ced4; padding:6px 10px; vertical-align:top; }
 th { background:#eef1f4; text-align:left; }
 
 details > summary { cursor:pointer; }
+/* Only the Arty guides use the continuous reading layout. */
+:root {
+    --ink:#102b47; --muted:#506479; --line:#d9e3eb; --accent:#006f65;
+    --header:62px; --offset:calc(var(--header) + 25px);
+    scroll-padding-top:var(--offset);
+}
+* { box-sizing:border-box; }
+body { color:#283d51; font-size:16px; line-height:1.58; }
+a { color:#075f9f; text-decoration-thickness:1px; text-underline-offset:3px; }
+a:hover { color:var(--accent); }
+:focus-visible { outline:3px solid #e69819; outline-offset:3px; }
+button { font:inherit; cursor:pointer; }
+strong, h1, h3, h4 { color:var(--ink); }
+.skip { position:absolute; top:-100px; z-index:3; padding:10px; background:white; }
+.skip:focus { top:0; }
 
-.layout { display:flex; align-items:flex-start; gap:0; }
-.side { flex:0 0 auto; width:290px; min-width:150px; max-width:70%;
-        resize:horizontal; overflow:auto; height:100vh; box-sizing:border-box;
-        position:sticky; top:0; background:#000000; color:#e8eaed;
-        padding:56px 16px 26px 16px; font-size:14px; line-height:1.7; }
-.side a { color:#e8eaed; text-decoration:none; }
-.side a:hover { text-decoration:underline; }
-.side ul { list-style:none; margin:4px 0 4px 4px; padding-left:12px; }
-.side .plate { background:#d6e8ff; color:#0b2545; padding:9px 10px;
-        border-radius:6px; text-align:center; font-weight:bold;
-        margin:0 0 14px 0; line-height:1.35; }
-.main { flex:1 1 auto; min-width:0; padding:0 30px; max-width:940px; }
-.page { padding:0 40px; max-width:960px; margin:0 auto; }
+/* The documentation masthead and the in-page index stay available while reading. */
+header { position:sticky; top:0; z-index:2; background:#0b2545; }
+header nav, .reader { max-width:1260px; margin:auto; padding:0 36px; }
+header nav { display:flex; align-items:stretch; gap:26px; height:var(--header); }
+header a { display:flex; align-items:center; text-decoration:none; color:#c5d6e8;
+    font-size:14px; font-weight:600; }
+header a[aria-current], header a:hover { color:white; box-shadow:inset 0 -3px #44d6c3; }
+header .brand { color:white; gap:10px; font-size:18px; margin-right:20px;
+    letter-spacing:.05em; font-weight:750; }
+.mark { width:29px; height:29px; }
+.repo { margin-left:auto; gap:5px; }
+.reader { display:grid; grid-template-columns:222px minmax(0,1fr); gap:clamp(28px,4.6vw,74px); }
+aside { position:sticky; top:var(--offset); align-self:start; max-height:calc(100vh - var(--offset) - 14px);
+    overflow:auto; font-size:14px; border-right:1px solid var(--line); padding:5px 22px 10px 0; }
+aside nav { display:grid; gap:1px; }
+aside summary { display:none; }
+aside strong, h2 { color:var(--accent); text-transform:uppercase; letter-spacing:.115em;
+    font-size:12px; font-weight:750; }
+aside strong { padding:16px 10px 4px; }
+aside a { line-height:1.36; color:#3f556b; display:block; padding:7px 10px; border-radius:5px;
+    text-decoration:none; }
+aside a:hover { background:#f1f5f8; }
+aside a[aria-current] { color:#075c56; background:#e4f5f1; font-weight:650;
+    box-shadow:inset 3px 0 #12897c; }
+main { min-width:0; padding:36px 0 70px; overflow-wrap:anywhere; }
+main > :first-child { margin-top:0; }
+h1 { text-wrap:balance; font-size:clamp(33px,3.25vw,44px); margin:0 0 18px; line-height:1.12; letter-spacing:-.038em; }
+h2 { display:flex; align-items:center; gap:14px; border:0; padding:0; margin:48px 0 12px; }
+h2::after { flex:1; content:""; border-top:1px solid var(--line); }
+h3 { font-size:clamp(24px,2vw,29px); letter-spacing:-.022em; margin:36px 0 13px; }
+h2 + h3 { margin-top:0; }
+h4 { font-size:18px; margin:24px 0 9px; }
+p { margin:10px 0; }
+ul { margin:10px 0; padding-left:23px; }
+li { padding-left:3px; margin:7px 0; }
+li::marker { color:var(--accent); }
+a[id]:empty { display:block; }
+code { color:#133e61; background:#eff3f7; border-radius:4px; font-size:.9em; padding:2px 4px; }
 
-/* landing page */
-.hero { text-align:center; padding:38px 24px 30px 24px; margin:0 0 6px 0;
-        background:#0b2545; color:#ffffff; border-radius:12px; }
-.hero .mark { width:66px; height:66px; display:block; margin:0 auto 16px auto; }
-.hero h1 { margin:0 0 12px 0; font-size:36px; color:#ffffff;
-        border:0; letter-spacing:-0.5px; }
-.hero p { margin:0 auto; max-width:640px; font-size:17px; color:#c8d6e8;
-        line-height:1.55; }
-.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-        gap:16px; margin:26px 0 40px 0; }
-.card { display:block; text-decoration:none; background:#f6f8fa;
-        border:1px solid #d0d7de; border-radius:10px; padding:18px 20px;
-        transition:border-color .15s, box-shadow .15s, transform .15s; }
-.card:hover { border-color:#0a6abf; box-shadow:0 4px 14px rgba(10,37,69,.10);
-        transform:translateY(-2px); }
-/* the starting point, picked out from the reference guides */
-.card.start { background:#e8f7ec; border-color:#9fd3ae; }
-.card.start:hover { border-color:#2f8f4e; box-shadow:0 4px 14px rgba(47,143,78,.18); }
-.card .t { display:block; color:#0a4a8f; font-weight:700; font-size:17px;
-        margin-bottom:7px; }
-.card .d { display:block; color:#41484f; font-size:14px; line-height:1.55; }
+.intro, .pair, .result { display:grid; align-items:center; gap:24px; }
+.intro { grid-template-columns:1.22fr 1fr; gap:clamp(20px,2.6vw,40px); }
+.intro p { font-size:17px; }
+.intro p:last-child, .pair p:last-child, .result p:last-child { margin-bottom:0; }
+.pair { grid-template-columns:minmax(0,1fr) minmax(220px,32%); }
+.result { grid-template-columns:minmax(215px,36%) 1fr; margin:20px 0; font-size:15px; }
+.result p, .pair p { margin:0 0 11px; }
+.quick, .route, .note, .check { border-radius:8px; padding:14px 18px; margin:18px 0; }
+.quick { background:#f1f5fa; margin-top:25px; font-size:15px; }
+.quick p > strong:first-child { margin-right:6px; }
+.quick p, .note p, .check p, .route h4 { margin:0; }
+.route { background:#f2f7fc; border-left:4px solid #3776ad; }
+.route p:last-child { margin-bottom:0; }
+.check, .note { padding-left:46px; position:relative; font-size:15px; }
+.check { background:#eaf8f3; }
+.note { background:#fff5dc; }
+.check::before, .note::before { position:absolute; top:16px; left:16px; width:19px; height:19px;
+    line-height:19px; border-radius:50%; text-align:center; font:bold 14px/19px Arial;
+    content:"✓"; color:white; background:#097968; }
+.note::before { content:"!"; background:#975600; }
+.check strong { color:#045f53; }
+.action { display:flex; align-items:center; gap:10px 24px; flex-wrap:wrap; padding:14px 0; }
+.action + .action { border-top:1px solid #e2e9ef; }
+.action div { flex:1 1 320px; min-width:0; }
+.action div > strong:first-child { display:block; margin-bottom:3px; }
+.action img { flex:none; height:auto; border-radius:4px; }
+.pair .action { padding:10px 0; gap:8px 14px; }
+.pair .action div { flex-basis:252px; }
 
-/* toolbar: show / hide the navigation panel, and return home */
-.navbar { position:fixed; top:10px; left:10px; z-index:40;
-        display:flex; align-items:flex-start; gap:8px; }
-.navbtn { display:inline-flex; align-items:center; justify-content:center;
-        width:36px; height:31px; padding:0; cursor:pointer;
-        background:#1f2937; color:#e8eaed; border:1px solid #3a4553;
-        border-radius:6px;
-        box-shadow:0 2px 0 #080d13, inset 0 1px 0 rgba(255,255,255,.10); }
-.navbtn:hover { background:#2b3a4d; }
-.navbtn .ico { width:17px; height:17px; fill:currentColor; display:block; }
-/* the contents button sits pressed in while the panel is open */
-body:not(.nav-hidden) .navtoggle { background:#0c131b; border-color:#26313f;
-        box-shadow:inset 0 2px 5px rgba(0,0,0,.7); transform:translateY(2px); }
-body.nav-hidden .side { display:none; }
-/* step to the previous or next section; dimmed at the ends of the document */
-.navbar .gap { width:10px; }
-.navbtn.off { opacity:.38; cursor:default; box-shadow:none; }
-.navbtn.off:hover { background:#1f2937; }
+/* Keep the original Vivado dialogs next to their instructions. */
+.steps { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:20px 0; }
+.steps > div { display:flex; flex-direction:column; padding:18px; border:1px solid var(--line);
+    border-radius:8px; }
+.steps p { margin:6px 0 14px; }
+.steps .photo { margin:auto 0; }
+.pair.flash { grid-template-columns:1fr 44%; padding:20px 0; }
+.flash + .flash { border-top:1px solid var(--line); }
+.steps h4, .flash h4 { margin-top:0; }
 
-/* one section at a time, with a pager below it */
-.sec { display:none; }
-.sec.on { display:block; }
-.pagerbar { display:flex; align-items:center; justify-content:space-between;
-        gap:12px; margin:38px 0 44px 0; padding-top:16px;
-        border-top:1px solid #d8dee4; }
-.pbtn { display:inline-flex; align-items:center; gap:8px; max-width:42%;
-        padding:9px 14px; cursor:pointer; font-family:inherit; font-size:14px;
-        color:#0a4a8f; background:#f6f8fa; border:1px solid #d0d7de;
-        border-radius:7px; text-align:left; }
-.pbtn:hover { background:#eaf2fb; border-color:#0a6abf; }
-.pbtn.off { opacity:.4; cursor:default; }
-.pbtn.off:hover { background:#f6f8fa; border-color:#d0d7de; }
-.pbtn .lbl { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.pbtn .arrow { flex:0 0 auto; color:#57606a; }
-.pgcount { flex:0 0 auto; color:#57606a; font-size:13px; white-space:nowrap; }
-/* the section being read, marked in the contents panel */
-.side a.here { color:#7fc4ff; font-weight:bold; }
+/* Enlarge the same screenshots the reader sees in context. */
+.photo { text-align:center; margin:20px 0; color:var(--muted); font-size:13px; line-height:1.5; }
+.intro .photo, .pair .photo, .result .photo { margin:0; }
+.photo img { display:block; height:auto; margin:auto; border-radius:7px; }
+.photo span { display:block; margin:8px auto 0; max-width:75ch; }
+.zoom { display:block; border:0; background:none; margin:auto; padding:0; cursor:zoom-in; max-width:100%; }
+.zoom:hover { outline:2px solid #14948a; border-radius:7px; }
+dialog { border:0; border-radius:10px; padding:12px; max-width:96vw; max-height:95vh; }
+dialog::backdrop { background:#081a30da; }
+dialog button { display:block; margin:0 0 8px auto; background:var(--ink); color:white;
+    border:none; border-radius:5px; font-size:14px; padding:6px 14px; }
+dialog img { display:block; width:auto; max-height:calc(95vh - 72px); cursor:zoom-out; }
+html:has(dialog[open]) { overflow:hidden; }
 
-/* phones: the panel covers the screen, and closes once a section is chosen */
-@media (max-width:820px) {
-  .layout { display:block; }
-  .side { position:fixed; inset:0; width:100% !important; max-width:none;
-          height:100vh; resize:none; padding:60px 20px 30px 20px;
-          font-size:16px; z-index:30; }
-  .main { padding:52px 18px 0 18px; max-width:none; }
-  .page { padding:52px 18px 0 18px; }
-  /* the arrows would act on the document behind the contents overlay */
-  body:not(.nav-hidden) .navbar .gap,
-  body:not(.nav-hidden) #secprev,
-  body:not(.nav-hidden) #secnext { display:none; }
-  .pgcount { display:none; }
-  .pbtn { max-width:48%; }
+/* Plain text remains selectable with or without the Copy button. */
+pre { background:#112b43; border:none; margin:13px 0; padding:14px 18px; border-radius:8px; }
+pre code { color:#f6fafc; font-size:14px; line-height:1.55; }
+.snippet { margin:14px 0; border-radius:8px; overflow:hidden; background:#112b43; }
+.snippet pre { margin:0; border-radius:0; }
+.snippet div { color:#c4d5e5; display:flex; align-items:center; justify-content:space-between;
+    font-size:13px; font-weight:600; background:#19364f; padding:6px 12px 6px 18px; }
+.snippet button { color:#f5fbff; border:1px solid #66819a; border-radius:5px; background:none;
+    font-size:13px; font-weight:600; padding:3px 10px; min-width:70px; }
+.snippet button:hover { background:#345470; }
+table { margin:16px 0; width:100%; font-size:15px; }
+th, td { border:1px solid var(--line); padding:10px 14px; }
+th { color:var(--ink); background:#f0f5fa; }
+.downloads { display:grid; gap:14px; grid-template-columns:repeat(2,minmax(0,1fr)); margin:18px 0; }
+.downloads a { color:#3a546d; position:relative; padding:16px 18px; border:1px solid #a7ccdf;
+    background:#f4faff; border-radius:8px; text-decoration:none; font-size:15px; }
+.downloads a:hover { border-color:#087c72; background:#ecfaf7; }
+.downloads strong { text-decoration:underline; text-underline-offset:3px; color:#075f9f;
+    display:block; margin:0 26px 6px 0; font:700 16px/1.4 monospace; }
+.downloads a::after { content:"↓"; position:absolute; right:18px; top:16px; color:#08679e;
+    font:700 23px/20px Arial; border-bottom:2px solid; }
+.downloads small { display:block; color:var(--muted); font-size:13px; }
+main details { border:1px solid var(--line); padding:0 16px; margin:10px 0; border-radius:7px; }
+main details[open] { padding-bottom:8px; }
+main summary { color:#124e7d; padding:12px 0; font-size:15px; font-weight:600; }
+main summary:hover { color:var(--accent); }
+
+@media (max-width:1050px) {
+    header nav, .reader { padding-inline:23px; }
+    .reader { grid-template-columns:188px minmax(0,1fr); gap:28px; }
+    aside { padding-right:13px; }
+    .intro p { font-size:16px; }
+}
+@media (max-width:900px) {
+    :root { --header:54px; --offset:110px; }
+    .reader { display:block; }
+    aside { background:white; top:var(--header); z-index:1; padding:0; border:0;
+        margin:0 -23px; max-height:calc(100vh - var(--header)); border-bottom:1px solid var(--line); }
+    aside summary { display:list-item; color:var(--ink); font-weight:650; padding:11px 23px; }
+    aside nav { padding:0 18px 16px; }
+    main { padding-top:25px; }
+    header nav { gap:18px; }
+    header .brand { margin-right:4px; }
+}
+@media (max-width:670px) {
+    header nav, .reader { padding-inline:16px; }
+    aside { margin:0 -16px; }
+    aside summary { padding-inline:16px; }
+    header nav { gap:15px; }
+    header .brand { margin:0 auto 0 0; font-size:14px; gap:6px; }
+    header .repo { display:none; }
+    header a { font-size:13px; }
+    .mark { width:23px; height:23px; }
+    h1 { font-size:32px; }
+    h3 { font-size:24px; }
+    h2 { margin-top:35px; }
+    .pair, .pair.flash, .steps, .intro, .result, .downloads { grid-template-columns:1fr; gap:12px; }
+    .intro img { width:min(100%,410px); }
+    .quick p > strong:first-child { display:block; }
+    .action, .pair .action { align-items:start; flex-direction:column; gap:10px; }
+    .action div, .pair .action div { flex:none; }
+    .photo img { max-height:none; }
+    .snippet pre { white-space:pre-wrap; overflow-wrap:anywhere; }
+    table { font-size:14px; }
+    th, td { padding:8px; }
+}
+@media (max-width:380px) {
+    header nav { gap:10px; }
+    header .brand { font-size:0; gap:0; }
+}
+@media print {
+    :root { --header:0; }
+    header, aside, .skip, .snippet div, dialog { display:none; }
+    .reader { display:block; padding:0; }
+    body { font-size:11pt; }
+    h2, h3, h4, summary { break-after:avoid; }
+    .steps > div, .flash, .action, .photo, .snippet, .note, .check, tr { break-inside:avoid; }
+    .snippet pre { white-space:pre-wrap; overflow-wrap:anywhere; background:white; border:1px solid #bbcbd5; }
+    .snippet code { color:black; }
 }
 </style>
 </head>
 <body>
-<div class="layout"><div class="side">
-<div class="plate">Getting started with ZTACHIP on the Arty A7-100T</div>
-<b>Contents</b>
-<ul>
-<li><a href="#1-install-the-software">1. Install the software</a></li>
-<li><a href="#2-connect-and-program-the-arty">2. Connect and program the Arty</a></li>
-<li><a href="#3-check-the-connection">3. Check the connection</a></li>
-<li><a href="#4-set-up-vlm-and-llm-files-with-tftp">4. Set up VLM and LLM files with TFTP</a></li>
-<li><a href="#5-run-bare-metal">5. Run Bare metal</a></li>
-<li><a href="#6-run-micropython">6. Run MicroPython</a></li>
-</ul>
-</div><div class="main"><div class="navbar"><button class="navbtn navtoggle" onclick="navToggle()" title="Show or hide the contents" aria-label="Contents"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="2" rx="1"/><rect x="1" y="5" width="14" height="2" rx="1"/><rect x="1" y="9" width="14" height="2" rx="1"/><rect x="1" y="13" width="14" height="2" rx="1"/></svg></button><a class="navbtn" href="index.html" title="Home" aria-label="Home"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2 0.7 7.6h1.9V14.6h4V10.4h2.8v4.2h4V7.6h1.9z"/></svg></a><span class="gap"></span><button class="navbtn" id="secprev" onclick="secStep(-1)" title="Previous section" aria-label="Previous section"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.4 14.1 9.5 12.7 10.9 8 6.2 3.3 10.9 1.9 9.5z"/></svg></button><button class="navbtn" id="secnext" onclick="secStep(1)" title="Next section" aria-label="Next section"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12.6 1.9 6.5 3.3 5.1 8 9.8 12.7 5.1 14.1 6.5z"/></svg></button></div><section class="sec on"><h1 id="getting-started-with-ztachip-on-the-arty-a7-100t">Getting started with ZTACHIP on the Arty A7-100T</h1>
+
+    <a class="skip" href="#content">Skip to the guide</a>
+    <header>
+      <nav aria-label="Documentation">
+        <a class="brand" href="index.html" aria-label="ZTACHIP documentation home">
+          <svg class="mark" aria-hidden="true" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="16" height="16" rx="4" fill="#ffffff"/><rect x="22" y="2" width="16" height="16" rx="4" fill="#ffffff"/><rect x="42" y="2" width="16" height="16" rx="4" fill="#ffffff"/><rect x="2" y="22" width="16" height="16" rx="4" fill="#ffffff"/><rect x="22" y="22" width="16" height="16" rx="4" fill="#2fd3c0"/><rect x="42" y="22" width="16" height="16" rx="4" fill="#ffffff"/><rect x="2" y="42" width="16" height="16" rx="4" fill="#ffffff"/><rect x="22" y="42" width="16" height="16" rx="4" fill="#ffffff"/><rect x="42" y="42" width="16" height="16" rx="4" fill="#ffffff"/></svg> ZTACHIP
+        </a>
+        <a href="GettingStarted.html" aria-current="page">Getting started</a><a href="Vivado.html">FPGA build</a>
+        <a class="repo" href="https://github.com/ztachip/ztachip">GitHub</a>
+      </nav>
+    </header>
+    <div class="reader" id="top">
+      <aside>
+        <details open>
+          <summary>On this page</summary>
+          <nav aria-label="On this page"><a href="#top">Overview</a><strong>Setup</strong><a href="#what-you-need">What you need</a><a href="#install-the-tools">Install the tools</a><a href="#connect-the-board">Connect the board</a><a href="#check-the-connection">Check the connection</a><strong>First example</strong><a href="#run-bare-metal">Run bare metal</a><a href="#run-micropython">Run MicroPython</a><strong>Advanced example</strong><a href="#download-the-zuf-files">Download the ZUF files</a><a href="#start-the-tftp-server">Start the TFTP server</a><a href="#use-the-chatbot">Use the chatbot</a><strong>Help</strong><a href="#troubleshooting">Troubleshooting</a></nav>
+        </details>
+      </aside>
+      <main id="content"><div class="intro">
+<div>
+<h1 id="run-ztachip-on-the-arty-a7-100t">Run ZTACHIP on the Arty A7-100T</h1>
 <a id="getting-started-with-ztachip-on-an-fpga"></a>
 <a id="getting-started-with-ztachip-on-an-fpga-or-pc"></a>
 <a id="getting-started-running-a-visionai-demo-on-artix-7-fpga"></a>
-<p>Use <strong>Visual Studio Code</strong> to run camera demos on a <strong>Digilent Arty A7-100T</strong>. Choose <a href="#5-run-bare-metal">Bare metal</a> for the built-in C++ demos or <a href="#6-run-micropython">MicroPython</a> to run a script from the editor.</p>
-<div style="border-left:4px solid #168276;background:#eef8f5;padding:12px 16px;border-radius:4px"><strong>First run?</strong> Follow steps 1–3. For a quick camera test, go straight to <a href="#6-run-micropython">MicroPython edge detection</a>. For the chatbot, set up <a href="#4-set-up-vlm-and-llm-files-with-tftp">TFTP</a> first.</div>
-<h2 id="1-install-the-software">1. Install the software</h2>
+<a id="getting-started-with-ztachip-on-the-arty-a7-100t"></a>
+<p><strong>Start with the camera demo.</strong> Watch the Arty detect objects, trace edges, mark corners and show motion on a VGA monitor. Leave Ethernet unplugged for this first run.</p>
+<p>Choose <a href="#run-bare-metal">Bare metal</a> for the built-in C++ program or <a href="#run-micropython">MicroPython</a> to run the same demo from a script.</p>
+</div>
+<div class="photo">
+<img src="media/Documentation_images_sim_pc_overview.png" width="410" alt="Sample four-view output with cat detections, edge outlines, corner points and motion.">
+<span>Sample output with two test images. Your board uses live video.</span>
+</div>
+</div>
+<div class="quick">
+<p><strong>Already set up?</strong> Open <code>~/ztachip</code> in VS Code, choose <strong>Bare metal</strong> and <strong>FPGA</strong>, then press <code>Ctrl+F5</code>.</p>
+</div>
+<h2 id="setup">Setup</h2>
+<h3 id="what-you-need">What you need</h3>
+<ul>
+<li><strong>Board</strong> — <a href="https://digilent.com/shop/arty-a7-100t-artix-7-fpga-development-board/">Digilent Arty A7-100T</a> and a Micro-USB data cable.</li>
+<li><strong>Camera</strong> — 18-pin OV7670 module with the <a href="#connect-the-board">pinout shown below</a> and 18 jumper wires.</li>
+<li><strong>Display</strong> — <a href="https://digilent.com/shop/pmod-vga-video-graphics-array/">Pmod VGA</a>, VGA cable and monitor.</li>
+<li><strong>Computer</strong> — Ubuntu Desktop 24.04 LTS on x86-64, with internet access for installation. On Windows, you can run Ubuntu in <a href="https://www.virtualbox.org/">Oracle VirtualBox</a>.</li>
+</ul>
+<p>Reserve at least 6 GB for the toolchain, plus space for builds. If the board needs a new ZTACHIP design, you’ll also need <a href="Vivado.html">Vivado</a>. Only the <a href="#download-the-zuf-files">chatbot</a> needs Ethernet and the two model files.</p>
+<h3 id="install-the-tools">Install the tools</h3>
+<a id="1-install-the-software"></a>
 <a id="1-software-build-procedure"></a>
 <a id="33-download-and-build-openocd"></a>
-<p>Use <strong>Ubuntu Desktop 24.04 LTS, x86-64</strong>, with internet access. Reserve at least 6 GB for the toolchain plus space for builds, models and Vivado. On Windows, you can run Ubuntu in <a href="https://www.virtualbox.org/wiki/Downloads">Oracle VirtualBox</a>. Run the commands below in Ubuntu Terminal.</p>
-<p><strong>1. Install VS Code first.</strong> Download the <a href="https://code.visualstudio.com/download">Linux x64 .deb</a> and save it as <code>code.deb</code> in Downloads.</p>
-<pre><code>sudo apt update
-sudo apt install git usbutils &quot;$HOME/Downloads/code.deb&quot;
+<h4 id="1-install-visual-studio-code-first">1. Install Visual Studio Code first</h4>
+<p>Download the <a href="https://code.visualstudio.com/download">Linux x64 .deb from Microsoft</a> and save it as <code>code.deb</code> in <code>Downloads</code>. In Ubuntu, press <code>Ctrl+Alt+T</code> to open Terminal. If VS Code is installed, skip the line containing <code>code.deb</code>.</p>
+<pre data-lang="bash"><code>sudo apt update
+sudo apt install git usbutils curl
+sudo apt install &quot;$HOME/Downloads/code.deb&quot;
 code --install-extension ms-vscode.cpptools</code></pre>
-<p><strong>2. Get ZTACHIP.</strong> Keep the project on the Ubuntu disk, in your home folder.</p>
-<pre><code>cd ~
+<h4 id="2-install-ztachip-and-enable-usb-access">2. Install ZTACHIP and enable USB access</h4>
+<p>Keep the project in your Ubuntu home directory. Accept the missing Ubuntu packages when prompted. The installer downloads the RISC-V tools and sets up OpenOCD.</p>
+<pre data-lang="bash"><code>cd ~
 git clone https://github.com/ztachip/ztachip.git
-cd ~/ztachip</code></pre>
-<p><strong>3. Install the tools and enable Arty USB access.</strong> Accept the missing Ubuntu packages when prompted. Wait for <code>ZTACHIP toolchain ready</code>.</p>
-<pre><code>sudo ./install-toolchain.sh
+cd ~/ztachip
+sudo ./install-toolchain.sh
 sudo ./tools/openocd/setup-usb.sh
 ./install-toolchain.sh --check</code></pre>
-<p>You only need this setup once. Running the installer again replaces the toolchain under <code>/opt/ztachip</code>. Use <code>--check</code> alone to verify it. If the Arty is already connected, unplug and reconnect it to apply USB permissions.</p>
-<p><strong>4. Install the ZTACHIP extension and open the project.</strong> Run these commands as your regular user.</p>
-<pre><code>code --install-extension ./tools/vscode/ztachip.vsix --force
+<div class="check">
+<p><strong>Check the last lines.</strong> Look for <code>OpenOCD with VexRiscv and FTDI OK</code>. Use <code>--check</code> to verify an existing installation. Running the installer again replaces the toolchain in <code>/opt/ztachip</code>.</p>
+</div>
+<h4 id="3-install-the-ztachip-extension-and-open-the-project">3. Install the ZTACHIP extension and open the project</h4>
+<p>Use your regular account for VS Code. Open the root folder, <code>~/ztachip</code>.</p>
+<pre data-lang="bash"><code>cd ~/ztachip
+code --install-extension ./tools/vscode/ztachip.vsix --force
 code .</code></pre>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
-<div style="flex:1 1 310px;min-width:0"><strong>5. Open the ZTACHIP panel.</strong> Trust the checkout if prompted. Select the chip icon on the left. You should see <strong>Project</strong>, <strong>Program</strong> and <strong>Target</strong>. If the icon is hidden, press <code>Ctrl+Shift+P</code> and choose <strong>ZTACHIP: Open Project Panel</strong>.</div>
-<img src="media/Documentation_images_arty_chip.png" width="39" alt="ZTACHIP icon" style="border-radius:4px">
+<div class="action">
+<div><strong>Open ZTACHIP</strong> Trust the checkout if prompted. Click the chip icon on the left. The <strong>Project</strong> tab should show <strong>Program</strong> and <strong>Target</strong>.</div>
+<img src="media/Documentation_images_arty_chip.png" width="38" alt="ZTACHIP">
 </div>
-</section>
-<section class="sec"><h2 id="2-connect-and-program-the-arty">2. Connect and program the Arty</h2>
-<a id="2-fpga-build-procedure"></a>
-<a id="31-preparing-the-hardware"></a>
-<p><strong>1. Disconnect power.</strong> Plug the <a href="https://digilent.com/shop/pmod-vga-video-graphics-array/">Pmod VGA</a> into the two headers shown on the <a href="https://digilent.com/shop/arty-a7-artix-7-fpga-development-board/">Arty A7-100T</a>. Connect a VGA monitor. Wire the <strong>18-pin OV7670 camera</strong> to the other two headers.</p>
-<div style="margin:12px 0 16px;text-align:center;color:#475569;font-size:14px">
-<img src="media/Documentation_images_arty_board.jpg" width="304" alt="Arty A7-100T with the camera on the upper two headers, Pmod VGA on the lower two and USB at the bottom." style="display:block;margin:0 auto 4px;border-radius:7px">
-<span>Use the USB data cable for both program loading and the serial console.</span>
-</div>
-<p><strong>2. Check every camera wire.</strong> Match each yellow number on the Arty (left) to the same number on the camera (right). The photo shows the back of the camera. Check the pinout of your module before applying power.</p>
-<div style="margin:12px 0 16px;text-align:center;color:#475569;font-size:14px">
-<img src="media/Documentation_images_arty_wiring.png" width="810" alt="Matching wires 1 to 18 on the Arty headers and the back of the OV7670 camera module." style="display:block;margin:0 auto 4px;border-radius:7px">
-</div>
-<p><strong>3. Connect the USB cable</strong> to the Arty’s PROG/UART port and power the board. Select VGA on the monitor. If the matching ZTACHIP design is already loaded, continue to <a href="#3-check-the-connection">Check the connection</a>.</p>
-<a id="23-build-and-flash-the-fpga-image"></a>
-<details open>
-<summary style="color:#0b4b81"><strong>First time with this board? Load the ZTACHIP design in Vivado.</strong></summary>
-<p>The FPGA needs a hardware design before VS Code can load an app. Install <a href="https://www.xilinx.com/support/download.html">AMD Vivado</a> with <strong>Artix-7</strong> support and cable drivers. Give Vivado access to the USB device.</p>
-<p><strong>A. Create the project.</strong> In the Vivado <strong>Tcl Console</strong> on Linux, run the following commands once. To reopen it later, use <code>ztachip.xpr</code> in the same folder.</p>
-<pre><code>cd [file normalize ~/ztachip/HW/examples/GHRD]
-set argv linux
-source create_project.tcl</code></pre>
-<p>If Vivado runs on Windows, use a Windows copy of the same checkout. Change the first line to <code>cd {C:/work/ztachip/HW/examples/GHRD}</code> using your own path and the second to <code>set argv {}</code>.</p>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
-<div style="flex:1 1 310px;min-width:0"><strong>B. Select Run Synthesis.</strong> Find it in the Flow Navigator.</div>
-<img src="media/Documentation_images_arty_synthesis.png" width="193" alt="Run Synthesis" style="border-radius:4px">
-</div>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
-<div style="flex:1 1 310px;min-width:0"><strong>C. Select Run Implementation.</strong> Confirm with <strong>OK</strong> when synthesis finishes.</div>
-<img src="media/Documentation_images_arty_implement.png" width="199" alt="Run Implementation" style="border-radius:4px">
-</div>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
-<div style="flex:1 1 310px;min-width:0"><strong>D. Select Generate Bitstream.</strong> Confirm with <strong>OK</strong> when implementation finishes.</div>
-<img src="media/Documentation_images_arty_bitstream.png" width="194" alt="Generate Bitstream" style="border-radius:4px">
-</div>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
-<div style="flex:1 1 310px;min-width:0"><strong>E. Select Open Hardware Manager.</strong> Confirm when the bitstream is ready.</div>
-<img src="media/Documentation_images_arty_manager.png" width="235" alt="Open Hardware Manager" style="border-radius:4px">
-</div>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
-<div style="flex:1 1 310px;min-width:0"><strong>F. Select Open target.</strong> Choose <strong>Auto Connect</strong>. The device list should include <code>xc7a100t</code>.</div>
-<img src="media/Documentation_images_arty_target.png" width="106" alt="Open target" style="border-radius:4px">
-</div>
-<p><strong>G. Load the design.</strong> Right-click the FPGA, choose <strong>Program Device</strong> and select <code>ztachip.runs/impl_1/main.bit</code> under <code>HW/examples/GHRD</code>. Confirm that programming succeeds and the <strong>DONE</strong> LED lights. Keep the board powered. Repeat this step after a power cycle.</p>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
-<div style="flex:1 1 310px;min-width:0"><strong>Optional · Keep the design across power cycles.</strong> <strong>This overwrites the existing flash image.</strong> Use <strong>Add Configuration Memory Device</strong> to select the flash fitted to your board revision. Choose <strong>Program Configuration Memory Device</strong> with <code>ztachip.runs/impl_1/main.bin</code>. If missing, enable <code>-bin</code> under <strong>Project Settings → Bitstream</strong> and regenerate. After verification, select QSPI boot and power-cycle the board.</div>
-<img src="media/Documentation_images_arty_flash.png" width="259" alt="Program Configuration Memory Device" style="border-radius:4px">
-</div>
+<details>
+<summary>The ZTACHIP icon is missing</summary>
+<p>Press <code>Ctrl+Shift+P</code> and choose <strong>ZTACHIP: Open Project Panel</strong>. If it is missing, open Extensions with <code>Ctrl+Shift+X</code>. Check that ZTACHIP is enabled for this workspace, then run <strong>Developer: Reload Window</strong> from the Command Palette.</p>
 </details>
-</section>
-<section class="sec"><h2 id="3-check-the-connection">3. Check the connection</h2>
+<h3 id="connect-the-board">Connect the board</h3>
+<a id="2-connect-and-program-the-arty"></a>
+<a id="31-preparing-the-hardware"></a>
+<div class="pair">
+<div>
+<p><strong>Disconnect power before wiring.</strong> Use the printed labels on the Arty to identify the four Pmod headers.</p>
+<p><strong>1. Connect the display.</strong> Plug the Pmod VGA across <strong>JA and JB</strong>. Attach the VGA cable to your monitor and select the VGA input.</p>
+<p><strong>2. Connect the camera.</strong> Use <strong>JC and JD</strong>. Follow the numbered photo below. Check module orientation and power pins before applying power.</p>
+<p><strong>3. Attach USB.</strong> Connect the Arty’s <strong>PROG/UART</strong> port to the computer with a data cable. It carries both the application download and the serial console.</p>
+<p>Keep <strong>Ethernet unplugged</strong> for the first run.</p>
+</div>
+<div class="photo">
+<img src="media/Documentation_images_arty_board.jpg" width="266" alt="Camera wired to the upper headers, VGA attached to the lower headers and USB plugged in below the Arty.">
+</div>
+</div>
+<div class="photo">
+<img src="media/Documentation_images_arty_wiring.png" width="856" alt="Matching points for all 18 wires on the Arty camera headers and the back of the OV7670 module.">
+<span>Match each yellow number on the Arty (left) with the same number on the back of the camera (right). The numbers identify wires. Check that your module has this pinout.</span>
+</div>
+<a id="2-fpga-build-procedure"></a>
+<a id="23-build-and-flash-the-fpga-image"></a>
+<div class="route">
+<h4 id="is-the-ztachip-design-already-on-the-fpga">Is the ZTACHIP design already on the FPGA?</h4>
+<p><strong>New board or a different design?</strong> <a href="Vivado.html">Build and program the FPGA in Vivado</a>, then return to the connection check below. Vivado installs the hardware design. VS Code loads the application.</p>
+<p><strong>Already programmed?</strong> Power on the Arty. If you saved ZTACHIP in flash, the board loads it automatically. Check that the <strong>DONE</strong> LED lights, then continue below.</p>
+</div>
+<h3 id="check-the-connection">Check the connection</h3>
+<a id="3-check-the-connection"></a>
 <a id="3-running-the-demos"></a>
 <a id="32-open-the-serial-port"></a>
 <a id="34-launch-openocd"></a>
-<p><strong>1. In Vivado, close the hardware target.</strong> Close any other serial terminal. Keep the cable plugged in. In VirtualBox, attach the Digilent USB device to Ubuntu. Check that Ubuntu sees it.</p>
-<pre><code>lsusb -d 0403:6010</code></pre>
-<p>Look for a line containing <code>0403:6010</code>. If nothing appears, check the USB data cable and USB passthrough before continuing.</p>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
-<div style="flex:1 1 310px;min-width:0"><strong>2. Choose the board in Project.</strong> Set <strong>Program</strong> to <strong>Bare metal</strong> and <strong>Target</strong> to <strong>FPGA</strong>. The <strong>JTAG</strong> tab appears.</div>
-<img src="media/Documentation_images_arty_config.png" width="270" alt="Program set to Bare metal and Target set to FPGA" style="border-radius:4px">
+<p>Close the hardware target in Vivado and any serial terminal using the board. Leave USB connected. In VirtualBox, attach the Digilent USB device to the Ubuntu guest. In Ubuntu Terminal, run the following check.</p>
+<pre data-lang="bash"><code>lsusb -d 0403:6010</code></pre>
+<p>A line containing <code>0403:6010</code> confirms that Ubuntu sees the adapter. If the command prints nothing, <a href="#troubleshooting">check USB access</a>.</p>
+<div class="pair">
+<div>
+<div class="action">
+<div><strong>1. Select FPGA</strong> In <strong>ZTACHIP → Project</strong>, choose <strong>Bare metal</strong> and set <strong>Target</strong> to <strong>FPGA</strong>. The <strong>JTAG</strong> tab appears.</div>
+<img src="media/Documentation_images_arty_config.png" width="265" alt="Bare metal on FPGA">
 </div>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
-<div style="flex:1 1 310px;min-width:0"><strong>3. Open JTAG.</strong> Keep <strong>ZTACHIP · Digilent</strong>, <strong>Auto</strong> for the adapter, <strong>30 MHz</strong> for the clock and <strong>Auto</strong> for UART. If several boards appear, select yours by serial number.</div>
-<img src="media/Documentation_images_arty_jtabs.png" width="52" alt="JTAG tab" style="border-radius:4px">
+<div class="action">
+<div><strong>2. Open JTAG</strong> Keep <strong>ZTACHIP · Digilent</strong>, <strong>Auto</strong> for the adapter, <strong>30 MHz</strong> for the clock and <strong>Auto</strong> for UART. With multiple boards, choose yours by serial number.</div>
+<img src="media/Documentation_images_arty_jtabs.png" width="54" alt="JTAG tab">
 </div>
-<div style="margin:12px 0 16px;text-align:center;color:#475569;font-size:14px">
-<img src="media/Documentation_images_arty_jtag.png" width="318" alt="Example JTAG settings for the Digilent adapter and UART with automatic OpenOCD." style="display:block;margin:0 auto 4px;border-radius:7px">
-<span>Example serial port /dev/ttyUSB1 at 115200 baud, 8N1. Your port may differ.</span>
+<div class="action">
+<div><strong>3. Click Test connection</strong> VS Code starts OpenOCD automatically. The test reads the program counter (PC) and can pause a running application.</div>
+<img src="media/Documentation_images_arty_test.png" width="255" alt="Test connection">
 </div>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
-<div style="flex:1 1 310px;min-width:0"><strong>4. Click Test connection.</strong> VS Code starts OpenOCD automatically. Look for <code>Connected to</code> and a RISC-V program counter value. This test can reset or halt the board.</div>
-<img src="media/Documentation_images_arty_test.png" width="257" alt="Test connection" style="border-radius:4px">
+<div class="action">
+<div><strong>4. Return to Project</strong> Continue when you see <strong>Connected to</strong> followed by an address and a <strong>PC</strong> value.</div>
+<img src="media/Documentation_images_arty_project.png" width="62" alt="Project tab">
 </div>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
-<div style="flex:1 1 310px;min-width:0"><strong>5. Return to Project.</strong> For the chatbot, continue with <a href="#4-set-up-vlm-and-llm-files-with-tftp">TFTP</a>. For a camera test without models, skip to <a href="#6-run-micropython">MicroPython</a>.</div>
-<img src="media/Documentation_images_arty_project.png" width="66" alt="Project tab" style="border-radius:4px">
 </div>
-<p><strong>If the test fails</strong>, check that the Arty still has the ZTACHIP design loaded. Close any manually started OpenOCD instance. For <code>LIBUSB_ERROR_ACCESS</code>, repeat the USB setup in <a href="#1-install-the-software">step 1</a>, then reconnect the board. Reload <code>main.bit</code> if it lost power.</p>
-</section>
-<section class="sec"><h2 id="4-set-up-vlm-and-llm-files-with-tftp">4. Set up VLM and LLM files with TFTP</h2>
-<a id="35-demo-preparation"></a>
-<p>The chatbot uses a <strong>large language model (LLM)</strong> for text and a <strong>vision-language model (VLM)</strong> for camera questions. Bare metal and MicroPython use the same two files. Skip this section for <a href="#6-run-micropython">edge detection</a>.</p>
-<p><strong>1. Generate the files once.</strong> Use 64-bit Python 3.12 in Ubuntu and a fresh <code>generated</code> folder. The generator downloads the pinned SmolVLM2-256M checkpoint. For a local checkpoint, see the <a href="https://github.com/ztachip/ztachip/blob/master/SW/apps/llm/models/README.md">model instructions</a>.</p>
-<pre><code>sudo apt install python3-venv
-cd ~/ztachip/SW/apps/llm/models
-python3 -m venv .venv
-. .venv/bin/activate
-python -m pip install -r requirements.txt
-python generate_zuf.py --out-dir generated --embedding INT8 --fp16-subnormals off</code></pre>
-<p><strong>2. Connect Ethernet.</strong> Leave USB connected. Run a separate Ethernet cable from the Arty to a dedicated network port on the computer serving the files. In that port’s IPv4 settings, choose <strong>Manual</strong>.</p>
-<table>
-<tr><th>Device</th><th>IPv4 address</th><th>Setting</th></tr>
-<tr><td>TFTP computer</td><td><code>10.10.10.10</code></td><td>Mask <code>255.255.255.0</code>, no gateway</td></tr>
-<tr><td>Arty</td><td><code>10.10.10.99</code></td><td>Set by the demo firmware</td></tr>
-</table>
-<p>If the Windows host serves the files, set the address on Windows. If Ubuntu serves them in a VM, bridge the VM’s network adapter to that Ethernet port and set the address inside Ubuntu. Only the server should own <code>10.10.10.10</code>.</p>
-<p><strong>3. Put both files directly in the TFTP root.</strong> Keep the exact names and case. Configure your TFTP server to listen on <code>10.10.10.10</code> and allow TFTP on this private link.</p>
-<table>
-<tr><th>File in <code>generated/</code></th><th>What it contains</th></tr>
-<tr><td><code>TEXT_ZTA.ZUF</code></td><td>Language model and tokenizer</td></tr>
-<tr><td><code>VISION_ZTA_Z.ZUF</code></td><td>Vision encoder and projector</td></tr>
-</table>
-<details open>
-<summary style="color:#0b4b81"><strong>Ubuntu example · Start a temporary TFTP server</strong></summary>
-<p>If you need a server, run these commands in the same terminal. Find the Ethernet interface with address <code>10.10.10.10/24</code>.</p>
-<pre><code>sudo apt install dnsmasq-base
-sudo install -d -m 755 /srv/tftp/ztachip
-sudo install -m 644 generated/TEXT_ZTA.ZUF generated/VISION_ZTA_Z.ZUF /srv/tftp/ztachip/
-ip -br -4 address</code></pre>
-<p>Replace <code>enp3s0</code> below with that interface name. This starts only the file service on the selected interface.</p>
-<pre><code>IFACE=enp3s0
-sudo dnsmasq --keep-in-foreground --conf-file=/dev/null --port=0 \
-  --log-facility=- --bind-interfaces --interface=&quot;$IFACE&quot; \
-  --enable-tftp=&quot;$IFACE&quot; --tftp-root=/srv/tftp/ztachip</code></pre>
-</details>
-<p><strong>4. Keep the server running.</strong> Leave its terminal open while using the chatbot. During startup, look for requests from <code>10.10.10.99</code> for both filenames. A brief first request reads the file header. If you see “file not found”, check the folder and capitalization.</p>
-</section>
-<section class="sec"><h2 id="5-run-bare-metal">5. Run Bare metal</h2>
+<div class="photo">
+<img src="media/Documentation_images_arty_jtag.png" width="295" alt="Default JTAG settings for the Digilent Arty, including automatic UART selection.">
+<span>The serial port name may differ on your computer.</span>
+</div>
+</div>
+<h2 id="first-example">First example</h2>
+<h3 id="run-bare-metal">Run bare metal</h3>
+<a id="5-run-bare-metal"></a>
 <a id="36-upload-the-software-image-with-gdb"></a>
 <a id="361-bare-metal-mode"></a>
 <a id="37-start-the-image-transfer"></a>
-<a id="38-run-the-program"></a>
-<p>The C++ application starts with the chatbot. Start the <a href="#4-set-up-vlm-and-llm-files-with-tftp">TFTP server</a> first to try it. If the model download fails, the program advances to the camera demos after the timeout.</p>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
-<div style="flex:1 1 310px;min-width:0"><strong>1. Choose Bare metal and FPGA.</strong> In <strong>ZTACHIP → Project</strong>, check both fields. To see the entry point, press <code>Ctrl+P</code> and open <code>SW/src/main.cpp</code>.</div>
-<img src="media/Documentation_images_arty_config.png" width="270" alt="Program set to Bare metal and Target set to FPGA" style="border-radius:4px">
+<p>The quickest way to see the camera working is to run the built-in C++ demo. There’s no script to load. The program starts in <a href="https://github.com/ztachip/ztachip/blob/master/SW/src/main.cpp">SW/src/main.cpp</a>.</p>
+<div class="action">
+<div><strong>1. Check the project settings</strong> <strong>Program</strong> should be <strong>Bare metal</strong> and <strong>Target</strong> should be <strong>FPGA</strong>.</div>
+<img src="media/Documentation_images_arty_config.png" width="265" alt="Bare metal on FPGA">
 </div>
-<div style="margin:12px 0 16px;text-align:center;color:#475569;font-size:14px">
-<img src="media/Documentation_images_arty_bare-metal.png" width="858" alt="VS Code showing the ZTACHIP Project panel set to Bare metal and FPGA beside SW/src/main.cpp." style="display:block;margin:0 auto 4px;border-radius:7px">
+<div class="action">
+<div><strong>2. Click Run Without Debugging</strong> Or press <code>Ctrl+F5</code>. VS Code builds the application, loads it over USB and starts it. Wait for <strong>Running</strong>.</div>
+<img src="media/Documentation_images_arty_run.png" width="259" alt="Run Without Debugging">
 </div>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
-<div style="flex:1 1 310px;min-width:0"><strong>2. Click Build.</strong> Wait for <strong>SUCCESS</strong> in the VS Code <strong>Terminal</strong>. If you see <strong>FAILED</strong>, fix the first error before continuing.</div>
-<img src="media/Documentation_images_arty_build.png" width="127" alt="Build" style="border-radius:4px">
+<div class="check">
+<p><strong>Look at the VGA monitor.</strong> You may see <code>Download models. Please wait...</code>. With Ethernet disconnected, the program skips the chatbot after the request times out and goes straight to the four-view demo.</p>
 </div>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
-<div style="flex:1 1 310px;min-width:0"><strong>3. Click Run Without Debugging.</strong> The shortcut is <code>Ctrl+F5</code>. Watch <strong>Loading</strong> change to <strong>Running</strong>. The VGA monitor shows <code>Download models. Please wait...</code> while the board fetches the files.</div>
-<img src="media/Documentation_images_arty_run.png" width="262" alt="Run Without Debugging" style="border-radius:4px">
+<div class="result">
+<div class="photo">
+<img src="media/Documentation_images_arty_monitor.jpg" width="319" alt="Four camera tiles on the VGA monitor during the bare-metal demo.">
+<span>Four views on the Arty’s VGA output.</span>
 </div>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
-<div style="flex:1 1 310px;min-width:0"><strong>4. Try the chatbot.</strong> When the chatbot is ready, click <strong>ZTA Serial</strong> in the bottom panel. Type <code>What is a robot?</code> and press <code>Enter</code>. Watch the VGA monitor for the answer.</div>
-<img src="media/Documentation_images_arty_serial-tab.png" width="95" alt="ZTA Serial tab" style="border-radius:4px">
+<div>
+<p><strong>Top left</strong> — Object detection. Recognized objects get boxes and labels.</p>
+<p><strong>Top right</strong> — Edge detection. Outlines appear in white.</p>
+<p><strong>Bottom left</strong> — Harris corners. Look for marks on sharp corners.</p>
+<p><strong>Bottom right</strong> — Optical flow. Wave a hand to see motion. A still scene can look black.</p>
 </div>
-<p><strong>5. Ask about the camera image.</strong> Point the camera at an object. Type <code>$IMAGE</code> in ZTA Serial and press <code>Enter</code>. Wait for <strong>Ask something about the image</strong> on the monitor. Then enter <code>What do you see?</code> and press <code>Enter</code>.</p>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
-<div style="flex:1 1 310px;min-width:0"><strong>6. Switch demos.</strong> Press and release any of the four white pushbuttons on the Arty. From the chatbot, one press opens the four-view display. Press again to cycle through object detection, edge detection, Harris corners, optical flow and back to the chatbot.</div>
-<img src="media/Documentation_images_arty_buttons.png" width="96" alt="Arty pushbuttons BTN0 to BTN3" style="border-radius:4px">
 </div>
-<div style="margin:12px 0 16px;text-align:center;color:#475569;font-size:14px">
-<img src="media/Documentation_images_arty_monitor.jpg" width="310" alt="VGA monitor showing four simultaneous views of a camera scene." style="display:block;margin:0 auto 4px;border-radius:7px">
-<span>The four-view demo on a VGA monitor.</span>
+<div class="action">
+<div><strong>3. Try the individual views</strong> Press and release any user button, <strong>BTN0</strong> through <strong>BTN3</strong>, to cycle through object detection, edges, corners and optical flow. With Ethernet unplugged, the cycle returns to four views after skipping the chatbot.</div>
+<img src="media/Documentation_images_arty_buttons.png" width="96" alt="Arty user buttons">
 </div>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
-<div style="flex:1 1 310px;min-width:0"><strong>7. Click Stop Running.</strong> End the VS Code session before switching to MicroPython.</div>
-<img src="media/Documentation_images_arty_stop.png" width="262" alt="Stop Running" style="border-radius:4px">
+<div class="action">
+<div><strong>4. Click Stop Running</strong> End the VS Code session before switching programs. The board can continue running until you load the next application.</div>
+<img src="media/Documentation_images_arty_stop.png" width="259" alt="Stop Running">
 </div>
-</section>
-<section class="sec"><h2 id="6-run-micropython">6. Run MicroPython</h2>
+<details>
+<summary>Where are Build and the C++ source?</summary>
+<div class="action">
+<div><strong>Build without running</strong> Click <strong>Build</strong> in <strong>Project</strong>. Look for <strong>SUCCESS</strong> in <strong>Terminal</strong>. If it reports <strong>FAILED</strong>, start with the first error in that window.</div>
+<img src="media/Documentation_images_arty_build.png" width="126" alt="Build">
+</div>
+<p>Open <a href="https://github.com/ztachip/ztachip/blob/master/SW/src/vision_ai.cpp">SW/src/vision_ai.cpp</a> to see how the demo generates each view.</p>
+<div class="photo">
+<img src="media/Documentation_images_arty_bare-metal.png" width="860" alt="Bare metal and FPGA selected in the ZTACHIP panel beside the C++ entry point in VS Code.">
+</div>
+</details>
+<h3 id="run-micropython">Run MicroPython</h3>
+<a id="6-run-micropython"></a>
 <a id="15-micropython-integration-recommended"></a>
 <a id="362-micropython-mode-recommended"></a>
-<p>Load the interpreter once per session. You can then run different scripts without rebuilding the firmware.</p>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
-<div style="flex:1 1 310px;min-width:0"><strong>1. Choose MicroPython and FPGA.</strong> In <strong>ZTACHIP → Project</strong>, change <strong>Program</strong> to <strong>MicroPython</strong> and keep <strong>Target</strong> on <strong>FPGA</strong>.</div>
-<img src="media/Documentation_images_arty_micro.png" width="270" alt="Program set to MicroPython and Target set to FPGA" style="border-radius:4px">
+<p>Run the same four views with <a href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/advanced_example.py">advanced_example.py</a>. Keep the camera and monitor connected. You can use the same FPGA design and leave Ethernet unplugged.</p>
+<div class="action">
+<div><strong>1. Choose MicroPython</strong> In <strong>Project</strong>, change <strong>Program</strong> to <strong>MicroPython</strong>. Keep <strong>Target</strong> on <strong>FPGA</strong>.</div>
+<img src="media/Documentation_images_arty_micro.png" width="265" alt="MicroPython on FPGA">
 </div>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
-<div style="flex:1 1 310px;min-width:0"><strong>2. Click Build.</strong> The first build downloads the MicroPython source. Wait for <strong>SUCCESS</strong> in <strong>Terminal</strong>.</div>
-<img src="media/Documentation_images_arty_build.png" width="127" alt="Build" style="border-radius:4px">
+<div class="action">
+<div><strong>2. Click Run Without Debugging</strong> The first build downloads the MicroPython source. Wait for <strong>Running</strong>.</div>
+<img src="media/Documentation_images_arty_run.png" width="259" alt="Run Without Debugging">
 </div>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
-<div style="flex:1 1 310px;min-width:0"><strong>3. Click Run Without Debugging.</strong> Wait for <strong>Running</strong>.</div>
-<img src="media/Documentation_images_arty_run.png" width="262" alt="Run Without Debugging" style="border-radius:4px">
+<div class="action">
+<div><strong>3. Find the prompt</strong> Open <strong>ZTA Serial</strong> in the bottom panel. Click inside it and press <code>Enter</code> once if needed. Wait for <code>&gt;&gt;&gt;</code>.</div>
+<img src="media/Documentation_images_arty_serial-tab.png" width="101" alt="ZTA Serial tab">
 </div>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
-<div style="flex:1 1 310px;min-width:0"><strong>4. Open ZTA Serial.</strong> Look for the <code>&gt;&gt;&gt;</code> prompt. If the tab is hidden, press <code>Ctrl+Shift+P</code> and choose <strong>ZTACHIP: Open Serial</strong>. Press <code>Enter</code> once if needed.</div>
-<img src="media/Documentation_images_arty_serial-tab.png" width="95" alt="ZTA Serial tab" style="border-radius:4px">
+<div class="action"><div><strong>4. Copy the whole script</strong> In VS Code, press <code>Ctrl+P</code>. Enter <code>micropython/examples/advanced_example.py</code> and press <code>Enter</code>. Click in the editor, then press <code>Ctrl+A</code> and <code>Ctrl+C</code>.</div></div>
+<div class="action">
+<div><strong>5. Click Paste &amp; Run</strong> The button is at the top right of <strong>ZTA Serial</strong>. The script runs on the board as soon as the transfer finishes.</div>
+<img src="media/Documentation_images_arty_paste.png" width="96" alt="Paste & Run">
 </div>
-<p><strong>5. Check the interpreter.</strong> Copy both lines below to the clipboard.</p>
-<pre><code>import zta
-print(&quot;ZTACHIP is ready&quot;)</code></pre>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
-<div style="flex:1 1 310px;min-width:0"><strong>Click Paste &amp; Run.</strong> The button is at the upper right of <strong>ZTA Serial</strong>. Expect <code>ZTACHIP is ready</code> followed by a new <code>&gt;&gt;&gt;</code> prompt.</div>
-<img src="media/Documentation_images_arty_paste.png" width="94" alt="Paste &amp; Run" style="border-radius:4px">
+<div class="check">
+<p><strong>Check the VGA monitor.</strong> You should see the same four views as in Bare metal. Move something in front of the camera to check the motion view.</p>
 </div>
-<div style="margin:12px 0 16px;text-align:center;color:#475569;font-size:14px">
-<img src="media/Documentation_images_arty_micropython.png" width="880" alt="MicroPython selected for the FPGA, with edge_detection.py open and example output in ZTA Serial." style="display:block;margin:0 auto 4px;border-radius:7px">
-<span>Example session with the script in the editor and the board’s prompt below it.</span>
+<div class="photo">
+<img src="media/Documentation_images_arty_micropython.png" width="890" alt="VS Code showing advanced_example.py open, MicroPython running on FPGA and the Paste and Run button above an empty serial prompt.">
+<span>Copy from the editor above. Send the script from ZTA Serial below.</span>
 </div>
-<p><strong>6. Open the edge detection example.</strong> Press <code>Ctrl+P</code>, enter <code>micropython/examples/edge_detection.py</code> and press <code>Enter</code>. In the editor, use <code>Ctrl+A</code> then <code>Ctrl+C</code> to copy the entire script.</p>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
-<div style="flex:1 1 310px;min-width:0"><strong>7. Click Paste &amp; Run in ZTA Serial.</strong> The VGA monitor should show live outlines and the processing time in milliseconds. Move an object in front of the camera and watch the edges move.</div>
-<img src="media/Documentation_images_arty_paste.png" width="94" alt="Paste &amp; Run" style="border-radius:4px">
+<div class="action">
+<div><strong>6. Return to the prompt</strong> Press a user button once. The script exits and <code>&gt;&gt;&gt;</code> returns. You can edit and resend the script without rebuilding MicroPython.</div>
+<img src="media/Documentation_images_arty_buttons.png" width="96" alt="Arty user buttons">
 </div>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
-<div style="flex:1 1 310px;min-width:0"><strong>8. Return to the prompt.</strong> Press and release a white Arty pushbutton. Wait for <code>&gt;&gt;&gt;</code> before sending another script.</div>
-<img src="media/Documentation_images_arty_buttons.png" width="96" alt="Arty pushbuttons BTN0 to BTN3" style="border-radius:4px">
+<div class="action">
+<div><strong>7. End the session</strong> Click <strong>Stop Running</strong> before switching back to Bare metal.</div>
+<img src="media/Documentation_images_arty_stop.png" width="259" alt="Stop Running">
 </div>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
-<div style="flex:1 1 310px;min-width:0"><strong>9. Optional · Run the chatbot.</strong> Start <a href="#4-set-up-vlm-and-llm-files-with-tftp">TFTP</a>. Open <code>micropython/examples/chatbot.py</code>, copy the whole script and click <strong>Paste &amp; Run</strong>. After the models load, enter a question in <strong>ZTA Serial</strong> or type <code>$IMAGE</code> and press <code>Enter</code>. This script describes the picture automatically.</div>
-<img src="media/Documentation_images_arty_paste.png" width="94" alt="Paste &amp; Run" style="border-radius:4px">
+<details>
+<summary>How to send the script with the keyboard</summary>
+<p>Click in <strong>ZTA Serial</strong> at <code>&gt;&gt;&gt;</code>. Press <code>Ctrl+E</code> and wait for <code>===</code>. Paste the script, then press <code>Ctrl+D</code> to execute it. Press <code>Ctrl+C</code> to cancel paste mode.</p>
+</details>
+<h2 id="advanced-example">Advanced example</h2>
+<h3 id="download-the-zuf-files">Download the ZUF files</h3>
+<a id="4-set-up-vlm-and-llm-files-with-tftp"></a>
+<a id="35-demo-preparation"></a>
+<p><strong>Ask the board about a camera image.</strong> The Bare metal chatbot uses a language model for text and a vision encoder to interpret the picture. The FPGA loads both files over Ethernet. Use the prebuilt SmolVLM2-256M files from the <a href="https://github.com/ztachip/ztachip/releases/tag/VLM_SUPPORT">VLM_SUPPORT release on GitHub</a>.</p>
+<p><strong>Download both files</strong> to <code>~/Downloads</code> on Ubuntu. Keep the names and capitalization exactly as shown. You can also find these links under <strong>Assets</strong> on the release page.</p>
+<div class="downloads">
+<a href="https://github.com/ztachip/ztachip/releases/download/VLM_SUPPORT/TEXT_ZTA.ZUF"><strong>TEXT_ZTA.ZUF</strong><span>Language model (LLM) and tokenizer</span><small>121,099,489 bytes</small></a>
+<a href="https://github.com/ztachip/ztachip/releases/download/VLM_SUPPORT/VISION_ZTA_Z.ZUF"><strong>VISION_ZTA_Z.ZUF</strong><span>Vision encoder and projector for the VLM</span><small>105,502,337 bytes</small></a>
 </div>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
-<div style="flex:1 1 310px;min-width:0"><strong>10. Click Stop Running.</strong> This disconnects the serial port. The program continues running on the board.</div>
-<img src="media/Documentation_images_arty_stop.png" width="262" alt="Stop Running" style="border-radius:4px">
+<details>
+<summary>Download both files from Ubuntu Terminal instead</summary>
+<pre data-lang="bash"><code>mkdir -p ~/Downloads
+cd ~/Downloads
+release=https://github.com/ztachip/ztachip/releases/download/VLM_SUPPORT
+curl -fLO &quot;$release/TEXT_ZTA.ZUF&quot;
+curl -fLO &quot;$release/VISION_ZTA_Z.ZUF&quot;</code></pre>
+</details>
+<details>
+<summary>Verify the downloads or use a local model checkpoint</summary>
+<p>Run this check on Ubuntu. Both filenames should report <code>OK</code>. If either fails, download that file again before starting TFTP.</p>
+<pre data-lang="bash"><code>cd ~/Downloads
+sha256sum -c &lt;&lt;&#x27;ZUF&#x27;
+e1f83c78d6ea15be695d6ca4af1de8f10d7f127a1ae6fbb40b96df185c5b1d44  TEXT_ZTA.ZUF
+4db3efdb5718723a9892661557a77899a36d8268f767b2c13586032523cda66c  VISION_ZTA_Z.ZUF
+ZUF</code></pre>
+<p>To build the files yourself from SmolVLM2-256M, follow the <a href="https://github.com/ztachip/ztachip/blob/master/SW/apps/llm/models/README.md">ZUF generator instructions</a>. Use <code>--target zta</code> and <code>--verify-known</code> for the reference model. Copy the two ZUF outputs from <code>SW/apps/llm/models/generated/</code> to <code>~/Downloads</code>.</p>
+</details>
+<h3 id="start-the-tftp-server">Start the TFTP server</h3>
+<p>The Arty uses <strong>USB</strong> to load the program and <strong>Ethernet</strong> to fetch the two model files from a TFTP file server. Leave both cables connected during the chatbot demo.</p>
+<h4 id="1-set-the-computers-ethernet-address">1. Set the computer’s Ethernet address</h4>
+<p>Connect the Arty directly to a dedicated wired port on your computer. In Ubuntu, open <strong>Settings → Network</strong> and click the gear beside <strong>Wired</strong>. Open <strong>IPv4</strong>. Select <strong>Manual</strong>, enter the address and netmask below, leave the gateway blank and apply. Reconnect the wired interface.</p>
+<table>
+<tr><th>Device</th><th>IPv4 address</th><th>How to set it</th></tr>
+<tr><td>TFTP computer</td><td><code>10.10.10.10</code></td><td>Netmask <code>255.255.255.0</code> (prefix <code>/24</code>)</td></tr>
+<tr><td>Arty A7</td><td><code>10.10.10.99</code></td><td>Already set by the demo firmware</td></tr>
+</table>
+<details>
+<summary>Using Windows with an Ubuntu VM or an existing TFTP server?</summary>
+<p>Choose <strong>one</strong> computer to serve the files.</p>
+<ul>
+<li><strong>Ubuntu guest</strong> — bridge a network adapter to the physical Ethernet port. Assign <code>10.10.10.10</code> inside Ubuntu and continue below.</li>
+<li><strong>Windows host</strong> — assign <code>10.10.10.10</code> to the Windows Ethernet port. Bind your TFTP server to that address and place both files directly in its download folder. Keep the Digilent USB device attached to Ubuntu for VS Code.</li>
+</ul>
+<p>If a server is already running, skip the Ubuntu server commands. Allow TFTP on the private link and use a server that supports large file transfers with block number rollover.</p>
+</details>
+<h4 id="2-put-both-files-in-the-servers-root-folder">2. Put both files in the server’s root folder</h4>
+<p>On Ubuntu, run these commands once with internet access. The server will expose only the files in <code>/srv/tftp/ztachip</code>.</p>
+<pre data-lang="bash"><code>sudo apt install dnsmasq-base
+sudo install -d -m 755 /srv/tftp/ztachip
+cd ~/Downloads
+sudo install -m 644 TEXT_ZTA.ZUF VISION_ZTA_Z.ZUF /srv/tftp/ztachip/
+ls -l /srv/tftp/ztachip</code></pre>
+<p>Check that both filenames and sizes match the <a href="#download-the-zuf-files">downloads</a>. The board requests these names directly, with no subfolder.</p>
+<h4 id="3-start-the-server-before-running-the-chatbot">3. Start the server before running the chatbot</h4>
+<p>Find the interface with address <code>10.10.10.10/24</code>. Its name appears in the first column.</p>
+<pre data-lang="bash"><code>ip -br -4 address</code></pre>
+<p>Replace <code>enp3s0</code> in the first line with that interface name. Run this block each time you need to start the server.</p>
+<pre data-lang="bash"><code>IFACE=enp3s0
+sudo dnsmasq --keep-in-foreground --conf-file=/dev/null --port=0 \
+  --log-facility=- --bind-interfaces --interface=&quot;$IFACE&quot; \
+  --enable-tftp=&quot;$IFACE&quot; --tftp-root=/srv/tftp/ztachip</code></pre>
+<div class="check">
+<p><strong>Leave this terminal open.</strong> An idle server waits for the Arty. When you launch the chatbot, look for requests from <code>10.10.10.99</code>. Press <code>Ctrl+C</code> in this terminal when you’re finished with the server.</p>
 </div>
-<p><strong>To paste manually</strong>, click inside ZTA Serial at <code>&gt;&gt;&gt;</code>. Press <code>Ctrl+E</code>. When <code>===</code> appears, paste the script and press <code>Ctrl+D</code> to run it. Use <code>Ctrl+C</code> to cancel paste mode.</p>
-<p>See the <a href="MicropythonUserGuide.html">MicroPython user guide</a> for more examples and <a href="AI.html">AI-assisted development</a> for the development workflow.</p></section><nav class="pagerbar"><button class="pbtn" id="pgprev" onclick="secStep(-1)"><span class="arrow">&#9664;</span><span class="lbl" id="pgprevlbl">Previous</span></button><span class="pgcount" id="pgcount"></span><button class="pbtn" id="pgnext" onclick="secStep(1)"><span class="lbl" id="pgnextlbl">Next</span><span class="arrow">&#9654;</span></button></nav></div></div>
-<script>
-function navToggle() { document.body.classList.toggle('nav-hidden'); }
-// on a phone the panel starts hidden, so the document is what you see first
-if (window.matchMedia('(max-width:820px)').matches) {
-    document.body.classList.add('nav-hidden');
-}
-// choosing a section on a phone closes the panel again
-document.addEventListener('click', function (e) {
-    var link = e.target.closest && e.target.closest('.side a');
-    if (link && window.matchMedia('(max-width:820px)').matches) {
-        document.body.classList.add('nav-hidden');
-    }
-});
-</script>
-
-<script>
-(function () {
-    var secs = [].slice.call(document.querySelectorAll('.main .sec')),
-        up = document.getElementById('secprev'),
-        down = document.getElementById('secnext'),
-        bprev = document.getElementById('pgprev'),
-        bnext = document.getElementById('pgnext'),
-        plabel = document.getElementById('pgprevlbl'),
-        nlabel = document.getElementById('pgnextlbl'),
-        count = document.getElementById('pgcount'),
-        page = {},                       // heading id -> page holding it
-        cur = 0;
-    if (secs.length < 2) { return; }
-    secs.forEach(function (s, i) {
-        [].slice.call(s.querySelectorAll('[id]')).forEach(function (el) {
-            page[el.id] = i;
+<h3 id="use-the-chatbot">Use the chatbot</h3>
+<a id="38-run-the-program"></a>
+<p>Keep Ethernet connected and the <a href="#start-the-tftp-server">TFTP server</a> running.</p>
+<div class="action">
+<div><strong>1. Return to Bare metal</strong> Stop any active session. Select <strong>Bare metal</strong> and <strong>FPGA</strong> in <strong>Project</strong>.</div>
+<img src="media/Documentation_images_arty_config.png" width="265" alt="Bare metal on FPGA">
+</div>
+<div class="action">
+<div><strong>2. Click Run Without Debugging</strong> The chatbot starts first. This time, the board should find both files on the server.</div>
+<img src="media/Documentation_images_arty_run.png" width="259" alt="Run Without Debugging">
+</div>
+<p>Watch <strong>ZTA Serial</strong> for <code>Loading model file VISION_ZTA_Z.ZUF</code> and <code>Loading model file TEXT_ZTA.ZUF</code>. The transfer counters show progress. Wait for the blinking cursor on the VGA monitor.</p>
+<div class="action">
+<div><strong>3. Ask a text question</strong> Click in <strong>ZTA Serial</strong> and type <code>What is a robot?</code>. Press <code>Enter</code> and read the answer on the monitor.</div>
+<img src="media/Documentation_images_arty_serial-tab.png" width="101" alt="ZTA Serial tab">
+</div>
+<h4 id="ask-about-an-image">Ask about an image</h4>
+<p>Point the camera at an object. Type <code>$IMAGE</code> on a line by itself in ZTA Serial and press <code>Enter</code>.</p>
+<p>Wait for <strong>Ask something about the image</strong> on the monitor. Enter <code>What do you see?</code> and press <code>Enter</code>.</p>
+<div class="note">
+<p><strong>Wait for the cursor before typing.</strong> Any keystroke during image processing or answer generation cancels the operation. Follow-up questions reuse the captured image. Enter <code>$IMAGE</code> again to take a new picture.</p>
+</div>
+<div class="action">
+<div><strong>Return to the camera demo</strong> Press and release a user button to see the four views again. <a href="https://www.youtube.com/watch?v=032UpIU4tdA">Watch the demo video</a>.</div>
+<img src="media/Documentation_images_arty_buttons.png" width="96" alt="Arty user buttons">
+</div>
+<h2 id="help">Help</h2>
+<h3 id="troubleshooting">Troubleshooting</h3>
+<details>
+<summary>Ubuntu cannot find the board or reports LIBUSB_ERROR_ACCESS</summary>
+<p>If <code>lsusb -d 0403:6010</code> prints nothing, check board power and the USB <strong>data</strong> cable. In VirtualBox, select <strong>Devices → USB</strong> and attach the Digilent device to Ubuntu.</p>
+<p>For <code>LIBUSB_ERROR_ACCESS</code>, run <code>sudo ./tools/openocd/setup-usb.sh</code> from <code>~/ztachip</code>. Reconnect USB or reattach the device to the guest. If the board lost power, wait for the <strong>DONE</strong> LED to light.</p>
+</details>
+<details>
+<summary>Test connection fails, or loading stops</summary>
+<p>Close Vivado’s hardware target and any manually started OpenOCD instance. A lit DONE LED confirms configuration but cannot identify the design. Confirm that the matching <a href="Vivado.html">ZTACHIP bitstream</a> is loaded. In <strong>JTAG</strong>, select <strong>Open last OpenOCD log</strong>, then retry <strong>Test connection</strong>. If the processor no longer responds, power-cycle the board and reload the design as needed.</p>
+</details>
+<details>
+<summary>ZTA Serial is missing or there is no prompt</summary>
+<p>Wait for <strong>Running</strong>. Press <code>Ctrl+Shift+P</code> and select <strong>ZTACHIP: Open Serial</strong>. Close any other terminal using the board’s serial port. Check <strong>JTAG → UART port</strong> and choose <strong>Auto</strong> for a single Arty. The board uses 115200 baud, 8N1, no flow control. Only MicroPython shows <code>&gt;&gt;&gt;</code>. Click inside the terminal and press <code>Enter</code>.</p>
+</details>
+<details>
+<summary>The monitor is blank or the edges do not move</summary>
+<p>Check the VGA input on the monitor. In MicroPython, confirm you sent the whole script using <strong>Paste &amp; Run</strong>. The <code>&gt;&gt;&gt;</code> prompt by itself does not start the camera. With power disconnected, <a href="#connect-the-board">check the Pmod locations and camera wiring</a>.</p>
+</details>
+<details>
+<summary>The chatbot skips to camera demos or reports “Could not load model file”</summary>
+<p>Check the <a href="#start-the-tftp-server">server terminal</a>. No requests usually means the wrong network interface, a blocked transfer or a disconnected cable. For a missing file, check that the two original filenames are directly in the TFTP root. For a transfer that always stops partway through, check large-file support.</p>
+<p>The board first reads a short header, then requests the whole file. Some servers report that first request as aborted. Check that the full transfer follows and that the chatbot reaches its prompt.</p>
+</details>
+<h4 id="next-time">Next time</h4>
+<p>Power on the Arty, <a href="Vivado.html#check-startup">check the DONE LED</a> and run <code>code ~/ztachip</code> in Ubuntu Terminal. Start TFTP only if you’re using the chatbot. Choose the program in VS Code and click <strong>Run Without Debugging</strong>. VS Code builds any changed files first.</p>
+<p><a href="MicropythonUserGuide.html">MicroPython guide</a> · <a href="AI.html">AI-assisted application development</a></p></main>
+    </div>
+    <script>// The guides, section links and commands also work without JavaScript.
+(() => {
+    const menu = document.querySelector('aside details');
+    const narrow = matchMedia('(max-width:900px)');
+    const links = [...menu.querySelectorAll('a')];
+    const sections = links.map(a => document.getElementById(a.hash.slice(1)));
+    let active;
+    function highlight() {
+        const y = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 32;
+        let index = 0;
+        sections.forEach((section, i) => {
+            if (section.getBoundingClientRect().top <= y) index = i;
         });
-    });
-
-    function heading(s) {
-        return s.querySelector('h2, h3') || s.querySelector('h1, h4');
-    }
-    function label(s) {
-        var h = heading(s);
-        return h ? h.textContent.replace(/\s+/g, ' ').trim() : '';
-    }
-    function show(i, hash) {
-        if (i < 0 || i >= secs.length) { return; }
-        secs[cur].classList.remove('on');
-        cur = i;
-        secs[cur].classList.add('on');
-        window.scrollTo(0, 0);
-        if (hash !== false) { stamp(heading(secs[cur])); }
-        mark();
-    }
-    function stamp(el) {
-        if (el && el.id) {
-            try { history.replaceState(null, '', '#' + el.id); } catch (e) { }
+        if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2)
+            index = links.length - 1;
+        if (active === links[index]) return;
+        active?.removeAttribute('aria-current');
+        active = links[index];
+        active.setAttribute('aria-current', 'location');
+        if (!narrow.matches) {
+            const aside = menu.parentElement;
+            const box = aside.getBoundingClientRect(), link = active.getBoundingClientRect();
+            if (!index) aside.scrollTop = 0;
+            else if (link.bottom > box.bottom) aside.scrollTop += link.bottom - box.bottom + 18;
+            else if (link.top < box.top) aside.scrollTop += link.top - box.top - 18;
         }
     }
-    // label the pager with its destinations, and dim it at either end
-    function mark() {
-        var back = cur > 0, on = cur < secs.length - 1;
-        [up, bprev].forEach(function (b) { b.classList.toggle('off', !back); });
-        [down, bnext].forEach(function (b) { b.classList.toggle('off', !on); });
-        up.title = back ? 'Previous: ' + label(secs[cur - 1]) : 'Previous section';
-        down.title = on ? 'Next: ' + label(secs[cur + 1]) : 'Next section';
-        plabel.textContent = back ? label(secs[cur - 1]) : 'Previous';
-        nlabel.textContent = on ? label(secs[cur + 1]) : 'Next';
-        count.textContent = (cur + 1) + ' of ' + secs.length;
-        var was = document.querySelectorAll('.side a.here');
-        for (var k = 0; k < was.length; k++) { was[k].classList.remove('here'); }
-        var h = heading(secs[cur]),
-            link = h && document.querySelector('.side a[href="#' + h.id + '"]');
-        if (link) {
-            link.classList.add('here');
-            if (link.scrollIntoView) { link.scrollIntoView({block: 'nearest'}); }
-        }
+    function layout() {
+        menu.open = !narrow.matches;
+        highlight();
     }
-    window.secStep = function (d) { show(cur + d); };
-
-    // a link to a heading opens the page holding it, then scrolls to it
-    document.addEventListener('click', function (e) {
-        var a = e.target.closest && e.target.closest('a[href^="#"]');
-        if (!a) { return; }
-        var id = a.getAttribute('href').slice(1), i = page[id];
-        if (i === undefined) { return; }
-        e.preventDefault();
-        if (i !== cur) { show(i, false); }
-        var el = document.getElementById(id);
-        if (el && el !== heading(secs[i])) { el.scrollIntoView(); }
-        stamp(el);
+    layout();
+    narrow.addEventListener('change', layout);
+    window.addEventListener('scroll', highlight, {passive: true});
+    window.addEventListener('load', highlight);
+    window.addEventListener('resize', highlight);
+    document.addEventListener('click', event => {
+        if (narrow.matches && !event.target.closest('aside summary')) menu.open = false;
     });
-    // arriving with #section in the address bar opens that page
-    function fromHash() {
-        var id = decodeURIComponent(location.hash.slice(1)), i = page[id];
-        if (i === undefined) { mark(); return; }
-        show(i, false);
-        var el = document.getElementById(id);
-        if (el && el !== heading(secs[i])) { el.scrollIntoView(); }
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && narrow.matches && menu.open) {
+            menu.open = false;
+            menu.querySelector('summary').focus();
+        }
+    });
+
+    document.querySelectorAll('pre[data-lang]').forEach(pre => {
+        const snippet = document.createElement('div');
+        const bar = document.createElement('div');
+        const copy = document.createElement('button');
+        snippet.className = 'snippet';
+        bar.textContent = pre.dataset.lang === 'tcl' ? 'Vivado Tcl Console' : 'Ubuntu Terminal';
+        copy.textContent = 'Copy';
+        copy.setAttribute('aria-live', 'polite');
+        let reset;
+        copy.onclick = async () => {
+            const code = pre.querySelector('code');
+            try {
+                await navigator.clipboard.writeText(code.textContent);
+                copy.textContent = 'Copied';
+            } catch {
+                const range = document.createRange();
+                range.selectNodeContents(code);
+                getSelection().removeAllRanges();
+                getSelection().addRange(range);
+                copy.textContent = 'Press Ctrl+C';
+            }
+            clearTimeout(reset);
+            reset = setTimeout(() => { copy.textContent = 'Copy'; }, 2400);
+        };
+        pre.before(snippet);
+        bar.append(copy);
+        snippet.append(bar, pre);
+    });
+
+    // Keep diagrams readable at their native resolution without loading other assets.
+    if (typeof HTMLDialogElement !== 'undefined') {
+        const viewer = document.createElement('dialog');
+        const close = document.createElement('button');
+        close.textContent = 'Close';
+        viewer.setAttribute('aria-label', 'Enlarged illustration');
+        document.body.append(viewer);
+        viewer.onclick = () => viewer.close();
+        document.querySelectorAll('.photo img').forEach(img => {
+            const zoom = document.createElement('button');
+            zoom.className = 'zoom';
+            zoom.title = 'Enlarge image';
+            zoom.setAttribute('aria-label', 'Enlarge image. ' + img.alt);
+            img.before(zoom);
+            zoom.append(img);
+            zoom.onclick = () => {
+                const large = img.cloneNode();
+                large.removeAttribute('width');
+                viewer.replaceChildren(close, large);
+                viewer.showModal();
+            };
+        });
     }
-    window.addEventListener('hashchange', fromHash);
-    fromHash();
+    let folded;
+    window.addEventListener('beforeprint', () => {
+        folded = document.querySelectorAll('main details:not([open])');
+        folded.forEach(section => { section.open = true; });
+    });
+    window.addEventListener('afterprint', () => folded?.forEach(section => { section.open = false; }));
 })();
 </script>
-
+    
 <script>
 (function () {
     function followPCLink() {
