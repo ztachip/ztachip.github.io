@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Getting Started with ztachip on an FPGA</title>
+<title>Getting started with ZTACHIP on the Arty A7-100T</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%2222%22%20y%3D%222%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%2242%22%20y%3D%222%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%222%22%20y%3D%2222%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%232fd3c0%22/%3E%3Crect%20x%3D%2242%22%20y%3D%2222%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%222%22%20y%3D%2242%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2242%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%2242%22%20y%3D%2242%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3C/svg%3E">
 <style>
 :root { color-scheme: light; }
@@ -129,378 +129,252 @@ body.nav-hidden .side { display:none; }
 </head>
 <body>
 <div class="layout"><div class="side">
-<div class="plate">Getting Started with ztachip on an FPGA</div>
+<div class="plate">Getting started with ZTACHIP on the Arty A7-100T</div>
 <b>Contents</b>
 <ul>
-<li><a href="#1-software-build-procedure">1. Software Build Procedure</a></li>
-<ul>
-<li><a href="#11-prerequisites-ubuntu">1.1 Prerequisites</a></li>
-<li><a href="#12-download-and-build-the-risc-v-toolchain">1.2 Download and Build the RISC-V Toolchain</a></li>
-<ul>
-<li><a href="#121-option-1-use-the-prebuilt-toolchain">1.2.1 Option 1: Use the Prebuilt Toolchain</a></li>
-<li><a href="#122-option-2-build-the-toolchain-from-source">1.2.2 Option 2: Build the Toolchain from Source</a></li>
+<li><a href="#1-install-the-software">1. Install the software</a></li>
+<li><a href="#2-connect-and-program-the-arty">2. Connect and program the Arty</a></li>
+<li><a href="#3-check-the-connection">3. Check the connection</a></li>
+<li><a href="#4-set-up-vlm-and-llm-files-with-tftp">4. Set up VLM and LLM files with TFTP</a></li>
+<li><a href="#5-run-bare-metal">5. Run Bare metal</a></li>
+<li><a href="#6-run-micropython">6. Run MicroPython</a></li>
 </ul>
-<li><a href="#13-download-ztachip">1.3 Download ztachip</a></li>
-<li><a href="#14-build-ztachip">1.4 Build ztachip</a></li>
-<li><a href="#15-micropython-integration-recommended">1.5 MicroPython Integration</a></li>
-</ul>
-<li><a href="#2-fpga-build-procedure">2. FPGA Build Procedure</a></li>
-<ul>
-<li><a href="#21-installing-vivado-webpack-edition">2.1 Installing Vivado WebPACK Edition</a></li>
-<li><a href="#22-create-the-project-file">2.2 Create the Project File</a></li>
-<li><a href="#23-build-and-flash-the-fpga-image">2.3 Build and Flash the FPGA Image</a></li>
-<li><a href="#24-support-for-open-source-toolchains">2.4 Support for Open-Source Toolchains</a></li>
-</ul>
-<li><a href="#3-running-the-demos">3. Running the Demos</a></li>
-<ul>
-<li><a href="#31-preparing-the-hardware">3.1 Preparing the Hardware</a></li>
-<li><a href="#32-open-the-serial-port">3.2 Open the Serial Port</a></li>
-<li><a href="#33-download-and-build-openocd">3.3 Download and Build OpenOCD</a></li>
-<li><a href="#34-launch-openocd">3.4 Launch OpenOCD</a></li>
-<li><a href="#35-demo-preparation">3.5 Demo Preparation</a></li>
-<li><a href="#36-upload-the-software-image-with-gdb">3.6 Upload the Software Image with GDB</a></li>
-<ul>
-<li><a href="#361-bare-metal-mode">3.6.1 Bare-Metal Mode</a></li>
-<li><a href="#362-micropython-mode-recommended">3.6.2 MicroPython Mode</a></li>
-</ul>
-<li><a href="#37-start-the-image-transfer">3.7 Start the Image Transfer</a></li>
-<li><a href="#38-run-the-program">3.8 Run the Program</a></li>
-<li><a href="#39-benchmark">3.9 Benchmark</a></li>
-<ul>
-<li><a href="#391-benchmark-results">3.9.1 Benchmark Results</a></li>
-<li><a href="#392-conclusion">3.9.2 Conclusion</a></li>
-</ul>
-</ul>
-<li><a href="#4-ai-assisted-application-development">4. AI-Assisted Application Development</a></li>
-<li><a href="#5-porting-ztachip-to-other-fpgas-asics-and-socs">5. Porting ztachip to Other FPGAs, ASICs, and SoCs</a></li>
-<ul>
-<li><a href="#51-porting-the-hardware-stack">5.1 Porting the Hardware Stack</a></li>
-<li><a href="#52-porting-the-software-stack">5.2 Porting the Software Stack</a></li>
-</ul>
-<li><a href="#6-running-ztachip-in-rtl-simulation">6. Running ztachip in RTL Simulation</a></li>
-<ul>
-<li><a href="#61-build-the-simulation-image">6.1 Build the Simulation Image</a></li>
-<li><a href="#62-compile-and-run-the-rtl">6.2 Compile and Run the RTL</a></li>
-</ul>
-</ul>
-</div><div class="main"><div class="navbar"><button class="navbtn navtoggle" onclick="navToggle()" title="Show or hide the contents" aria-label="Contents"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="2" rx="1"/><rect x="1" y="5" width="14" height="2" rx="1"/><rect x="1" y="9" width="14" height="2" rx="1"/><rect x="1" y="13" width="14" height="2" rx="1"/></svg></button><a class="navbtn" href="index.html" title="Home" aria-label="Home"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2 0.7 7.6h1.9V14.6h4V10.4h2.8v4.2h4V7.6h1.9z"/></svg></a><span class="gap"></span><button class="navbtn" id="secprev" onclick="secStep(-1)" title="Previous section" aria-label="Previous section"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.4 14.1 9.5 12.7 10.9 8 6.2 3.3 10.9 1.9 9.5z"/></svg></button><button class="navbtn" id="secnext" onclick="secStep(1)" title="Next section" aria-label="Next section"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12.6 1.9 6.5 3.3 5.1 8 9.8 12.7 5.1 14.1 6.5z"/></svg></button></div><section class="sec on"><h1 id="getting-started-with-ztachip-on-an-fpga">Getting Started with ztachip on an FPGA</h1>
+</div><div class="main"><div class="navbar"><button class="navbtn navtoggle" onclick="navToggle()" title="Show or hide the contents" aria-label="Contents"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="2" rx="1"/><rect x="1" y="5" width="14" height="2" rx="1"/><rect x="1" y="9" width="14" height="2" rx="1"/><rect x="1" y="13" width="14" height="2" rx="1"/></svg></button><a class="navbtn" href="index.html" title="Home" aria-label="Home"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2 0.7 7.6h1.9V14.6h4V10.4h2.8v4.2h4V7.6h1.9z"/></svg></a><span class="gap"></span><button class="navbtn" id="secprev" onclick="secStep(-1)" title="Previous section" aria-label="Previous section"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.4 14.1 9.5 12.7 10.9 8 6.2 3.3 10.9 1.9 9.5z"/></svg></button><button class="navbtn" id="secnext" onclick="secStep(1)" title="Next section" aria-label="Next section"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12.6 1.9 6.5 3.3 5.1 8 9.8 12.7 5.1 14.1 6.5z"/></svg></button></div><section class="sec on"><h1 id="getting-started-with-ztachip-on-the-arty-a7-100t">Getting started with ZTACHIP on the Arty A7-100T</h1>
+<a id="getting-started-with-ztachip-on-an-fpga"></a>
 <a id="getting-started-with-ztachip-on-an-fpga-or-pc"></a>
 <a id="getting-started-running-a-visionai-demo-on-artix-7-fpga"></a>
-<p>Use Sections 1–3 to build and run the vision and AI demos on a Digilent Arty A7 board and review the benchmark results.</p>
-<p><strong>Starting on a PC?</strong> Open <a href="AI.html#2-run-the-pc-simulator">From C++ to FPGA with AI</a> for the Windows and Linux simulator, VS Code, chatbot models and C++ application walkthrough.</p>
-<p><a href="#5-porting-ztachip-to-other-fpgas-asics-and-socs">Section 5</a> covers porting ztachip to another FPGA, ASIC or SoC. <a href="#6-running-ztachip-in-rtl-simulation">Section 6</a> describes how to simulate the hardware design.</p>
-<h2 id="1-software-build-procedure">1. Software Build Procedure</h2>
-<h3 id="11-prerequisites-ubuntu">1.1 Prerequisites (Ubuntu)</h3>
-<p>Install the required Ubuntu packages:</p>
-<pre><code>sudo apt-get install autoconf automake autotools-dev curl python3 \
-    libmpc-dev libmpfr-dev libgmp-dev gawk build-essential \
-    bison flex texinfo gperf libtool patchutils bc \
-    zlib1g-dev libexpat-dev python3-pip
-
-pip3 install numpy</code></pre>
+<p>Use <strong>Visual Studio Code</strong> to run camera demos on a <strong>Digilent Arty A7-100T</strong>. Choose <a href="#5-run-bare-metal">Bare metal</a> for the built-in C++ demos or <a href="#6-run-micropython">MicroPython</a> to run a script from the editor.</p>
+<div style="border-left:4px solid #168276;background:#eef8f5;padding:12px 16px;border-radius:4px"><strong>First run?</strong> Follow steps 1–3. For a quick camera test, go straight to <a href="#6-run-micropython">MicroPython edge detection</a>. For the chatbot, set up <a href="#4-set-up-vlm-and-llm-files-with-tftp">TFTP</a> first.</div>
+<h2 id="1-install-the-software">1. Install the software</h2>
+<a id="1-software-build-procedure"></a>
+<a id="33-download-and-build-openocd"></a>
+<p>Use <strong>Ubuntu Desktop 24.04 LTS, x86-64</strong>, with internet access. Reserve at least 6 GB for the toolchain plus space for builds, models and Vivado. On Windows, you can run Ubuntu in <a href="https://www.virtualbox.org/wiki/Downloads">Oracle VirtualBox</a>. Run the commands below in Ubuntu Terminal.</p>
+<p><strong>1. Install VS Code first.</strong> Download the <a href="https://code.visualstudio.com/download">Linux x64 .deb</a> and save it as <code>code.deb</code> in Downloads.</p>
+<pre><code>sudo apt update
+sudo apt install git usbutils &quot;$HOME/Downloads/code.deb&quot;
+code --install-extension ms-vscode.cpptools</code></pre>
+<p><strong>2. Get ZTACHIP.</strong> Keep the project on the Ubuntu disk, in your home folder.</p>
+<pre><code>cd ~
+git clone https://github.com/ztachip/ztachip.git
+cd ~/ztachip</code></pre>
+<p><strong>3. Install the tools and enable Arty USB access.</strong> Accept the missing Ubuntu packages when prompted. Wait for <code>ZTACHIP toolchain ready</code>.</p>
+<pre><code>sudo ./install-toolchain.sh
+sudo ./tools/openocd/setup-usb.sh
+./install-toolchain.sh --check</code></pre>
+<p>You only need this setup once. Running the installer again replaces the toolchain under <code>/opt/ztachip</code>. Use <code>--check</code> alone to verify it. If the Arty is already connected, unplug and reconnect it to apply USB permissions.</p>
+<p><strong>4. Install the ZTACHIP extension and open the project.</strong> Run these commands as your regular user.</p>
+<pre><code>code --install-extension ./tools/vscode/ztachip.vsix --force
+code .</code></pre>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
+<div style="flex:1 1 310px;min-width:0"><strong>5. Open the ZTACHIP panel.</strong> Trust the checkout if prompted. Select the chip icon on the left. You should see <strong>Project</strong>, <strong>Program</strong> and <strong>Target</strong>. If the icon is hidden, press <code>Ctrl+Shift+P</code> and choose <strong>ZTACHIP: Open Project Panel</strong>.</div>
+<img src="media/Documentation_images_arty_chip.png" width="39" alt="ZTACHIP icon" style="border-radius:4px">
+</div>
 </section>
-<section class="sec"><h3 id="12-download-and-build-the-risc-v-toolchain">1.2 Download and Build the RISC-V Toolchain</h3>
-<h4 id="121-option-1-use-the-prebuilt-toolchain">1.2.1 Option 1: Use the Prebuilt Toolchain</h4>
-<p>Download the prebuilt RISC-V <a href="https://github.com/ztachip/ztachip/releases/download/AI_agents/riscv.tar.gz">toolchain</a>.</p>
-<p>Then extract it into <code>/opt</code>:</p>
-<pre><code>sudo tar -xzvf riscv.tar.gz -C /</code></pre>
-<p>The toolchain will be installed under:</p>
-<pre><code>/opt/riscv</code></pre>
-<h4 id="122-option-2-build-the-toolchain-from-source">1.2.2 Option 2: Build the Toolchain from Source</h4>
-<p>If you prefer to build the RISC-V GNU toolchain yourself:</p>
-<pre><code>export PATH=/opt/riscv/bin:$PATH
-
-git clone https://github.com/riscv/riscv-gnu-toolchain
-cd riscv-gnu-toolchain
-
-./configure --prefix=/opt/riscv --with-arch=rv32im --with-abi=ilp32
-
-sudo make</code></pre>
-</section>
-<section class="sec"><h3 id="13-download-ztachip">1.3 Download ztachip</h3>
-<p>Clone the ztachip repository:</p>
-<pre><code>git clone https://github.com/ztachip/ztachip.git</code></pre>
-</section>
-<section class="sec"><h3 id="14-build-ztachip">1.4 Build ztachip</h3>
-<p>Add the RISC-V toolchain to your path and build the ztachip compiler, file system, kernels, and software image:</p>
-<pre><code>export PATH=/opt/riscv/bin:$PATH
-
-cd ztachip
-
-cd SW/compiler
-make clean all
-
-cd ../fs
-python3 bin2c.py
-
-cd ..
-make clean all -f makefile.kernels
-make clean all</code></pre>
-</section>
-<section class="sec"><h3 id="15-micropython-integration-recommended">1.5 MicroPython Integration (Recommended)</h3>
-<p>ztachip can run under MicroPython, providing a Python programming interface for accessing ztachip functionality.</p>
-<p>See the <a href="MicropythonUserGuide.html">MicroPython Programmer&#x27;s Guide</a> for more information.</p>
-<p>To build ztachip with MicroPython:</p>
-<pre><code>git clone https://github.com/micropython/micropython.git
-
-cd micropython/ports
-
-cp -avr &lt;ztachip installation folder&gt;/micropython/ztachip_port .
-
-cd ztachip_port
-
-export PATH=/opt/riscv/bin:$PATH
-export ZTACHIP=&lt;ztachip installation folder&gt;
-
-make clean
-make</code></pre>
-</section>
-<section class="sec"><h2 id="2-fpga-build-procedure">2. FPGA Build Procedure</h2>
-<p>The reference FPGA implementation uses Xilinx Vivado. The steps below create the Vivado project, build the FPGA image, and program it into the board&#x27;s flash.</p>
-</section>
-<section class="sec"><h3 id="21-installing-vivado-webpack-edition">2.1 Installing Vivado WebPACK Edition</h3>
-<p>Vivado WebPACK edition is a free IDE for the Artix-7 FPGA family.</p>
-<p><a href="https://www.xilinx.com/support/download.html">Installing Vivado WebPACK edition</a></p>
-</section>
-<section class="sec"><h3 id="22-create-the-project-file">2.2 Create the Project File</h3>
-<p>Launch Vivado.</p>
-<p>On the TCL console command line, issue the following commands:</p>
-<pre><code>cd &lt;ztachip installation folder&gt;/HW/examples/GHRD
-set argv linux # For Linux Only
+<section class="sec"><h2 id="2-connect-and-program-the-arty">2. Connect and program the Arty</h2>
+<a id="2-fpga-build-procedure"></a>
+<a id="31-preparing-the-hardware"></a>
+<p><strong>1. Disconnect power.</strong> Plug the <a href="https://digilent.com/shop/pmod-vga-video-graphics-array/">Pmod VGA</a> into the two headers shown on the <a href="https://digilent.com/shop/arty-a7-artix-7-fpga-development-board/">Arty A7-100T</a>. Connect a VGA monitor. Wire the <strong>18-pin OV7670 camera</strong> to the other two headers.</p>
+<div style="margin:12px 0 16px;text-align:center;color:#475569;font-size:14px">
+<img src="media/Documentation_images_arty_board.jpg" width="304" alt="Arty A7-100T with the camera on the upper two headers, Pmod VGA on the lower two and USB at the bottom." style="display:block;margin:0 auto 4px;border-radius:7px">
+<span>Use the USB data cable for both program loading and the serial console.</span>
+</div>
+<p><strong>2. Check every camera wire.</strong> Match each yellow number on the Arty (left) to the same number on the camera (right). The photo shows the back of the camera. Check the pinout of your module before applying power.</p>
+<div style="margin:12px 0 16px;text-align:center;color:#475569;font-size:14px">
+<img src="media/Documentation_images_arty_wiring.png" width="810" alt="Matching wires 1 to 18 on the Arty headers and the back of the OV7670 camera module." style="display:block;margin:0 auto 4px;border-radius:7px">
+</div>
+<p><strong>3. Connect the USB cable</strong> to the Arty’s PROG/UART port and power the board. Select VGA on the monitor. If the matching ZTACHIP design is already loaded, continue to <a href="#3-check-the-connection">Check the connection</a>.</p>
+<a id="23-build-and-flash-the-fpga-image"></a>
+<details open>
+<summary style="color:#0b4b81"><strong>First time with this board? Load the ZTACHIP design in Vivado.</strong></summary>
+<p>The FPGA needs a hardware design before VS Code can load an app. Install <a href="https://www.xilinx.com/support/download.html">AMD Vivado</a> with <strong>Artix-7</strong> support and cable drivers. Give Vivado access to the USB device.</p>
+<p><strong>A. Create the project.</strong> In the Vivado <strong>Tcl Console</strong> on Linux, run the following commands once. To reopen it later, use <code>ztachip.xpr</code> in the same folder.</p>
+<pre><code>cd [file normalize ~/ztachip/HW/examples/GHRD]
+set argv linux
 source create_project.tcl</code></pre>
-<p>A project file <code>ztachip.xpr</code> should be created after <code>create_project.tcl</code> has finished executing.</p>
+<p>If Vivado runs on Windows, use a Windows copy of the same checkout. Change the first line to <code>cd {C:/work/ztachip/HW/examples/GHRD}</code> using your own path and the second to <code>set argv {}</code>.</p>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
+<div style="flex:1 1 310px;min-width:0"><strong>B. Select Run Synthesis.</strong> Find it in the Flow Navigator.</div>
+<img src="media/Documentation_images_arty_synthesis.png" width="193" alt="Run Synthesis" style="border-radius:4px">
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
+<div style="flex:1 1 310px;min-width:0"><strong>C. Select Run Implementation.</strong> Confirm with <strong>OK</strong> when synthesis finishes.</div>
+<img src="media/Documentation_images_arty_implement.png" width="199" alt="Run Implementation" style="border-radius:4px">
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
+<div style="flex:1 1 310px;min-width:0"><strong>D. Select Generate Bitstream.</strong> Confirm with <strong>OK</strong> when implementation finishes.</div>
+<img src="media/Documentation_images_arty_bitstream.png" width="194" alt="Generate Bitstream" style="border-radius:4px">
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
+<div style="flex:1 1 310px;min-width:0"><strong>E. Select Open Hardware Manager.</strong> Confirm when the bitstream is ready.</div>
+<img src="media/Documentation_images_arty_manager.png" width="235" alt="Open Hardware Manager" style="border-radius:4px">
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
+<div style="flex:1 1 310px;min-width:0"><strong>F. Select Open target.</strong> Choose <strong>Auto Connect</strong>. The device list should include <code>xc7a100t</code>.</div>
+<img src="media/Documentation_images_arty_target.png" width="106" alt="Open target" style="border-radius:4px">
+</div>
+<p><strong>G. Load the design.</strong> Right-click the FPGA, choose <strong>Program Device</strong> and select <code>ztachip.runs/impl_1/main.bit</code> under <code>HW/examples/GHRD</code>. Confirm that programming succeeds and the <strong>DONE</strong> LED lights. Keep the board powered. Repeat this step after a power cycle.</p>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
+<div style="flex:1 1 310px;min-width:0"><strong>Optional · Keep the design across power cycles.</strong> <strong>This overwrites the existing flash image.</strong> Use <strong>Add Configuration Memory Device</strong> to select the flash fitted to your board revision. Choose <strong>Program Configuration Memory Device</strong> with <code>ztachip.runs/impl_1/main.bin</code>. If missing, enable <code>-bin</code> under <strong>Project Settings → Bitstream</strong> and regenerate. After verification, select QSPI boot and power-cycle the board.</div>
+<img src="media/Documentation_images_arty_flash.png" width="259" alt="Program Configuration Memory Device" style="border-radius:4px">
+</div>
+</details>
 </section>
-<section class="sec"><h3 id="23-build-and-flash-the-fpga-image">2.3 Build and Flash the FPGA Image</h3>
-<p>Open the Vivado project file <code>ztachip/HW/examples/GHRD/ztachip.xpr</code>.</p>
-<p>Then start with the synthesis step as shown below.</p>
-<p><img src="media/Documentation_images_vivado_step1.bmp" alt="vivado step1"></p>
-<p>After the synthesis step has been completed, Vivado will prompt you to continue with the implementation step. Choose the option and click OK.</p>
-<p><img src="media/Documentation_images_vivado_step2.bmp" alt="vivado step2"></p>
-<p>After the implementation step has been completed, Vivado will prompt you to continue with the bitstream generation step. Choose the option and click OK.</p>
-<p><img src="media/Documentation_images_vivado_step3.bmp" alt="vivado step3"></p>
-<p>After the bitstream generation step has been completed, Vivado will prompt you to open the Hardware Manager. Choose the option and click OK.</p>
-<p><img src="media/Documentation_images_vivado_step4.bmp" alt="vivado step4"></p>
-<p>Make sure your board is connected to the PC with the USB cable provided in the Arty development package.</p>
-<p>From the Hardware Manager, connect to the target as shown below.</p>
-<p><img src="media/Documentation_images_vivado_step5.bmp" alt="vivado step5"></p>
-<p>On the left panel, click on the &quot;Add Configuration Memory Device&quot; menu option, then choose to create the flash device as shown below.</p>
-<p><img src="media/Documentation_images_vivado_step5_1.bmp" alt="vivado step5_1"></p>
-<p>Then program the board as shown below. The image to be flashed is <code>ztachip/HW/examples/GHRD/ztachip.runs/impl_1/main.bin</code>.</p>
-<p>If the file is not there, verify that the <code>-bin</code> option is selected under Project Settings/Bitstream, then rerun the bitstream generation step.</p>
-<p><img src="media/Documentation_images_vivado_step7.bmp" alt="vivado step7"></p>
-<p>That&#x27;s it. Your board&#x27;s FPGA will be programmed with the new image automatically after a power reboot.</p>
+<section class="sec"><h2 id="3-check-the-connection">3. Check the connection</h2>
+<a id="3-running-the-demos"></a>
+<a id="32-open-the-serial-port"></a>
+<a id="34-launch-openocd"></a>
+<p><strong>1. In Vivado, close the hardware target.</strong> Close any other serial terminal. Keep the cable plugged in. In VirtualBox, attach the Digilent USB device to Ubuntu. Check that Ubuntu sees it.</p>
+<pre><code>lsusb -d 0403:6010</code></pre>
+<p>Look for a line containing <code>0403:6010</code>. If nothing appears, check the USB data cable and USB passthrough before continuing.</p>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
+<div style="flex:1 1 310px;min-width:0"><strong>2. Choose the board in Project.</strong> Set <strong>Program</strong> to <strong>Bare metal</strong> and <strong>Target</strong> to <strong>FPGA</strong>. The <strong>JTAG</strong> tab appears.</div>
+<img src="media/Documentation_images_arty_config.png" width="270" alt="Program set to Bare metal and Target set to FPGA" style="border-radius:4px">
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
+<div style="flex:1 1 310px;min-width:0"><strong>3. Open JTAG.</strong> Keep <strong>ZTACHIP · Digilent</strong>, <strong>Auto</strong> for the adapter, <strong>30 MHz</strong> for the clock and <strong>Auto</strong> for UART. If several boards appear, select yours by serial number.</div>
+<img src="media/Documentation_images_arty_jtabs.png" width="52" alt="JTAG tab" style="border-radius:4px">
+</div>
+<div style="margin:12px 0 16px;text-align:center;color:#475569;font-size:14px">
+<img src="media/Documentation_images_arty_jtag.png" width="318" alt="Example JTAG settings for the Digilent adapter and UART with automatic OpenOCD." style="display:block;margin:0 auto 4px;border-radius:7px">
+<span>Example serial port /dev/ttyUSB1 at 115200 baud, 8N1. Your port may differ.</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
+<div style="flex:1 1 310px;min-width:0"><strong>4. Click Test connection.</strong> VS Code starts OpenOCD automatically. Look for <code>Connected to</code> and a RISC-V program counter value. This test can reset or halt the board.</div>
+<img src="media/Documentation_images_arty_test.png" width="257" alt="Test connection" style="border-radius:4px">
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
+<div style="flex:1 1 310px;min-width:0"><strong>5. Return to Project.</strong> For the chatbot, continue with <a href="#4-set-up-vlm-and-llm-files-with-tftp">TFTP</a>. For a camera test without models, skip to <a href="#6-run-micropython">MicroPython</a>.</div>
+<img src="media/Documentation_images_arty_project.png" width="66" alt="Project tab" style="border-radius:4px">
+</div>
+<p><strong>If the test fails</strong>, check that the Arty still has the ZTACHIP design loaded. Close any manually started OpenOCD instance. For <code>LIBUSB_ERROR_ACCESS</code>, repeat the USB setup in <a href="#1-install-the-software">step 1</a>, then reconnect the board. Reload <code>main.bit</code> if it lost power.</p>
 </section>
-<section class="sec"><h3 id="24-support-for-open-source-toolchains">2.4 Support for Open-Source Toolchains</h3>
-<p>Open-source toolchains normally support only Verilog.</p>
-<p>You can convert the ztachip RTL to Verilog using GHDL.</p>
-<p>Install <a href="https://github.com/ghdl/ghdl">GHDL</a>.</p>
-<p>Then convert the RTL code from VHDL to Verilog with the command below.</p>
-<pre><code>cd &lt;ztachip folder&gt;/tools/ghdl
-./convert.sh</code></pre>
-<p>All VHDL code will be converted and combined into a single file, <code>tools/ghdl/soc.v</code>.</p>
-<p>As an example of an all-Verilog project, create the Vivado project using <a href="https://github.com/ztachip/ztachip/blob/master/HW/examples/GHRD/create_project2.tcl">create_project2.tcl</a> instead.</p>
-</section>
-<section class="sec"><h2 id="3-running-the-demos">3. Running the Demos</h2>
-<h3 id="31-preparing-the-hardware">3.1 Preparing the Hardware</h3>
-<p>The reference design requires the following hardware components:</p>
-<ul>
-<li><a href="https://digilent.com/shop/arty-a7-artix-7-fpga-development-board/">Digilent Arty A7-100T development board</a></li>
-<li><a href="https://digilent.com/shop/pmod-vga-video-graphics-array/">Digilent Pmod VGA module</a></li>
-<li><a href="https://www.aliexpress.com/item/1005009373256992.html">Camera module</a></li>
-</ul>
-<p>Attach the VGA and camera modules to the Arty A7 board as shown below.</p>
-<p><img src="media/Documentation_images_arty_board.bmp" alt="Arty A7 Board"></p>
-<p>Connect the camera module to the Arty A7 board as shown below.</p>
-<p><img src="media/Documentation_images_camera_and_arty_connect.bmp" alt="Camera connected to Arty A7"></p>
-</section>
-<section class="sec"><h3 id="32-open-the-serial-port">3.2 Open the Serial Port</h3>
-<p>Both demos accept input through the Arty A7 USB serial port. For MicroPython, configure Enter to send only a carriage return (CR).</p>
-<p>Serial-port flow control must be disabled.</p>
-<p>For example:</p>
-<pre><code>sudo minicom -w -D /dev/ttyUSB1</code></pre>
-<p>&gt; <strong>Note:</strong> After connecting to the serial port for the first time, reset the board by pressing the button next to the USB port. Wait for the green LED to turn on. The USB serial interface must be the first device to connect to USB before ztachip.</p>
-</section>
-<section class="sec"><h3 id="33-download-and-build-openocd">3.3 Download and Build OpenOCD</h3>
-<p>OpenOCD provides the JTAG connection used by the GDB debugger.</p>
-<p>In this example, the program is loaded onto the board using <strong>GDB + JTAG</strong>.</p>
-<p>Install the required packages:</p>
-<pre><code>sudo apt-get install libtool automake libusb-1.0.0-dev \
-    texinfo libusb-dev libyaml-dev pkg-config</code></pre>
-<p>Download and build OpenOCD:</p>
-<pre><code>git clone https://github.com/SpinalHDL/openocd_riscv
-
-cd openocd_riscv
-
-./bootstrap
-./configure --enable-ftdi --enable-dummy
-
-make</code></pre>
-<p>Copy the ztachip OpenOCD configuration files into the OpenOCD directory:</p>
-<pre><code>cp &lt;ztachip installation folder&gt;/tools/openocd/soc_init.cfg .
-cp &lt;ztachip installation folder&gt;/tools/openocd/usb_connect.cfg .
-cp &lt;ztachip installation folder&gt;/tools/openocd/xilinx-xc7.cfg .
-cp &lt;ztachip installation folder&gt;/tools/openocd/jtagspi.cfg .
-cp &lt;ztachip installation folder&gt;/tools/openocd/cpu0.yaml .</code></pre>
-</section>
-<section class="sec"><h3 id="34-launch-openocd">3.4 Launch OpenOCD</h3>
-<p>Make sure the <strong>green LED below the reset button near the USB connector is on</strong>. This indicates that the FPGA has been configured correctly.</p>
-<p>Then launch OpenOCD to provide the JTAG connection for GDB:</p>
-<pre><code>cd &lt;openocd_riscv installation folder&gt;
-
-sudo src/openocd \
-    -f usb_connect.cfg \
-    -c &#x27;set MURAX_CPU0_YAML cpu0.yaml&#x27; \
-    -f soc_init.cfg</code></pre>
-<p>Keep OpenOCD running while using GDB.</p>
-</section>
-<section class="sec"><h3 id="35-demo-preparation">3.5 Demo Preparation</h3>
-<p>The chatbot loads two ZUF files over Ethernet. On the host PC, start in the repository root with 64-bit Python 3.11 or later. Use a fresh output directory.</p>
-<pre><code>cd SW/apps/llm/models
+<section class="sec"><h2 id="4-set-up-vlm-and-llm-files-with-tftp">4. Set up VLM and LLM files with TFTP</h2>
+<a id="35-demo-preparation"></a>
+<p>The chatbot uses a <strong>large language model (LLM)</strong> for text and a <strong>vision-language model (VLM)</strong> for camera questions. Bare metal and MicroPython use the same two files. Skip this section for <a href="#6-run-micropython">edge detection</a>.</p>
+<p><strong>1. Generate the files once.</strong> Use 64-bit Python 3.12 in Ubuntu and a fresh <code>generated</code> folder. The generator downloads the pinned SmolVLM2-256M checkpoint. For a local checkpoint, see the <a href="https://github.com/ztachip/ztachip/blob/master/SW/apps/llm/models/README.md">model instructions</a>.</p>
+<pre><code>sudo apt install python3-venv
+cd ~/ztachip/SW/apps/llm/models
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
 python generate_zuf.py --out-dir generated --embedding INT8 --fp16-subnormals off</code></pre>
-<p>The <a href="https://github.com/ztachip/ztachip/blob/master/SW/apps/llm/models/generate_zuf.py">generator</a> downloads a pinned revision of <code>HuggingFaceTB/SmolVLM2-256M-Video-Instruct</code> from Hugging Face. The defaults match the demo firmware. The text model uses INT8 token embeddings, and the generator sets FLOAT16 subnormals to zero in both models because the target FPU does not support them. See the <a href="https://github.com/ztachip/ztachip/blob/master/SW/apps/llm/models/README.md">model instructions</a> for Windows setup or a local checkpoint.</p>
-<p>Set the PC Ethernet interface connected to the board to <code>10.10.10.10</code>. Copy these files directly into the TFTP server&#x27;s root directory, preserving the filenames and case.</p>
-<ul>
-<li><code>generated/TEXT_ZTA.ZUF</code> contains the language model and tokenizer.</li>
-<li><code>generated/VISION_ZTA_Z.ZUF</code> contains the vision encoder and projector.</li>
-</ul>
-<p>Start the TFTP server on that interface and keep it running while the board downloads the models.</p>
-</section>
-<section class="sec"><h3 id="36-upload-the-software-image-with-gdb">3.6 Upload the Software Image with GDB</h3>
-<h4 id="361-bare-metal-mode">3.6.1 Bare-Metal Mode</h4>
-<p>To run ztachip without MicroPython integration, open another terminal and start GDB with the standalone ztachip software image:</p>
-<pre><code>export PATH=/opt/riscv/bin:$PATH
-
-cd &lt;ztachip installation folder&gt;/SW/src
-
-riscv32-unknown-elf-gdb ../build/ztachip.elf</code></pre>
-<h4 id="362-micropython-mode-recommended">3.6.2 MicroPython Mode (Recommended)</h4>
-<p>To run ztachip with MicroPython integration, open another terminal and start GDB with the MicroPython firmware image:</p>
-<pre><code>export PATH=/opt/riscv/bin:$PATH
-
-cd &lt;MicroPython installation folder&gt;/ports/ztachip_port
-
-riscv32-unknown-elf-gdb ./build/firmware.elf</code></pre>
-</section>
-<section class="sec"><h3 id="37-start-the-image-transfer">3.7 Start the Image Transfer</h3>
-<p>From the GDB prompt, enter:</p>
-<pre><code>set pagination off
-target remote localhost:3333
-set remotetimeout 60
-set arch riscv:rv32
-monitor reset halt
-load</code></pre>
-</section>
-<section class="sec"><h3 id="38-run-the-program">3.8 Run the Program</h3>
-<p>After GDB finishes loading the program, resume execution at the GDB prompt.</p>
-<pre><code>continue</code></pre>
-<ul>
-<li><strong>Bare metal</strong> starts in chatbot mode. Press a board button to cycle through the demos.</li>
-<li><strong>MicroPython</strong> starts at the serial console. Press <strong>Ctrl+E</strong>, paste <a href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/chatbot.py">chatbot.py</a>, then press <strong>Ctrl+D</strong> to run it. A board button returns you to the console.</li>
-</ul>
-<p>Wait for the models to download and the input cursor to appear on the display. For text-only chat, type a question in the serial terminal and press Enter.</p>
-<p>To ask about the camera image, enter <code>$IMAGE</code> on a line by itself. Wait for <code>Ask something about the image</code>, then enter a question such as <code>What do you see?</code></p>
-<p>The first question processes the image tokens. Later questions reuse the same image, but each starts without the previous questions and answers. Enter <code>$IMAGE</code> again to capture a new frame.</p>
-<p><strong>Any key cancels image processing or answer generation.</strong> Wait for the cursor before typing the next command.</p>
-<p><a href="https://www.youtube.com/watch?v=032UpIU4tdA">Demo video</a> · <a href="https://github.com/ztachip/ztachip/blob/master/micropython/examples">More MicroPython examples</a></p>
-</section>
-<section class="sec"><h3 id="39-benchmark">3.9 Benchmark</h3>
-<p>Small LLM inference performance on edge devices is largely constrained by <strong>memory bandwidth</strong>. In these scenarios, additional compute capability provides limited benefit when processing cores spend most of their time waiting for model data to be transferred from memory.</p>
-<p>For this reason, a useful metric for comparing edge LLM implementations is:</p>
-<p><strong>Tokens per second (TPS) per GB/s of memory bandwidth</strong></p>
-<h4 id="391-benchmark-results">3.9.1 Benchmark Results</h4>
-<p>The following results compare <strong>ztachip running on the Arty platform</strong> with the Raspberry Pi 4 and Raspberry Pi 5.</p>
-<p>LLM inference performance can be divided into two main components:</p>
-<ul>
-<li><strong>Fixed component:</strong> Dominated by matrix multiplication and model-weight transfers. This represents the primary bottleneck and cost for many edge AI applications, where long chat histories and large context windows are less common.</li>
-<li><strong>Variable component:</strong> Dominated by attention mechanisms and softmax calculations across the context window. ztachip includes a dedicated FPU compute unit capable of processing context operations at rates that match the available DDR memory-transfer bandwidth, keeping this component primarily memory-bound.</li>
-</ul>
-<p>The comparison below focuses on the <strong>fixed-cost component</strong> by using shorter prompts and questions.</p>
-<p><em>Raspberry Pi benchmark data sourced from <a href="https://arxiv.org/html/2511.07425v1">arXiv:2511.07425v1</a>.</em></p>
+<p><strong>2. Connect Ethernet.</strong> Leave USB connected. Run a separate Ethernet cable from the Arty to a dedicated network port on the computer serving the files. In that port’s IPv4 settings, choose <strong>Manual</strong>.</p>
 <table>
-<tr><th>Platform</th><th>Performance</th><th>Memory Bandwidth</th><th>Efficiency</th></tr>
-<tr><td><strong>Raspberry Pi 4</strong></td><td>11 TPS</td><td>12 GB/s</td><td>0.92 TPS/(GB/s)</td></tr>
-<tr><td><strong>Raspberry Pi 5</strong></td><td>32 TPS</td><td>17 GB/s</td><td>1.88 TPS/(GB/s)</td></tr>
-<tr><td><strong>ztachip (Arty)</strong></td><td>8 TPS</td><td>1.2 GB/s</td><td><strong>6.70 TPS/(GB/s)</strong></td></tr>
+<tr><th>Device</th><th>IPv4 address</th><th>Setting</th></tr>
+<tr><td>TFTP computer</td><td><code>10.10.10.10</code></td><td>Mask <code>255.255.255.0</code>, no gateway</td></tr>
+<tr><td>Arty</td><td><code>10.10.10.99</code></td><td>Set by the demo firmware</td></tr>
 </table>
-<h4 id="392-conclusion">3.9.2 Conclusion</h4>
-<p>The Raspberry Pi platforms achieve higher raw token-generation rates because they provide substantially higher overall hardware and memory-bandwidth resources.</p>
-<p>However, <strong>ztachip achieves significantly higher utilization of the available memory bandwidth</strong>:</p>
-<ul>
-<li><strong>7.2× more efficient</strong> than the Raspberry Pi 4</li>
-<li><strong>3.5× more efficient</strong> than the Raspberry Pi 5</li>
-</ul>
-<p>This efficiency is particularly important for low-cost and resource-constrained edge AI platforms, where memory bandwidth and power are often more limited than compute capability.</p>
+<p>If the Windows host serves the files, set the address on Windows. If Ubuntu serves them in a VM, bridge the VM’s network adapter to that Ethernet port and set the address inside Ubuntu. Only the server should own <code>10.10.10.10</code>.</p>
+<p><strong>3. Put both files directly in the TFTP root.</strong> Keep the exact names and case. Configure your TFTP server to listen on <code>10.10.10.10</code> and allow TFTP on this private link.</p>
+<table>
+<tr><th>File in <code>generated/</code></th><th>What it contains</th></tr>
+<tr><td><code>TEXT_ZTA.ZUF</code></td><td>Language model and tokenizer</td></tr>
+<tr><td><code>VISION_ZTA_Z.ZUF</code></td><td>Vision encoder and projector</td></tr>
+</table>
+<details open>
+<summary style="color:#0b4b81"><strong>Ubuntu example · Start a temporary TFTP server</strong></summary>
+<p>If you need a server, run these commands in the same terminal. Find the Ethernet interface with address <code>10.10.10.10/24</code>.</p>
+<pre><code>sudo apt install dnsmasq-base
+sudo install -d -m 755 /srv/tftp/ztachip
+sudo install -m 644 generated/TEXT_ZTA.ZUF generated/VISION_ZTA_Z.ZUF /srv/tftp/ztachip/
+ip -br -4 address</code></pre>
+<p>Replace <code>enp3s0</code> below with that interface name. This starts only the file service on the selected interface.</p>
+<pre><code>IFACE=enp3s0
+sudo dnsmasq --keep-in-foreground --conf-file=/dev/null --port=0 \
+  --log-facility=- --bind-interfaces --interface=&quot;$IFACE&quot; \
+  --enable-tftp=&quot;$IFACE&quot; --tftp-root=/srv/tftp/ztachip</code></pre>
+</details>
+<p><strong>4. Keep the server running.</strong> Leave its terminal open while using the chatbot. During startup, look for requests from <code>10.10.10.99</code> for both filenames. A brief first request reads the file header. If you see “file not found”, check the folder and capitalization.</p>
 </section>
-<section class="sec"><h2 id="4-ai-assisted-application-development">4. AI-Assisted Application Development</h2>
-<a id="4-running-ztachip-in-pc-simulation-mode"></a>
-<p>The PC walkthrough is now in <a href="AI.html">From C++ to FPGA with AI</a>. <a href="AI.html#2-run-the-pc-simulator">Run the C++ application on Windows or Linux</a>, <a href="AI.html#3-build-the-c-application">add a reference kernel</a> or <a href="AI.html#5-debug-on-the-fpga">debug a kernel on the board</a>. The PC demos need only a computer. The hardware debugging examples use the board and OpenOCD setup above.</p>
+<section class="sec"><h2 id="5-run-bare-metal">5. Run Bare metal</h2>
+<a id="36-upload-the-software-image-with-gdb"></a>
+<a id="361-bare-metal-mode"></a>
+<a id="37-start-the-image-transfer"></a>
+<a id="38-run-the-program"></a>
+<p>The C++ application starts with the chatbot. Start the <a href="#4-set-up-vlm-and-llm-files-with-tftp">TFTP server</a> first to try it. If the model download fails, the program advances to the camera demos after the timeout.</p>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
+<div style="flex:1 1 310px;min-width:0"><strong>1. Choose Bare metal and FPGA.</strong> In <strong>ZTACHIP → Project</strong>, check both fields. To see the entry point, press <code>Ctrl+P</code> and open <code>SW/src/main.cpp</code>.</div>
+<img src="media/Documentation_images_arty_config.png" width="270" alt="Program set to Bare metal and Target set to FPGA" style="border-radius:4px">
+</div>
+<div style="margin:12px 0 16px;text-align:center;color:#475569;font-size:14px">
+<img src="media/Documentation_images_arty_bare-metal.png" width="858" alt="VS Code showing the ZTACHIP Project panel set to Bare metal and FPGA beside SW/src/main.cpp." style="display:block;margin:0 auto 4px;border-radius:7px">
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
+<div style="flex:1 1 310px;min-width:0"><strong>2. Click Build.</strong> Wait for <strong>SUCCESS</strong> in the VS Code <strong>Terminal</strong>. If you see <strong>FAILED</strong>, fix the first error before continuing.</div>
+<img src="media/Documentation_images_arty_build.png" width="127" alt="Build" style="border-radius:4px">
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
+<div style="flex:1 1 310px;min-width:0"><strong>3. Click Run Without Debugging.</strong> The shortcut is <code>Ctrl+F5</code>. Watch <strong>Loading</strong> change to <strong>Running</strong>. The VGA monitor shows <code>Download models. Please wait...</code> while the board fetches the files.</div>
+<img src="media/Documentation_images_arty_run.png" width="262" alt="Run Without Debugging" style="border-radius:4px">
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
+<div style="flex:1 1 310px;min-width:0"><strong>4. Try the chatbot.</strong> When the chatbot is ready, click <strong>ZTA Serial</strong> in the bottom panel. Type <code>What is a robot?</code> and press <code>Enter</code>. Watch the VGA monitor for the answer.</div>
+<img src="media/Documentation_images_arty_serial-tab.png" width="95" alt="ZTA Serial tab" style="border-radius:4px">
+</div>
+<p><strong>5. Ask about the camera image.</strong> Point the camera at an object. Type <code>$IMAGE</code> in ZTA Serial and press <code>Enter</code>. Wait for <strong>Ask something about the image</strong> on the monitor. Then enter <code>What do you see?</code> and press <code>Enter</code>.</p>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
+<div style="flex:1 1 310px;min-width:0"><strong>6. Switch demos.</strong> Press and release any of the four white pushbuttons on the Arty. From the chatbot, one press opens the four-view display. Press again to cycle through object detection, edge detection, Harris corners, optical flow and back to the chatbot.</div>
+<img src="media/Documentation_images_arty_buttons.png" width="96" alt="Arty pushbuttons BTN0 to BTN3" style="border-radius:4px">
+</div>
+<div style="margin:12px 0 16px;text-align:center;color:#475569;font-size:14px">
+<img src="media/Documentation_images_arty_monitor.jpg" width="310" alt="VGA monitor showing four simultaneous views of a camera scene." style="display:block;margin:0 auto 4px;border-radius:7px">
+<span>The four-view demo on a VGA monitor.</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
+<div style="flex:1 1 310px;min-width:0"><strong>7. Click Stop Running.</strong> End the VS Code session before switching to MicroPython.</div>
+<img src="media/Documentation_images_arty_stop.png" width="262" alt="Stop Running" style="border-radius:4px">
+</div>
 </section>
-<section class="sec"><h2 id="5-porting-ztachip-to-other-fpgas-asics-and-socs">5. Porting ztachip to Other FPGAs, ASICs, and SoCs</h2>
-<a id="4-porting-ztachip-to-other-fpgas-asics-and-socs"></a>
-<p>ztachip is designed so that the architecture and its applications can be ported to other hardware platforms.</p>
-<p>The example provided with this repository is a reference design, implemented on the Arty A7 development kit from Digilent and based on the Xilinx Artix-7 FPGA. However, ztachip — both the software and the hardware stack — can be ported to any FPGA, ASIC or SoC platform by following the procedure described below.</p>
-</section>
-<section class="sec"><h3 id="51-porting-the-hardware-stack">5.1 Porting the Hardware Stack</h3>
-<a id="41-porting-the-hardware-stack"></a>
-<ul>
-<li>Update <a href="https://github.com/ztachip/ztachip/blob/master/HW/src/config.vhd">HW/src/config.vhd</a> to match your platform or FPGA capabilities, such as resource availability, memory block size and SDRAM bus width.</li>
-<li>Compile all files under <a href="https://github.com/ztachip/ztachip/blob/master/HW/src">HW/src</a>. They are generic VHDL code without any special primitives, so they are ready to be ported to any FPGA or ASIC.</li>
-<li>Have a version of the <a href="https://github.com/ztachip/ztachip/blob/master/HW/platform">wrapper library</a> for your FPGA or ASIC. There are 6 components that you need to map to your FPGA or ASIC library. They are mostly basic memory block primitives, so any FPGA or ASIC toolchain will have them. There is also a <a href="https://github.com/ztachip/ztachip/blob/master/HW/platform/simulation">wrapper version for simulation</a> that you can reference for the expected behaviour.</li>
-<li>Reference <a href="https://github.com/ztachip/ztachip/blob/master/HW/examples/GHRD/main.v">HW/examples/GHRD/main.v</a>. This is the top component of the reference design. Base the top component of your own design on this example.</li>
-</ul>
-</section>
-<section class="sec"><h3 id="52-porting-the-software-stack">5.2 Porting the Software Stack</h3>
-<a id="42-porting-the-software-stack"></a>
-<ul>
-<li>Update <code>NUM_PCORE</code> in <a href="https://github.com/ztachip/ztachip/blob/master/SW/base/zta.h">SW/base/zta.h</a> to be 8 for the large version and 4 for the small version. This must be the same value as <code>pid_gen_max_c</code> configured in <a href="https://github.com/ztachip/ztachip/blob/master/HW/src/config.vhd">HW/src/config.vhd</a>.</li>
-<li>Update the linker file <a href="https://github.com/ztachip/ztachip/blob/master/SW/linker.ld">SW/linker.ld</a> to match your SoC&#x27;s DDR memory size. The important parameters are <code>RAM</code>, <code>_heap_size</code> and <code>_stack_size</code>.</li>
-<li>Update the boot loader <a href="https://github.com/ztachip/ztachip/blob/master/SW/base/crt.S">SW/base/crt.S</a> if your SoC has any special boot-loading method. In the provided example, the boot loader is simple, since it expects code and data to be loaded by JTAG before execution begins.</li>
-<li>Your SoC may have different peripherals, with new drivers to be implemented. All peripheral drivers are implemented in <a href="https://github.com/ztachip/ztachip/blob/master/SW/src/soc.cpp">SW/src/soc.cpp</a>.</li>
-<li>Refer <a href="https://github.com/ztachip/ztachip/blob/master/HW/riscv/README.md">here</a> if you would like to use a different RISC-V implementation. ztachip uses <a href="https://github.com/SpinalHDL/VexRiscv">VexRiscv</a> by default.</li>
-</ul>
-</section>
-<section class="sec"><h2 id="6-running-ztachip-in-rtl-simulation">6. Running ztachip in RTL Simulation</h2>
-<a id="5-running-ztachip-in-simulation"></a>
-<p>ztachip can also be run under an RTL simulator, without any board. The example test programs exercise the tensor processor and report their results by blinking a simulated LED.</p>
-</section>
-<section class="sec"><h3 id="61-build-the-simulation-image">6.1 Build the Simulation Image</h3>
-<a id="51-build-the-simulation-image"></a>
-<p>First, build the example test program used for simulation.</p>
-<p>The example test applications are located under:</p>
-<pre><code>SW/apps/test
-SW/sim</code></pre>
-<p>Build the simulation image:</p>
-<pre><code>export PATH=/opt/riscv/bin:$PATH
-
-cd ztachip
-
-cd SW/compiler
-make clean all
-
-cd ..
-make clean all -f makefile.kernels
-make clean all -f makefile.sim</code></pre>
-<p>The generated simulation memory image is:</p>
-<pre><code>&lt;ztachip&gt;/SW/build/ztachip_sim.hex</code></pre>
-<p>Copy this file into the directory where you run your simulator.</p>
-<p>The image will be loaded into the simulated memory.</p>
-</section>
-<section class="sec"><h3 id="62-compile-and-run-the-rtl">6.2 Compile and Run the RTL</h3>
-<a id="52-compile-and-run-the-rtl"></a>
-<p>Compile the RTL sources from the following directories:</p>
-<pre><code>HW/src
-HW/platform/simulation
-HW/simulation
-HW/riscv/sim</code></pre>
-<p>The top-level simulation component is:</p>
-<pre><code>HW/simulation/main.vhd</code></pre>
-<p>Provide a clock to:</p>
-<pre><code>main:clk</code></pre>
-<p>The following output should blink each time a test successfully passes:</p>
-<pre><code>main:led_out</code></pre></section><nav class="pagerbar"><button class="pbtn" id="pgprev" onclick="secStep(-1)"><span class="arrow">&#9664;</span><span class="lbl" id="pgprevlbl">Previous</span></button><span class="pgcount" id="pgcount"></span><button class="pbtn" id="pgnext" onclick="secStep(1)"><span class="lbl" id="pgnextlbl">Next</span><span class="arrow">&#9654;</span></button></nav></div></div>
+<section class="sec"><h2 id="6-run-micropython">6. Run MicroPython</h2>
+<a id="15-micropython-integration-recommended"></a>
+<a id="362-micropython-mode-recommended"></a>
+<p>Load the interpreter once per session. You can then run different scripts without rebuilding the firmware.</p>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
+<div style="flex:1 1 310px;min-width:0"><strong>1. Choose MicroPython and FPGA.</strong> In <strong>ZTACHIP → Project</strong>, change <strong>Program</strong> to <strong>MicroPython</strong> and keep <strong>Target</strong> on <strong>FPGA</strong>.</div>
+<img src="media/Documentation_images_arty_micro.png" width="270" alt="Program set to MicroPython and Target set to FPGA" style="border-radius:4px">
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
+<div style="flex:1 1 310px;min-width:0"><strong>2. Click Build.</strong> The first build downloads the MicroPython source. Wait for <strong>SUCCESS</strong> in <strong>Terminal</strong>.</div>
+<img src="media/Documentation_images_arty_build.png" width="127" alt="Build" style="border-radius:4px">
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
+<div style="flex:1 1 310px;min-width:0"><strong>3. Click Run Without Debugging.</strong> Wait for <strong>Running</strong>.</div>
+<img src="media/Documentation_images_arty_run.png" width="262" alt="Run Without Debugging" style="border-radius:4px">
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
+<div style="flex:1 1 310px;min-width:0"><strong>4. Open ZTA Serial.</strong> Look for the <code>&gt;&gt;&gt;</code> prompt. If the tab is hidden, press <code>Ctrl+Shift+P</code> and choose <strong>ZTACHIP: Open Serial</strong>. Press <code>Enter</code> once if needed.</div>
+<img src="media/Documentation_images_arty_serial-tab.png" width="95" alt="ZTA Serial tab" style="border-radius:4px">
+</div>
+<p><strong>5. Check the interpreter.</strong> Copy both lines below to the clipboard.</p>
+<pre><code>import zta
+print(&quot;ZTACHIP is ready&quot;)</code></pre>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
+<div style="flex:1 1 310px;min-width:0"><strong>Click Paste &amp; Run.</strong> The button is at the upper right of <strong>ZTA Serial</strong>. Expect <code>ZTACHIP is ready</code> followed by a new <code>&gt;&gt;&gt;</code> prompt.</div>
+<img src="media/Documentation_images_arty_paste.png" width="94" alt="Paste &amp; Run" style="border-radius:4px">
+</div>
+<div style="margin:12px 0 16px;text-align:center;color:#475569;font-size:14px">
+<img src="media/Documentation_images_arty_micropython.png" width="880" alt="MicroPython selected for the FPGA, with edge_detection.py open and example output in ZTA Serial." style="display:block;margin:0 auto 4px;border-radius:7px">
+<span>Example session with the script in the editor and the board’s prompt below it.</span>
+</div>
+<p><strong>6. Open the edge detection example.</strong> Press <code>Ctrl+P</code>, enter <code>micropython/examples/edge_detection.py</code> and press <code>Enter</code>. In the editor, use <code>Ctrl+A</code> then <code>Ctrl+C</code> to copy the entire script.</p>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
+<div style="flex:1 1 310px;min-width:0"><strong>7. Click Paste &amp; Run in ZTA Serial.</strong> The VGA monitor should show live outlines and the processing time in milliseconds. Move an object in front of the camera and watch the edges move.</div>
+<img src="media/Documentation_images_arty_paste.png" width="94" alt="Paste &amp; Run" style="border-radius:4px">
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
+<div style="flex:1 1 310px;min-width:0"><strong>8. Return to the prompt.</strong> Press and release a white Arty pushbutton. Wait for <code>&gt;&gt;&gt;</code> before sending another script.</div>
+<img src="media/Documentation_images_arty_buttons.png" width="96" alt="Arty pushbuttons BTN0 to BTN3" style="border-radius:4px">
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
+<div style="flex:1 1 310px;min-width:0"><strong>9. Optional · Run the chatbot.</strong> Start <a href="#4-set-up-vlm-and-llm-files-with-tftp">TFTP</a>. Open <code>micropython/examples/chatbot.py</code>, copy the whole script and click <strong>Paste &amp; Run</strong>. After the models load, enter a question in <strong>ZTA Serial</strong> or type <code>$IMAGE</code> and press <code>Enter</code>. This script describes the picture automatically.</div>
+<img src="media/Documentation_images_arty_paste.png" width="94" alt="Paste &amp; Run" style="border-radius:4px">
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0">
+<div style="flex:1 1 310px;min-width:0"><strong>10. Click Stop Running.</strong> This disconnects the serial port. The program continues running on the board.</div>
+<img src="media/Documentation_images_arty_stop.png" width="262" alt="Stop Running" style="border-radius:4px">
+</div>
+<p><strong>To paste manually</strong>, click inside ZTA Serial at <code>&gt;&gt;&gt;</code>. Press <code>Ctrl+E</code>. When <code>===</code> appears, paste the script and press <code>Ctrl+D</code> to run it. Use <code>Ctrl+C</code> to cancel paste mode.</p>
+<p>See the <a href="MicropythonUserGuide.html">MicroPython user guide</a> for more examples and <a href="AI.html">AI-assisted development</a> for the development workflow.</p></section><nav class="pagerbar"><button class="pbtn" id="pgprev" onclick="secStep(-1)"><span class="arrow">&#9664;</span><span class="lbl" id="pgprevlbl">Previous</span></button><span class="pgcount" id="pgcount"></span><button class="pbtn" id="pgnext" onclick="secStep(1)"><span class="lbl" id="pgnextlbl">Next</span><span class="arrow">&#9654;</span></button></nav></div></div>
 <script>
 function navToggle() { document.body.classList.toggle('nav-hidden'); }
 // on a phone the panel starts hidden, so the document is what you see first

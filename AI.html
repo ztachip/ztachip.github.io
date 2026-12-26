@@ -237,19 +237,19 @@ body.nav-hidden .main [id] { scroll-margin-top:54px; }
 <p><strong>Already have a working application?</strong> <a href="#4-accelerate-one-kernel">Accelerate a kernel</a> · <a href="#5-debug-on-the-fpga">Follow the GDB example</a> · <a href="#8-gdb-command-reference">Look up a command</a></p>
 <h2 id="1-how-to-work-with-an-ai-agent">1. How to work with an AI agent</h2>
 <p>Suppose you want to see the outlines of two cats without picking up every thread in the sofa. Ask the agent to adjust the edge detector on the PC. Inspect the changes in VS Code and compare the <a href="#31-follow-a-frame-through-the-graph">before and after images</a> in the simulator. Once you agree on the behavior, the agent can test each change against a saved result.</p>
-<p><img src="media/Documentation_images_ai_workflow.svg" alt="The same Canny image feeds the CPU reference and the FPGA kernel. Compare the two outputs against a saved image before measuring speed."></p>
+<p><img src="media/Documentation_images_ai_workflow.svg" alt="The same Canny image feeds the CPU reference and the FPGA kernel. Compare the two edge maps before measuring speed."></p>
 <p>The <strong>interactive demo</strong> helps you decide which edges matter. For repeatable checks, the <strong>Canny unit test</strong> uses a separate 200 × 200 image with fixed thresholds. The agent can compare each of the 40,000 pixels automatically.</p>
 <table>
 <tr><th>Step</th><th>Ask the AI agent to</th><th>What you check in VS Code</th></tr>
 <tr><td>Define the result</td><td>Describe the input, output and success criteria. Reuse existing graph nodes where possible.</td><td>Does the example represent the application you want?</td></tr>
-<tr><td>Build on the PC</td><td>Run the whole C++ graph with CPU reference kernels. Save a fixed input, parameters and expected output.</td><td>Review the image and the values at each node.</td></tr>
+<tr><td>Build on the PC</td><td>Run the whole C++ graph with CPU reference kernels. Save a fixed input and parameters for the reference.</td><td>Review the image and the values at each node.</td></tr>
 <tr><td>Accelerate one kernel</td><td>Implement transfers in <code>.m</code> and parallel arithmetic in <code>.p</code>. Keep the working CPU version.</td><td>Check the changes, especially tile boundaries, rounding and data types.</td></tr>
 <tr><td>Verify on the FPGA</td><td>Run the same input and compare the outputs. Report the first difference and its source location.</td><td>Inspect the trace and the relevant values with GDB.</td></tr>
 <tr><td>Measure and repeat</td><td>Profile a correct kernel, change one thing and rerun the test.</td><td>Accept the change only when the output still agrees and the measurement improves.</td></tr>
 </table>
 <p><strong>A first request for your agent</strong></p>
 <p>“Run the ztachip PC vision demo with the supplied camera images. Reduce fine texture in EdgeDetect while keeping the outlines of both cats. Leave MultiTasking and the test data unchanged. Tell me which thresholds you changed, what you ran, and what I should inspect.”</p>
-<p>You can start without an FPGA or any chatbot models. The coding agent runs in your development environment. The optional chatbot inside the demo is a separate application. Today, you can use the PC simulator and debug on the board. The <a href="#7-work-in-progress">Verilator workflow and dedicated VS Code views</a> are still in development.</p>
+<p>You can start without an FPGA or any chatbot models. The coding agent runs in your development environment. The optional chatbot inside the demo is a separate application. Use the PC simulator for applications, <a href="https://github.com/ztachip/ztachip/blob/master/tools/verilator/README.md">Verilator</a> for standalone kernels and the board for hardware debugging. <a href="#7-work-in-progress">Dedicated VS Code views</a> are still in development.</p>
 <h2 id="2-run-the-pc-simulator">2. Run the PC simulator</h2>
 <a id="4-running-ztachip-in-pc-simulation-mode"></a>
 <p><strong>You can start here with just a Windows or Linux PC.</strong> The <a href="https://github.com/ztachip/ztachip/blob/master/SW/sim_pc/README.md">ztachip PC Simulator</a> runs the same <a href="https://github.com/ztachip/ztachip/blob/master/SW/src/vision_ai.cpp">C++ application</a> as the board. The CPU runs the reference kernels, two BMP files supply the camera images, and an SDL2 window displays the result.</p>
@@ -447,10 +447,10 @@ cd ../../../..</code></pre>
 <p>Add the node and its reference to the <a href="https://github.com/ztachip/ztachip/blob/master/SW/sim_pc/CMakeLists.txt">simulator build</a>. Connect the node before its consumer, verify the graph again and inspect the output before starting acceleration.</p>
 <h3 id="33-save-a-repeatable-test">3.3 Save a repeatable test</h3>
 <a id="473-save-a-repeatable-test"></a>
-<p>Run the full application on the PC. Set breakpoints in <code>GraphNodeCanny::Execute()</code> and <code>kernel_ref_canny_exe()</code> to see how a graph call reaches the CPU code. For a new kernel, save a fixed input, the parameters and the expected output. Include zero input, border pixels and a size that leaves a partial tile.</p>
-<p>For example, <a href="https://github.com/ztachip/ztachip/blob/master/SW/src/test.cpp">test_canny()</a> uses <a href="https://github.com/ztachip/ztachip/blob/master/SW/fs/canny_200_in.bin">canny_200_in.bin</a> and <a href="https://github.com/ztachip/ztachip/blob/master/SW/fs/canny_200_out.bin">canny_200_out.bin</a>. Each holds 40,000 bytes for a 200 × 200 grayscale image. This test uses the node defaults <strong>81 and 163</strong>, whereas the interactive demo uses <strong>81 and 100</strong>. Use the same thresholds on both sides of a comparison.</p>
+<p>Run the full application on the PC. Set breakpoints in <code>GraphNodeCanny::Execute()</code> and <code>kernel_ref_canny_exe()</code> to see how a graph call reaches the CPU code. For a new kernel, save a fixed input and its parameters. Compute the expected output with the CPU reference. Include zero input, border pixels and a size that leaves a partial tile.</p>
+<p>For example, <a href="https://github.com/ztachip/ztachip/blob/master/SW/apps/canny/test/test.cpp">test_canny()</a> reads <a href="https://github.com/ztachip/ztachip/blob/master/SW/fs/canny_200_in.bin">canny_200_in.bin</a>, a 200 × 200 grayscale image. The FPGA and CPU reference process the same 40,000 input bytes. This test uses the node defaults <strong>81 and 163</strong>, whereas the interactive demo uses <strong>81 and 100</strong>. Use the same thresholds on both sides of a comparison.</p>
 <p>On the PC, the graph and the reference call resolve to the same CPU function. A stored result or an independently calculated example can detect an error that comparing those two calls would miss.</p>
-<p><strong>What to record.</strong> For the supplied Canny test at 81 and 163, the CPU reference matches all 40,000 saved bytes, with 4,518 edge pixels. The count is a quick check. Only a pixel-by-pixel comparison shows that all the edges are in the right places. Record the first mismatch with its coordinates, expected value and actual value.</p>
+<p><strong>What to record.</strong> For the supplied Canny test at 81 and 163, the CPU reference finds 4,518 edge pixels. The count is a quick check. Only a pixel-by-pixel comparison shows that all the edges are in the right places. Record the first mismatch with its coordinates, expected value and actual value.</p>
 <h2 id="4-accelerate-one-kernel">4. Accelerate one kernel</h2>
 <a id="48-accelerate-one-kernel-at-a-time"></a>
 <p>Keep the PC build working as you develop the FPGA version. Choose one expensive operation, preserve its inputs and outputs, implement its parallel version, then validate it on the target before moving to the next operation. An AI agent can draft the two kernel source files. You can review the tiling and arithmetic before running them. The compiler takes those files as input and generates the target code.</p>
@@ -464,28 +464,24 @@ cd ../../../..</code></pre>
 <tr><td><code>canny_phase_2</code></td><td><code>canny2::threshold_hysteris</code></td><td>Final 8-bit edge map</td></tr>
 </table>
 <p>In the <code>.p</code> file, implement the per-pixel arithmetic with the same integer widths and rounding as the reference. In the <code>.m</code> file, divide the image into tiles, load the neighboring pixels required by each tile, launch the PCORE operations and store the valid output region. For example, the Canny gradient uses a 3 × 3 neighborhood. A tile boundary inside the image needs real neighboring pixels. Only the outer image boundary uses zero padding.</p>
-<p><strong>Review one border pixel with the agent.</strong> Follow its neighbors through the three passes. Check where each intermediate result is stored, how the next tile picks it up and how a partial tile writes only valid pixels. Leave the reference and saved output unchanged throughout this review.</p>
+<p><strong>Review one border pixel with the agent.</strong> Follow its neighbors through the three passes. Check where each intermediate result is stored, how the next tile picks it up and how a partial tile writes only valid pixels. Leave the reference and input unchanged throughout this review.</p>
 <h3 id="42-build-the-debug-firmware">4.2 Build the debug firmware</h3>
 <a id="482-build-and-check-the-target-version"></a>
-<p>Install the <a href="GettingStarted.html#1-software-build-procedure">target software tools</a>. For a new node, register the kernel pair in <a href="https://github.com/ztachip/ztachip/blob/master/SW/makefile.kernels">the kernel build</a> and include the graph node, generated kernel and CPU reference in <a href="https://github.com/ztachip/ztachip/blob/master/SW/makefile">the firmware build</a>.</p>
-<p>For the existing Canny example, all files are already registered. From the repository root on Linux, use a shell with the RISC-V toolchain, the Ubuntu build prerequisites and NumPy. Keep <code>LOG_ENABLED</code> set to <code>1</code> in <a href="https://github.com/ztachip/ztachip/blob/master/SW/base/config.h">config.h</a> for source tags. Run these commands in a checkout where you can replace the generated build outputs.</p>
-<pre><code>export PATH=/opt/riscv/bin:$PATH
-make -C SW/compiler clean all
-(cd SW/fs &amp;&amp; python3 bin2c.py)
-make -C SW clean
-make -C SW -j4 UNIT_TEST=yes DEBUG=yes all
-readelf -SW SW/build/ztachip.elf | grep -F .zta.</code></pre>
-<p><strong>The normal build uses <code>UNIT_TEST=no</code>.</strong> The test build overrides the default for one build, and <code>DEBUG=yes</code> keeps source locations and variables easier to inspect. Clean the firmware build when changing either flag. The build automatically generates the C file, header and PCORE image for each kernel pair.</p>
+<p>Install the <a href="GettingStarted.html#1-software-build-procedure">target software tools</a>. Keep <code>LOG_ENABLED</code> set to <code>1</code> in <a href="https://github.com/ztachip/ztachip/blob/master/SW/base/config.h">config.h</a> for source tags. Run the following from the repository root.</p>
+<pre><code>make list-kernels
+make build TARGET=fpga TEST_KERNEL=canny
+readelf -SW tools/verilator/build/fpga/canny/firmware/canny.elf | grep -F .zta.</code></pre>
+<p>Make discovers modules with <a href="https://github.com/ztachip/ztachip/blob/master/SW/apps/canny/test/test.cpp">test/test.cpp</a> and builds a separate ELF for each selection. The compiler retains debug information with optimization enabled. See the <a href="https://github.com/ztachip/ztachip/blob/master/SW/tests/README.md">test guide</a> to register a new module or build the full set.</p>
 <p>Check the ELF for <code>.zta.trace</code> (source tags), <code>.zta.symbols</code> (PCORE memory and accumulator names) and <code>.zta.iregs</code> (integer and pointer registers). Keep the debug ELF, generated C and source together. The maps live on the host. The board runs the matching firmware.</p>
 <h3 id="43-compare-the-target-with-the-reference">4.3 Compare the target with the reference</h3>
-<p>With <code>UNIT_TEST=yes</code>, <a href="https://github.com/ztachip/ztachip/blob/master/SW/src/main.cpp">main.cpp</a> repeatedly runs the tests. Follow <code>test_canny()</code> in <a href="https://github.com/ztachip/ztachip/blob/master/SW/src/test.cpp">test.cpp</a> when adding your own test to <code>test()</code>.</p>
+<p>The <a href="https://github.com/ztachip/ztachip/blob/master/SW/tests/runner.cpp">runner</a> repeatedly calls <code>run_canny()</code>. Follow <a href="https://github.com/ztachip/ztachip/blob/master/SW/apps/canny/test/test.cpp">test_canny()</a> for a complete comparison.</p>
 <ul>
 <li>Give the graph and the reference identical input and parameters. Use separate output buffers.</li>
 <li>Follow the test&#x27;s <code>FLUSH_DATA_CACHE()</code> calls before and after the accelerator run. Wait for <code>RunUntilCompletion()</code> before reading the result.</li>
-<li>Compare the accelerator output with the stored result and the CPU reference. For Canny, all 40,000 output bytes must match. If they differ, check magnitude, direction and maxima in stage order to locate the first mismatch.</li>
+<li>Compare the accelerator output with the CPU reference. For Canny, all 40,000 output bytes must match. If they differ, check magnitude, direction and maxima in stage order to locate the first mismatch.</li>
 <li>Once the results agree, measure the kernel on the target, then select the next kernel. Keep the test so later optimizations can be checked against it.</li>
 </ul>
-<p>The test compares the FPGA output with the saved image first. It then reuses that buffer for the CPU reference. <a href="#53-verify-the-canny-result">Check the result in GDB</a> to distinguish the two failure paths from a pass.</p>
+<p>The test computes the CPU reference in a separate buffer, then compares the two edge maps. <a href="#53-verify-the-canny-result">Check the result in GDB</a> to investigate a mismatch.</p>
 <p>For implementation details, see the <a href="visionai_programmer_guide.html">VisionAI application guide</a> and the <a href="ztachip_programmer_guide.html">ztachip programming guide</a>.</p>
 <h2 id="5-debug-on-the-fpga">5. Debug on the FPGA</h2>
 <p><strong>Developers inspect the application in VS Code. AI agents can issue the same GDB commands directly.</strong> Both use the same firmware, source files and symbol maps. Use one active debugger per board. An agent can save the commands, selected context and results so you can repeat its investigation.</p>
@@ -497,8 +493,7 @@ readelf -SW SW/build/ztachip.elf | grep -F .zta.</code></pre>
 <li>Open the repository root in VS Code. Use <strong>Terminal &gt; New Terminal</strong> for the board session. An AI agent can use a shell at the same location. The provided <a href="https://github.com/ztachip/ztachip/blob/master/SW/sim_pc/.vscode/launch.json">F5 profiles</a> are for the PC simulator.</li>
 <li>Start a Python-enabled GDB with RV32 support. The following command uses Ubuntu’s <code>gdb-multiarch</code> package. You can also use the RISC-V toolchain’s GDB if its Python support works on your host.</li>
 </ul>
-<pre><code>cd SW/build
-gdb-multiarch -nx ztachip.elf</code></pre>
+<pre><code>gdb-multiarch -nx tools/verilator/build/fpga/canny/firmware/canny.elf</code></pre>
 <p>If you already have a C/C++ GDB session connected to the FPGA through VS Code, use its <a href="https://code.visualstudio.com/docs/cpp/cpp-debug">Debug Console</a> for individual GDB commands with the <code>-exec</code> prefix. Skip the second connection. The integrated terminal takes plain GDB commands exactly as shown below.</p>
 <h3 id="52-check-a-canny-tile-in-gdb">5.2 Check a Canny tile in GDB</h3>
 <p><strong>Question to investigate.</strong> Did the accelerator receive the same thresholds as the CPU reference, and did it produce a valid edge mask?</p>
@@ -510,7 +505,7 @@ set arch riscv:rv32
 target remote localhost:3333
 monitor reset halt
 load
-source ../../tools/gdb/zta.py
+source tools/gdb/zta.py
 zta status
 zta break canny.m:328
 continue</code></pre>
@@ -533,29 +528,25 @@ zta print canny2::output[0] x16</code></pre>
 <tr><th>Check</th><th>Expected result</th><th>If it differs</th></tr>
 <tr><td>Thresholds</td><td><strong>81 and 163</strong> for the unit test</td><td>Verify the test image, VM and graph parameters. The demo uses 81 and 100.</td></tr>
 <tr><td>First output vector</td><td>Each valid lane holds <code>0x0000</code> or <code>0x00ff</code>.</td><td>Confirm this tile still occupies the selected core. Check the threshold stage and its input.</td></tr>
-<tr><td>Full image</td><td>All 40,000 bytes agree with the stored image and the CPU reference.</td><td>Identify the first differing pixel. Compare the gradient, direction and suppressed maxima in order.</td></tr>
+<tr><td>Full image</td><td>All 40,000 bytes agree with the CPU reference.</td><td>Identify the first differing pixel. Compare the gradient, direction and suppressed maxima in order.</td></tr>
 </table>
-<p>Use <code>info breakpoints</code> to find the transfer breakpoint. Disable it to avoid stopping at every tile. In <a href="https://github.com/ztachip/ztachip/blob/master/SW/src/test.cpp#L789">test_canny</a>, catch the two mismatch exits and the successful path. This session assumes the transfer breakpoint is number 1. Substitute the number GDB reported.</p>
+<p>Use <code>info breakpoints</code> to find the transfer breakpoint. Disable it to avoid stopping at every tile. Substitute its number for 1 below.</p>
 <pre><code>disable 1
-tbreak test.cpp:790
-tbreak test.cpp:803
-tbreak test.cpp:805
+tbreak *kernel_failed
+tbreak *kernel_passed
 continue</code></pre>
-<p>At this revision, line 790 means the saved image differs and line 803 means the CPU reference differs. Reaching <code>free(buf)</code> at line 805 confirms both comparisons passed. One mismatch branch calls <code>exit(0)</code>, so a zero exit status alone cannot establish success. If line numbers move, use the same statements in your checkout.</p>
-<p>If a comparison fails, ask the agent to find the first difference between <code>buf</code> and <code>output</code> while both buffers are valid. Record the coordinates, expected and actual values, selected VM and trace. Keep the reference and test data fixed while it investigates.</p>
+<p>At <code>kernel_passed</code>, the complete edge maps matched. At <code>kernel_failed</code>, inspect <code>kernel_current</code>, <code>kernel_error_index</code>, <code>kernel_expected</code> and <code>kernel_actual</code>. For a legacy check with index −2, <code>kernel_expected</code> is the source line of the failing <code>TEST_FAIL()</code>. Set a breakpoint at that line in <a href="https://github.com/ztachip/ztachip/blob/master/SW/apps/canny/test/test.cpp">test.cpp</a> to inspect the buffers during another run.</p>
 <h2 id="6-measure-improve-and-deploy">6. Measure, improve and deploy</h2>
 <p>Capture a continuous run of the workload between stops. Start with <code>zta profile</code> to see which engines were active, then look at overlap and idle periods. Use the same image, application build, target clock and measurement boundaries on every run.</p>
 <p><img src="media/Documentation_images_ai_trace.svg" alt="Illustrative trace of a DDR read from cycles 0 to 40, PCORE computation from 20 to 80 and a DDR write from 70 to 100. Compute and DDR overlap for 30 cycles."></p>
 <p><strong>Reading the diagram.</strong> In this illustrative 100-cycle window, PCORE works for 60 cycles and DDR for 70. The read overlaps 20 cycles of computation and the write overlaps another 10. Adding 60 and 70 counts those 30 cycles twice. An idle period is a reason to inspect the transfer schedule. The trace alone cannot prove why an engine waited.</p>
 <p>Ask the agent to change one operation at a time. Compare the output again before accepting the timing result. Measure the full application on the target too. A short trace covers only the captured interval, and the PC simulator measures the host CPU.</p>
-<p><strong>Return to the normal application.</strong> From the repository root, clean the test build and rebuild with the defaults <code>UNIT_TEST=no</code> and <code>DEBUG=no</code>.</p>
-<pre><code>make -C SW clean
-make -C SW -j4 all</code></pre>
+<p><strong>Return to the normal application.</strong> Build the normal firmware separately.</p>
+<pre><code>make build TARGET=fpga MODE=bare-metal</code></pre>
 <p><a href="GettingStarted.html#36-upload-the-software-image-with-gdb">Load the new application ELF</a> and <a href="GettingStarted.html#38-run-the-program">run the demos</a>. For the chatbot, use the <a href="GettingStarted.html#35-demo-preparation">packed FPGA models</a>. Keep the PC reference and regression test for the next kernel.</p>
 <h2 id="7-work-in-progress">7. Work in progress</h2>
 <table>
 <tr><th>Feature</th><th>Planned workflow</th><th>What you can use today</th></tr>
-<tr><td><strong>Verilator — Work in progress</strong></td><td>Run accelerator RTL with a simulated memory system and connect GDB on a PC. This would let an agent exercise accelerated kernels before a board is available.</td><td>Run CPU references in <a href="#2-run-the-pc-simulator">the PC simulator</a>. The <a href="GettingStarted.html#6-running-ztachip-in-rtl-simulation">existing RTL simulation</a> exercises separate hardware tests. Use an FPGA for the GDB walkthrough.</td></tr>
 <tr><td><strong>Dedicated ztachip VS Code extension — Work in progress</strong></td><td>Inspect the execution timeline, PCORE registers, tensors and differences between reference and target output in graphical views.</td><td>Use the supplied PC launch profiles and a VS Code terminal for the target GDB session.</td></tr>
 <tr><td><strong>Automated optimization — Work in progress</strong></td><td>Let an agent repeatedly build, run, compare and profile a kernel under developer review.</td><td>Give an agent with shell access the procedure and expected result. Ask it to report which checks actually ran and leave hardware results unconfirmed when no board is available.</td></tr>
 </table>
