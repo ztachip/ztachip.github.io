@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Run ZTACHIP on the Arty A7-100T</title>
+<title>Get started with ZTACHIP</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%2222%22%20y%3D%222%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%2242%22%20y%3D%222%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%222%22%20y%3D%2222%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%232fd3c0%22/%3E%3Crect%20x%3D%2242%22%20y%3D%2222%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%222%22%20y%3D%2242%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2242%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%2242%22%20y%3D%2242%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3C/svg%3E">
 <style>
 :root { color-scheme: light; }
@@ -130,30 +130,31 @@ body.nav-hidden .side { display:none; }
 .main { overflow-wrap:anywhere; }
 .sec { container-type:inline-size; }
 .sec a[id]:empty { display:block; scroll-margin-top:100px; }
-.sec h3 { scroll-margin-top:75px; }
-.intro, .pair, .result { display:grid; align-items:center; gap:12px 26px;
+.sec h2, .sec h3, .sec h4 { scroll-margin-top:75px; }
+.pair, .result { display:grid; align-items:center; gap:12px 26px;
     grid-template-columns:minmax(0,1fr) minmax(0,37%); }
 .result { grid-template-columns:minmax(0,34%) minmax(0,1fr); }
-.intro p:first-child, .pair p:first-child { margin-top:0; }
-.intro p:last-child, .pair p:last-child { margin-bottom:0; }
+.pair p:first-child { margin-top:0; }
+.pair p:last-child { margin-bottom:0; }
 .sec p img { vertical-align:middle; width:32px; border-radius:4px; }
-.quick, .check, .note, .route { padding:10px 15px; margin:16px 0; background:#f6f8fa;
+.check, .note, .route { padding:10px 15px; margin:16px 0; background:#f6f8fa;
     border-left:3px solid #9eafbf; }
 .check { border-color:#338153; }
 .note { border-color:#be730a; }
-.quick p, .check p, .note p, .route p { margin:0; }
+.check p, .note p, .route p { margin:0; }
 .route p + p { margin-top:10px; }
 
-.action { display:flex; align-items:center; flex-wrap:wrap; gap:10px 24px; padding:14px 0; }
+/* Keep each instruction and its screenshot together in reading order. */
+.action { padding:16px 0; }
 .action + .action { border-top:1px solid #d8dee4; }
-.action > div { flex:1 1 41%; min-width:0; }
-.action div > strong:first-child { display:block; }
-.action > .zoom { margin:0; min-width:0; max-width:53%; }
-.action img { display:block; flex:none; height:auto; border-radius:4px; }
+.action > div > strong:first-child { display:block; }
+.action > img, .action > .zoom { margin:10px 0 0; }
+.action img { display:block; height:auto; border-radius:4px; }
+
 .photo { text-align:center; color:#57606a; font-size:14px; margin:16px 0; }
 .photo img { display:block; height:auto; }
 .photo span { display:block; margin:7px auto 0; max-width:72ch; }
-.intro .photo, .pair .photo, .result .photo { margin:0; }
+.pair .photo, .result .photo { margin:0; }
 .zoom { display:block; cursor:zoom-in; background:none; border:0; padding:0;
     max-width:100%; margin:auto; }
 .zoom:hover, .zoom:focus-visible { outline:2px solid #0a6abf; }
@@ -175,8 +176,6 @@ html:has(dialog[open]) { overflow:hidden; }
 .snippet button { font:inherit; font-weight:normal; border:1px solid #bcc5cf; border-radius:5px;
     color:#0a4a8f; background:white; padding:3px 12px; cursor:pointer; }
 .snippet button:hover { background:#eaf2fb; }
-.sec details { padding:9px 0; border-top:1px solid #d8dce0; }
-.sec summary { color:#0a4a8f; font-weight:600; }
 .downloads { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:20px 0; }
 .downloads a { display:block; border:1px solid #d0d7de; background:#f6f8fa; padding:13px 16px;
     text-decoration:none; border-radius:6px; }
@@ -186,13 +185,10 @@ html:has(dialog[open]) { overflow:hidden; }
 .downloads span { font-size:16px; }
 
 @container (max-width:640px) {
-    .pair, .result, .intro, .downloads { grid-template-columns:minmax(0,1fr); }
-    .action { align-items:flex-start; flex-direction:column; }
-    .action > div { flex:none; }
-    .action > .zoom { max-width:100%; }
+    .pair, .result, .downloads { grid-template-columns:minmax(0,1fr); }
     .sec table { font-size:14px; }
     .sec th, .sec td { padding:7px; }
-    .sec td code { white-space:nowrap; }
+    .sec td code { white-space:normal; }
 }
 @media (min-width:821px) {
     body.nav-hidden .main { padding-top:48px; }
@@ -211,123 +207,295 @@ html:has(dialog[open]) { overflow:hidden; }
     .action, .photo, .snippet, .note, .check, tr { break-inside:avoid; }
     .sec h2, .sec h3, .sec p:has(+ .instruction) { break-after:avoid; }
 }
+
+/* Keep the standard page controls. A second forward action only appears
+   when there is an alternative to the next step. */
+.alternatives, .pagerbar [hidden], .method[hidden] { display:none; }
+.pagerbar #pgprev { margin-right:auto; }
+.pagerbar .pgcount { margin-right:auto; }
+.pagerbar .pbtn { max-width:none; }
+.pagerbar .arrow { font-variant-emoji:text; }
+.side li { position:relative; }
+.side .fold { position:absolute; left:-15px; top:0; width:24px; height:24px;
+    border:none; background:transparent; color:inherit; cursor:pointer; }
+.side .fold + a { display:block; padding-left:12px; }
+.side .fold::before { content:''; display:block; margin:auto; width:6px; height:6px;
+    border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(-45deg); }
+.side .fold[aria-expanded=true]::before { transform:rotate(45deg); }
+.side .fold:hover, .side .fold:focus-visible { color:#7fc4ff; }
+.side ul[hidden] { display:none; }
+.sec h5 { scroll-margin-top:75px; }
+.sec h3 { font-size:clamp(29px, 4.4cqi, 38px); line-height:1.17; text-wrap:balance;
+    letter-spacing:-.022em; padding-bottom:14px; border-bottom:1px solid #d8dee4; }
+.sec h4 { font-size:clamp(22px, 3.2cqi, 27px); line-height:1.22; text-wrap:balance; }
+.sec h5 { font-size:19px; }
+.pagerbar .pbtn .lbl { white-space:normal; overflow:visible; }
+.pagerbar .pbtn { min-width:0; }
+.pagerbar .arrow { font-family:Arial, sans-serif; }
+@media (max-width:530px) {
+    .pagerbar:not(:has(#pgalt:not([hidden]))) #pgnext { max-width:70%; }
+}
+.sec h4.build-step { font-size:19px; padding-top:15px; border-top:1px solid #d8dee4; }
+.check p + p { margin-top:10px; }
+@media (max-width:820px) {
+    .side .fold { height:39px; width:34px; left:-19px; }
+    .side .fold + a { padding-left:18px; }
+}
+@media (max-width:1050px) {
+    .pagerbar { flex-wrap:wrap; justify-content:flex-end; gap:6px; }
+    .pagerbar .pbtn { font-size:14px; padding:8px 9px; gap:5px; min-height:42px; }
+}
+@media (max-width:530px) {
+    .pagerbar:has(#pgalt:not([hidden])) { display:grid; grid-template-columns:auto 1fr 1fr; }
+    .pagerbar:has(#pgalt:not([hidden])) .pbtn { height:100%; justify-content:center; }
+    .pagerbar .pbtn .lbl { white-space:normal; overflow-wrap:normal; text-align:center; }
+}
+@media (max-width:435px) {
+    .pagerbar:has(#pgalt:not([hidden])) { grid-template-columns:1fr 1fr; }
+    .pagerbar:has(#pgalt:not([hidden])) .pgcount { display:block; justify-self:end; margin:0; }
+}
+@media print {
+    .method[hidden] { display:block; }
+}
+
+/* The highlighted portion of the recorded HART 1 write, enlarged. */
+.transfer-example { --wait:42%; color:#f1f1f1; max-width:540px; padding:14px 22px 16px;
+    margin:16px 0; border-radius:7px; background:#232323; font-size:15px; }
+.transfer-name { color:#ffbd80; font-weight:600; }
+.transfer-ticks, .transfer-track, .transfer-key { display:grid; grid-template-columns:var(--wait) 1fr; }
+.transfer-ticks, .transfer-key { line-height:1.35; }
+.transfer-ticks { color:#c9c9c9; margin-top:10px; }
+.transfer-ticks strong { font-variant-numeric:tabular-nums; color:#fff; }
+.transfer-track { height:20px; margin:6px 0 8px; position:relative; }
+.transfer-track span:first-child { background:repeating-linear-gradient(90deg,#ffd6ab 0 8px,transparent 8px 12px); }
+.transfer-track span:last-child { background:linear-gradient(90deg,#f3a453 60%,transparent); }
+.transfer-track::before { content:""; position:absolute; top:3px; left:-7px; width:14px; height:14px;
+    background:#f3a453; outline:2px solid #232323; transform:rotate(45deg); }
+.transfer-track::after { content:""; position:absolute; top:-4px; bottom:-4px; left:var(--wait);
+    border-left:2px solid white; }
+@media print { .transfer-example { print-color-adjust:exact; } }
+
+/* Give the illustration room alongside the introduction on a wide screen. */
+.main:has(.sec.on .cover) { max-width:1160px; margin-inline:auto; }
+.cover { display:grid; grid-template-columns:minmax(340px, 4fr) 6fr;
+    align-items:center; gap:3%; padding-top:clamp(20px, 3cqi, 40px); }
+.cover h1 { color:#08685e; font-size:14px; letter-spacing:.11em;
+    text-transform:uppercase; margin:0 0 12px; }
+.cover h2 { color:#0b2545; font-size:clamp(36px, 4.5cqi, 52px);
+    line-height:1.06; letter-spacing:-.035em; text-wrap:balance;
+    border:0; margin:0 0 16px; padding:0; }
+.cover p { margin:0; text-wrap:pretty; line-height:1.52; }
+.cover-lead p { font-size:clamp(18px, 1.85cqi, 21px); color:#344a60; }
+.cover-concepts strong { display:block; margin:20px 0 3px; color:#0b2545; font-size:19px; }
+.cover .photo { margin:0; }
+.cover .zoom, .cover img { width:100%; }
+.stack-fig { margin-top:clamp(30px, 4cqi, 48px); break-inside:avoid; }
+.stack-fig .stack-title { margin:0; padding:0; border:0; text-align:center;
+    font-size:clamp(24px, 3.5cqi, 40px); font-weight:800; line-height:1.15;
+    letter-spacing:-.025em; text-wrap:balance; }
+.stack-title strong { color:#08685e; font-weight:inherit; }
+.stack-fig .photo { margin:0; }
+.stack-fig .zoom, .stack-fig img { width:100%; }
+.stack-fig .zoom-cue { display:none; }
+.chip-options { display:grid; grid-template-columns:1fr 1fr; gap:4%; margin-top:12px; }
+.chip-options strong { display:block; color:#0b2545; font-size:19px; }
+.main:has(.sec.on .cover) .pagerbar { margin-top:24px; }
+.main:has(.sec.on .cover) #pgprev:disabled { display:none; }
+.main:has(.sec.on .cover) #pgnext { background:#0b3f70; border-color:#0b3f70;
+    color:white; font-size:16px; font-weight:600; padding:12px 20px; }
+.main:has(.sec.on .cover) #pgnext:hover { background:#0a58a4; }
+.main:has(.sec.on .cover) #pgnext .arrow { font-size:0; width:8px; height:8px;
+    border:solid white; border-width:2px 2px 0 0; transform:rotate(45deg); }
+@container (max-width:745px) {
+    .cover { grid-template-columns:minmax(0, 1fr); gap:0; padding-top:16px; }
+    .cover-copy { display:contents; }
+    .cover-concepts { order:2; }
+    .stack-fig .zoom + .zoom-cue { display:block; }
+    .chip-options { grid-template-columns:1fr; gap:16px; margin-top:20px; }
+    .cover .photo { margin:20px auto 0; width:min(100%, 575px); }
+    .cover h2 { font-size:clamp(32px, 7cqi, 42px); }
+}
+@media (max-width:820px) {
+    .main:has(.sec.on .cover) .pagerbar { justify-content:flex-end; }
+}
+
+/* Keep each example and its illustration together. The pair layout stacks on phones. */
+.product-step { padding:22px 0; break-inside:avoid; }
+.product-step + .product-step { border-top:1px solid #d8dee4; }
+.product-step h5 { margin:0 0 10px; color:#0b2545; font-size:clamp(21px, 2.4cqi, 25px);
+    line-height:1.2; text-wrap:balance; }
+.product-step p { margin:8px 0 0; line-height:1.5; }
+.product-step .photo { width:min(100%, 390px); margin:auto; }
+.product-step img, .product-step .zoom { width:100%; }
+.product-step a { overflow-wrap:normal; }
+.product-step .examples { display:flex; flex-wrap:wrap; align-items:baseline;
+    gap:4px 16px; margin-top:14px; font-size:15px; color:#47586a; }
+.product-step .examples a { white-space:nowrap; }
+@container (max-width:480px) {
+    .product-step .examples { flex-direction:column; }
+}
 </style>
 </head>
 <body>
 <div class="layout"><div class="side">
-<div class="plate">Run ZTACHIP on the Arty A7-100T</div>
+<div class="plate">Get started with ZTACHIP</div>
 <b>Contents</b>
 <ul>
-<li><a href="#1-what-you-need">1. What you need</a></li>
-<li><a href="#2-install-the-tools">2. Install the tools</a></li>
-<li><a href="#3-open-the-ztachip-panel">3. Open the ZTACHIP panel</a></li>
-<li><a href="#4-connect-the-board">4. Connect the board</a></li>
-<li><a href="#5-run-bare-metal">5. Run bare metal</a></li>
-<li><a href="#6-run-micropython">6. Run MicroPython</a></li>
-<li><a href="#7-visual-chatbot">7. Visual chatbot</a></li>
+<li><a href="#physical-ai-at-the-edge">Physical AI at the edge</a></li>
+<li><a href="#before-you-start">Before you start</a></li>
+<li><a href="#1-install-or-update-ztachip">1. Install or update ZTACHIP</a></li>
+<li><a href="#2-hardware-setup-for-the-demo">2. Hardware setup for the demo</a></li>
+<li><a href="#3-build-and-program-the-fpga">3. Build and program the FPGA</a></li>
+<li><a href="#4-open-the-ztachip-panel">4. Open the ZTACHIP panel</a></li>
+<li><a href="#5-tutorials">5. Tutorials</a></li>
 <ul>
-<li><a href="#71-download-the-zuf-files">7.1 Download the ZUF files</a></li>
-<li><a href="#72-start-the-tftp-server">7.2 Start the TFTP server</a></li>
-<li><a href="#73-use-the-chatbot">7.3 Use the chatbot</a></li>
+<li><a href="#51-bare-metal-camera-demo">5.1 Bare metal camera demo</a></li>
+<li><a href="#52-micropython-camera-demo">5.2 MicroPython camera demo</a></li>
+<li><a href="#53-bare-metal-visual-chatbot">5.3 Bare metal visual chatbot</a></li>
+<ul>
+<li><a href="#531-get-the-zuf-files">5.3.1 Get the ZUF files</a></li>
+<li><a href="#532-start-the-tftp-server">5.3.2 Start the TFTP server</a></li>
+<li><a href="#533-use-the-chatbot">5.3.3 Use the chatbot</a></li>
 </ul>
-<li><a href="#8-troubleshooting">8. Troubleshooting</a></li>
+<li><a href="#54-visual-chatbot-integrated-with-micropython">5.4 Visual chatbot integrated with MicroPython</a></li>
+<li><a href="#55-simulate-ztachip-on-pc">5.5 Simulate ZTACHIP on PC</a></li>
+<li><a href="#56-debug-kernel-functions-with-the-hw-simulator">5.6 Debug kernel functions with the HW simulator</a></li>
+<ul>
+<li><a href="#561-build-and-set-a-breakpoint">5.6.1 Build and set a breakpoint</a></li>
+<li><a href="#562-read-zta-activity">5.6.2 Read ZTA Activity</a></li>
+<li><a href="#563-inspect-pcore-scratch-and-ddr">5.6.3 Inspect PCORE, Scratch and DDR</a></li>
+<li><a href="#564-verify-all-results">5.6.4 Verify all results</a></li>
 </ul>
-</div><div class="main"><div class="navbar"><button class="navbtn navtoggle" onclick="navToggle()" title="Show or hide the contents" aria-label="Contents"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="2" rx="1"/><rect x="1" y="5" width="14" height="2" rx="1"/><rect x="1" y="9" width="14" height="2" rx="1"/><rect x="1" y="13" width="14" height="2" rx="1"/></svg></button><a class="navbtn" href="index.html" title="Home" aria-label="Home"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2 0.7 7.6h1.9V14.6h4V10.4h2.8v4.2h4V7.6h1.9z"/></svg></a><span class="gap"></span><button class="navbtn" id="secprev" onclick="secStep(-1)" title="Previous section" aria-label="Previous section"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.4 14.1 9.5 12.7 10.9 8 6.2 3.3 10.9 1.9 9.5z"/></svg></button><button class="navbtn" id="secnext" onclick="secStep(1)" title="Next section" aria-label="Next section"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12.6 1.9 6.5 3.3 5.1 8 9.8 12.7 5.1 14.1 6.5z"/></svg></button></div><section class="sec on"><h1 id="run-ztachip-on-the-arty-a7-100t">Run ZTACHIP on the Arty A7-100T</h1>
+</ul>
+<li><a href="#6-from-idea-to-product">6. From idea to product</a></li>
+</ul>
+</div><div class="main"><div class="navbar"><button class="navbtn navtoggle" onclick="navToggle()" title="Show or hide the contents" aria-label="Contents"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="2" rx="1"/><rect x="1" y="5" width="14" height="2" rx="1"/><rect x="1" y="9" width="14" height="2" rx="1"/><rect x="1" y="13" width="14" height="2" rx="1"/></svg></button><a class="navbtn" href="index.html" title="Home" aria-label="Home"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2 0.7 7.6h1.9V14.6h4V10.4h2.8v4.2h4V7.6h1.9z"/></svg></a><span class="gap"></span><button class="navbtn" id="secprev" onclick="secStep(-1)" title="Previous section" aria-label="Previous section"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.4 14.1 9.5 12.7 10.9 8 6.2 3.3 10.9 1.9 9.5z"/></svg></button><button class="navbtn" id="secnext" onclick="secStep(1)" title="Next section" aria-label="Next section"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12.6 1.9 6.5 3.3 5.1 8 9.8 12.7 5.1 14.1 6.5z"/></svg></button></div><section class="sec on"><div class="cover">
+<div class="cover-copy">
+<div class="cover-lead">
+<h1 id="get-started-with-ztachip">Get started with ZTACHIP</h1>
+<a id="run-ztachip-on-the-arty-a7-100t"></a>
 <a id="getting-started-with-ztachip-on-an-fpga"></a>
 <a id="getting-started-with-ztachip-on-an-fpga-or-pc"></a>
 <a id="getting-started-running-a-visionai-demo-on-artix-7-fpga"></a>
 <a id="getting-started-with-ztachip-on-the-arty-a7-100t"></a>
-<div class="intro">
-<div>
-<p><strong>Start with the camera demo.</strong> Watch the Arty detect objects, trace edges, mark corners and show motion on a VGA monitor. Leave Ethernet unplugged for this first run.</p>
-<p>Choose <a href="#5-run-bare-metal">Bare metal</a> for the built-in C++ program or <a href="#6-run-micropython">MicroPython</a> to run the same demo from a script.</p>
+<h2 id="physical-ai-at-the-edge">Physical AI at the edge</h2>
+<p>Learn to build devices that sense and respond to their surroundings using AI on low-cost, low-power hardware.</p>
+</div>
+<div class="cover-concepts">
+<p><strong>From transistors to Python</strong></p>
+<p>You can customize every layer of the ZTACHIP AI stack, including the processor, compiler, kernels and application.</p>
+<p><strong>Build with AI agents</strong></p>
+<p>You define the task and review the results. AI agents can write and test kernels autonomously, then refine the application with your feedback.</p>
+</div>
 </div>
 <div class="photo">
-<img src="media/Documentation_images_sim_pc_overview.png" width="280" alt="Sample four-view output with cat detections, edge outlines, corner points and motion.">
-<span>Sample output. The Arty uses live video.</span>
+<img src="media/Documentation_images_arty_physical-ai.png" width="1254" height="1254" alt="An inventor imagines a self-driving car, a drone and a humanoid robot. Three AI agents write software and work on a chip.">
 </div>
 </div>
-<div class="quick">
-<p><strong>Already set up?</strong> In VS Code, click the <img src="media/Documentation_images_arty_chip.png" alt="Z chip"> <a href="#3-open-the-ztachip-panel">ZTACHIP icon</a>. Choose <strong>Bare metal</strong> and <strong>FPGA</strong>, then click <strong>Run Without Debugging</strong>.</p>
+<div class="stack-fig">
+<div><h2 class="stack-title"><strong>ZTACHIP</strong> gives you control over every layer</h2></div>
+<div class="photo">
+<img src="media/Documentation_images_arty_ztachip-stack.webp" width="1961" height="802" alt="Customize the hardware for an FPGA or ASIC. Compile accelerated kernels with the ZTACHIP compiler, connect them in a C/C++ graph and run it from MicroPython. Use an AI harness to build a physical AI brain.">
+<span class="zoom-cue">Tap the diagram to enlarge it.</span>
 </div>
-<h2 id="1-what-you-need">1. What you need</h2>
+</div>
+<div class="chip-options">
+<div><strong>FPGA</strong> You can reprogram the chip as your design evolves. This makes it a good fit for prototypes and small production runs.</div>
+<div><strong>ASIC</strong> Once the design is stable, you can have it fabricated as a custom chip. At high volumes, this can lower the cost per device.</div>
+</div>
+<div class="alternatives">
+<a href="#before-you-start">Let’s get started</a>
+</div>
+</section>
+<section class="sec"><h2 id="before-you-start">Before you start</h2>
+<a id="1-what-you-need"></a>
 <a id="what-you-need"></a>
 <a id="setup"></a>
+<p>Use <strong>Ubuntu Desktop 24.04 LTS (x86-64)</strong> with internet access. Reserve at least <strong>6 GB</strong> for the toolchain, plus space for Ubuntu packages, builds and models. Allow extra space for Vivado if you build the FPGA image.</p>
+<p>On Windows, run Ubuntu in <a target="_blank" rel="noopener noreferrer" href="https://www.virtualbox.org/">Oracle VirtualBox</a>. Install VS Code and the ZTACHIP tools inside Ubuntu. Keep the project in your Ubuntu home folder, outside the VM’s shared folders.</p>
 <ul>
-<li><strong>Board</strong> — <a href="https://digilent.com/shop/arty-a7-100t-artix-7-fpga-development-board/">Digilent Arty A7-100T</a> and a Micro-USB data cable.</li>
-<li><strong>Camera</strong> — 18-pin OV7670 module and 18 jumper wires. Check the <a href="#4-connect-the-board">camera pinout</a>.</li>
-<li><strong>Display</strong> — <a href="https://digilent.com/shop/pmod-vga-video-graphics-array/">Pmod VGA</a>, VGA cable and monitor.</li>
-<li><strong>Computer</strong> — Ubuntu Desktop 24.04 LTS on x86-64, with internet access for installation. On Windows, you can run Ubuntu in <a href="https://www.virtualbox.org/">Oracle VirtualBox</a>.</li>
+<li><strong>First install</strong> sets up the tools on a new computer or VM. Choose it even if you already cloned the project but haven’t installed the toolchain.</li>
+<li><strong>Upgrade only</strong> updates an existing checkout and VS Code extension. It reuses the installed toolchain.</li>
 </ul>
-<p>Reserve at least 6 GB for the toolchain, plus space for builds. If the board needs a new ZTACHIP design, <a href="Vivado.html">build and program the FPGA with Vivado</a>. Only the <a href="#7-visual-chatbot">chatbot</a> needs Ethernet and the two model files.</p>
+<div class="alternatives">
+<a href="#1-install-or-update-ztachip">First install</a>
+<a href="#upgrade-only">Upgrade only</a>
+</div>
 </section>
-<section class="sec"><h2 id="2-install-the-tools">2. Install the tools</h2>
+<section class="sec"><h2 id="1-install-or-update-ztachip">1. Install or update ZTACHIP</h2>
+<a id="1-install-the-tools"></a>
+<a id="2-install-the-tools"></a>
 <a id="install-the-tools"></a>
 <a id="1-install-the-software"></a>
 <a id="1-software-build-procedure"></a>
 <a id="33-download-and-build-openocd"></a>
+<div class="method">
 <a id="1-install-visual-studio-code-first"></a>
-<p><strong>1. Install Visual Studio Code first</strong></p>
-<p>Download the <a href="https://code.visualstudio.com/download">Linux x64 .deb from Microsoft</a> and save it as <code>code.deb</code> in <code>Downloads</code>. In Ubuntu, press <code>Ctrl+Alt+T</code> to open Terminal. If VS Code is installed, skip the line containing <code>code.deb</code>.</p>
+<h5 id="first-install">First install</h5>
+<p><strong>1. Install VS Code and Git.</strong> Press <code>Ctrl+Alt+T</code> to open Ubuntu Terminal. Use your regular account and run each block in order. Stop if a command fails.</p>
 <pre data-lang="bash"><code>sudo apt update
-sudo apt install git usbutils curl
-sudo apt install &quot;$HOME/Downloads/code.deb&quot;
-code --install-extension ms-vscode.cpptools</code></pre>
+sudo apt install git curl usbutils</code></pre>
+<p>If you need VS Code, download the <a target="_blank" rel="noopener noreferrer" href="https://code.visualstudio.com/download">Linux x64 .deb</a>, rename it to <code>code.deb</code> in your Downloads folder and install it with the following command.</p>
+<pre data-lang="bash"><code>sudo apt install &quot;$HOME/Downloads/code.deb&quot;</code></pre>
+<p><strong>2. Get the project.</strong> Skip this block if you already cloned ZTACHIP into <code>~/ztachip</code>.</p>
+<pre data-lang="bash"><code>git clone https://github.com/ztachip/ztachip.git ~/ztachip</code></pre>
 <a id="2-install-ztachip-and-enable-usb-access"></a>
-<p><strong>2. Install ZTACHIP and enable USB access</strong></p>
-<p>Keep the project in your Ubuntu home directory. Accept the missing Ubuntu packages when prompted. The installer downloads the RISC-V tools and sets up OpenOCD.</p>
-<pre data-lang="bash"><code>cd ~
-git clone https://github.com/ztachip/ztachip.git
-cd ~/ztachip
-sudo ./install-toolchain.sh
-sudo ./tools/openocd/setup-usb.sh
-./install-toolchain.sh --check</code></pre>
+<p><strong>3. Install the toolchain once per machine or VM.</strong> The <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/install-toolchain.sh">installer</a> downloads the RISC-V tools and builds OpenOCD. If asked to install missing Ubuntu packages, type <code>y</code>. Wait for <code>ZTACHIP toolchain ready</code>.</p>
+<div class="note">
+<p><strong>Skip this command if the toolchain is already installed.</strong> A successful reinstall replaces everything in <code>/opt/ztachip</code> without a separate deletion prompt.</p>
+</div>
+<pre data-lang="bash"><code>cd ~/ztachip &amp;&amp; sudo ./install-toolchain.sh</code></pre>
+<p><strong>4. Enable Arty USB access.</strong> Run the <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/tools/openocd/setup-usb.sh">USB setup script</a> once per Ubuntu system. It grants the active desktop user access to the Digilent adapter. If the Arty is already connected, reconnect it or reattach it to the VM afterward.</p>
+<pre data-lang="bash"><code>cd ~/ztachip &amp;&amp; sudo ./tools/openocd/setup-usb.sh</code></pre>
+</div>
+<div class="method">
+<h5 id="upgrade-only">Upgrade only</h5>
+<p><strong>1. Check your working tree.</strong> Stop builds, running applications and debug sessions. In Ubuntu Terminal, run the following as your regular user.</p>
+<pre data-lang="bash"><code>cd ~/ztachip &amp;&amp; git status --short --branch</code></pre>
+<p>In a standard clone, the first line starts with <code>## master...origin/master</code>. If files appear below it, review and set aside your changes before pulling. If you use <code>git stash</code>, reapply your changes after verifying the update.</p>
+<p><strong>2. Update the project.</strong> A normal update needs neither <code>sudo</code> nor a new toolchain installation.</p>
+<pre data-lang="bash"><code>cd ~/ztachip &amp;&amp; git pull --ff-only</code></pre>
+<p>Continue if Git updates the files or reports <code>Already up to date.</code> If Git refuses to fast-forward, stop and resolve the branch differences first.</p>
+<p><strong>Check whether the FPGA design changed.</strong> If the pull changes the hardware design for your board, follow Section 3 to rebuild and program it. Pulling the code does not update the board’s flash.</p>
+</div>
 <div class="check">
-<p><strong>Check the last lines.</strong> Look for <code>OpenOCD with VexRiscv and FTDI OK</code>. Use <code>--check</code> to verify an existing installation. Running the installer again replaces the toolchain in <code>/opt/ztachip</code>.</p>
+<p><strong>Verify the installed tools.</strong> Run this check without <code>sudo</code>. No board is required.</p>
+<pre data-lang="bash"><code>cd ~/ztachip &amp;&amp; ./install-toolchain.sh --check</code></pre>
+<p>Look for the GCC/G++ and GDB versions, <code>OpenOCD with VexRiscv and FTDI OK</code> and an <code>Active toolchain:</code> path. This checks the installed tools without updating them. If it fails, resolve the error before continuing.</p>
 </div>
 <a id="3-install-the-ztachip-extension-and-open-the-project"></a>
-<p><strong>3. Install the ZTACHIP extension and open the project</strong></p>
-<p>Use your regular account for VS Code. Open the root folder, <code>~/ztachip</code>.</p>
-<pre data-lang="bash"><code>cd ~/ztachip
-code --install-extension ./tools/vscode/ztachip.vsix --force
-code .</code></pre>
+<p><strong>Install or update the VS Code extensions.</strong> Use your regular account without <code>sudo</code>. You can skip the first command if Microsoft C/C++ is already installed. Run the second command on first setup and whenever the bundled ZTACHIP extension changes.</p>
+<pre data-lang="bash"><code>code --install-extension ms-vscode.cpptools
+cd ~/ztachip &amp;&amp; code --install-extension ./tools/vscode/ztachip.vsix --force</code></pre>
+<p><strong>Check both extensions.</strong> The output should include <code>ms-vscode.cpptools</code> and <code>ztachip.ztachip</code>, each followed by its version.</p>
+<pre data-lang="bash"><code>code --list-extensions --show-versions</code></pre>
+<div class="route">
+<p><strong>Is your hardware ready?</strong> Choose <strong>Yes, open ZTACHIP</strong> if the Arty A7-100T boots the matching design from flash and the camera and VGA monitor are connected. Otherwise, choose <strong>No, set up hardware</strong>.</p>
+</div>
+<div class="alternatives">
+<a href="#2-hardware-setup-for-the-demo">No, set up hardware</a>
+<a href="#4-open-the-ztachip-panel">Yes, open ZTACHIP</a>
+</div>
 </section>
-<section class="sec"><h2 id="3-open-the-ztachip-panel">3. Open the ZTACHIP panel</h2>
-<p>Yellow outlines show where to click. Select any VS Code screenshot to enlarge it.</p>
-<p><strong>1. Open the project folder.</strong> If <code>code .</code> already opened <code>~/ztachip</code>, go to step 2. Otherwise, choose <strong>File → Open Folder…</strong> in VS Code and select <code>ztachip</code> in your home folder. Trust the folder if prompted. <strong>Explorer</strong> should show <code>HW</code>, <code>SW</code> and <code>tools</code> together.</p>
-<div class="action">
-<div><strong>2. Click the Z chip</strong> Look for the microchip with a <strong>Z</strong> in the Activity Bar on the far left of VS Code. Hover over it to see <strong>ZTACHIP</strong>. Click it to open the project panel.</div>
-<img src="media/Documentation_images_arty_open-panel.png" data-focus="20 79" width="151" alt="The ZTACHIP chip icon outlined in yellow below the four-square Extensions icon in the VS Code Activity Bar.">
-</div>
-<div class="action">
-<div><strong>Can’t see the icon?</strong> Choose <strong>View → Command Palette…</strong> or press <code>Ctrl+Shift+P</code>. Type <code>ZTACHIP: Open Project Panel</code> and press <code>Enter</code>.</div>
-<img src="media/Documentation_images_arty_palette.png" width="410" data-focus="26 44" alt="The ZTACHIP: Open Project Panel command selected in the Command Palette.">
-</div>
-<div class="pair">
-<div>
-<p><strong>3. Select the program and board.</strong> In the ZTACHIP panel, set <strong>Program</strong> to <strong>Bare metal</strong>, then set <strong>Target</strong> to <strong>FPGA</strong>. The <strong>Project</strong> and <strong>JTAG</strong> tabs appear after you select FPGA. Stay on <strong>Project</strong>.</p>
-<p><strong>Locate Run Without Debugging.</strong> Look for the solid green triangle under <strong>Execution</strong>, just below <strong>Start Debugging</strong>. Wait until you’ve <a href="#4-connect-the-board">connected and programmed the board</a> before clicking it.</p>
-</div>
-<div class="photo">
-<img src="media/Documentation_images_arty_project-panel.png" width="348" data-focus="67 25" alt="The Project tab shows Bare metal in Program and FPGA in Target. The Execution buttons are below Build and Rebuild.">
-</div>
-</div>
-<details>
-<summary>ZTACHIP is missing from the Command Palette</summary>
-<p>Press <code>Ctrl+Shift+X</code> to open <strong>Extensions</strong>. Search for <code>@installed ztachip</code>. If ZTACHIP is missing, <a href="#2-install-the-tools">install the extension</a>. If it’s disabled, choose <strong>Enable (Workspace)</strong>. Check that you trust the project folder, then open the Command Palette and run <strong>Developer: Reload Window</strong>.</p>
-</details>
-</section>
-<section class="sec"><h2 id="4-connect-the-board">4. Connect the board</h2>
+<section class="sec"><h2 id="2-hardware-setup-for-the-demo">2. Hardware setup for the demo</h2>
+<a id="4-connect-and-program-the-arty"></a>
+<a id="4-connect-the-board"></a>
 <a id="connect-the-board"></a>
 <a id="2-connect-and-program-the-arty"></a>
 <a id="31-preparing-the-hardware"></a>
+<p><strong>Gather the parts.</strong> Check that the camera’s pin order matches the wiring photo before you buy it.</p>
+<table>
+<tr><th>Part</th><th>What you need</th></tr>
+<tr><td>FPGA board</td><td><a target="_blank" rel="noopener noreferrer" href="https://digilent.com/shop/arty-a7-100t-artix-7-fpga-development-board/">Digilent Arty A7-100T</a> and a Micro-USB data cable</td></tr>
+<tr><td>Camera</td><td><a target="_blank" rel="noopener noreferrer" href="https://www.aliexpress.com/item/1005009373256992.html">OV7670 camera module</a> with an 18-pin connector and 18 jumper wires</td></tr>
+<tr><td>Display</td><td><a target="_blank" rel="noopener noreferrer" href="https://digilent.com/shop/pmod-vga-video-graphics-array/">Pmod VGA</a>, a VGA cable and a monitor</td></tr>
+</table>
 <div class="pair">
 <div>
-<p><strong>Disconnect power before wiring.</strong> Use the printed labels on the Arty to identify the four Pmod headers.</p>
-<p><strong>1. Connect the display.</strong> Plug the Pmod VGA across <strong>JA and JB</strong>. Attach the VGA cable to your monitor and select the VGA input.</p>
-<p><strong>2. Connect the camera.</strong> Use <strong>JC and JD</strong>. Follow the numbered photo below. Check module orientation and power pins before applying power.</p>
-<p><strong>3. Attach USB.</strong> Connect the Arty’s <strong>PROG/UART</strong> port to the computer with a data cable. It carries both the application download and the serial console.</p>
-<p>Keep <strong>Ethernet unplugged</strong> for the first run.</p>
+<p><strong>Disconnect power before wiring.</strong> Use the Pmod labels printed on the Arty.</p>
+<p><strong>1. Connect the display.</strong> Plug the Pmod VGA across <strong>JA and JB</strong>. Connect the monitor and select its VGA input.</p>
+<p><strong>2. Connect the camera.</strong> Wire the OV7670 to <strong>JC and JD</strong>. Match each number in the photo below and check the power pins before switching on.</p>
+<p><strong>3. Attach USB.</strong> Connect <strong>PROG/UART</strong> (J10) to your computer with the data cable.</p>
 </div>
 <div class="photo">
 <img src="media/Documentation_images_arty_board.jpg" width="266" alt="Camera wired to the upper headers, VGA attached to the lower headers and USB plugged in below the Arty.">
@@ -335,45 +503,149 @@ code .</code></pre>
 </div>
 <div class="photo">
 <img src="media/Documentation_images_arty_wiring.png" width="856" alt="Matching points for all 18 wires on the Arty camera headers and the back of the OV7670 module.">
-<span>Match each yellow number on the Arty (left) with the same number on the back of the camera (right). The numbers identify wires. Check that your module has this pinout.</span>
+<span>Connect each yellow number on the Arty (left) to the same number on the back of the camera (right).</span>
 </div>
+<a id="is-the-ztachip-design-already-on-the-fpga"></a>
+<p>Skip the FPGA build only if this board already boots the matching ZTACHIP design. The factory image can also light the <strong>DONE</strong> LED.</p>
+<div class="alternatives">
+<a href="#3-build-and-program-the-fpga">Build FPGA</a>
+<a href="#4-open-the-ztachip-panel">Skip FPGA build</a>
+</div>
+</section>
+<section class="sec"><h2 id="3-build-and-program-the-fpga">3. Build and program the FPGA</h2>
+<a id="41-build-and-program-the-fpga"></a>
 <a id="2-fpga-build-procedure"></a>
 <a id="23-build-and-flash-the-fpga-image"></a>
-<div class="route">
-<a id="is-the-ztachip-design-already-on-the-fpga"></a>
-<p><strong>Is the ZTACHIP design already on the FPGA?</strong></p>
-<p><strong>New board or a different design?</strong> <a href="Vivado.html">Build and program the FPGA in Vivado</a>, then return here to run the demo. Vivado installs the hardware design. VS Code loads the application.</p>
-<p><strong>Already programmed?</strong> Power on the Arty. If you saved ZTACHIP in flash, the board loads it automatically. Check that the <strong>DONE</strong> LED lights.</p>
+<p>You only need to program the Arty once for a given hardware design. It loads ZTACHIP from flash at power-up. You can then switch between Bare metal and MicroPython in VS Code without rebuilding the FPGA.</p>
+<h4 class="build-step" id="1-install-vivado">1. Install Vivado</h4>
+<a id="install-vivado"></a>
+<a id="vivado-setup"></a>
+<p>Download <a target="_blank" rel="noopener noreferrer" href="https://www.amd.com/en/support/downloads/adaptive-socs-and-fpgas.html">AMD Vivado</a>. Select <strong>Artix-7</strong> device support and install the <a target="_blank" rel="noopener noreferrer" href="https://docs.amd.com/r/en-US/ug973-vivado-release-notes-install-license/Installing-Cable-Drivers">USB cable drivers</a>. Older Vivado releases call the free edition <strong>WebPACK</strong>.</p>
+<p>Use the same ZTACHIP checkout as your application. The <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/HW/examples/GHRD/create_project.tcl">project script</a> targets the <strong>Arty A7-100T</strong> (<code>xc7a100tcsg324-1</code>).</p>
+<h4 class="build-step" id="2-create-the-project">2. Create the project</h4>
+<a id="create-the-project"></a>
+<p><strong>For an existing project</strong>, check the updated files. If the project script and source list are unchanged, open <code>HW/examples/GHRD/ztachip.xpr</code> with the updated sources and continue to <strong>Build the image</strong>. If either changed, start with a clean copy of the updated <code>HW</code> folder.</p>
+<p>For a new project, start Vivado. Open <strong>Window → Tcl Console</strong> if the console is hidden. Run the block for the computer running Vivado. Adjust the folder path to your checkout.</p>
+<p><strong>Linux</strong></p>
+<pre data-lang="tcl"><code>cd [file normalize ~/ztachip/HW/examples/GHRD]
+set argv linux
+source create_project.tcl</code></pre>
+<p><strong>Windows</strong></p>
+<p>If you installed ZTACHIP in an Ubuntu VM and run Vivado on Windows, copy the entire <code>HW</code> folder from that checkout to <code>C:\work\ztachip\HW</code> on the host. Check that <code>HW\examples\GHRD</code> contains <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/HW/examples/GHRD/create_project.tcl">create_project.tcl</a> and <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/HW/examples/GHRD/mig.prj">mig.prj</a>.</p>
+<pre data-lang="tcl"><code>cd {C:/work/ztachip/HW/examples/GHRD}
+set argv {}
+source create_project.tcl</code></pre>
+<div class="check">
+<p><strong>Look for <code>ztachip.xpr</code> in <code>HW/examples/GHRD</code>.</strong> Open that file to resume work later. Run the script only once per project.</p>
 </div>
-<a id="check-the-connection"></a>
-<a id="3-check-the-connection"></a>
-<a id="3-running-the-demos"></a>
-<a id="32-open-the-serial-port"></a>
-<a id="34-launch-openocd"></a>
-<p><strong>Before you run the demo</strong>, close the hardware target in Vivado and any serial terminal using the board. Leave USB connected. In VirtualBox, attach the Digilent USB device to the Ubuntu guest.</p>
-<p>Choose <a href="#5-run-bare-metal">Bare metal</a> for the built-in camera demo or <a href="#6-run-micropython">MicroPython</a> to run the same demo from a script.</p>
+<h4 class="build-step" id="3-build-the-image">3. Build the image</h4>
+<a id="build-the-image"></a>
+<a id="fpga-image"></a>
+<p><strong>Before synthesis, enable the binary flash image.</strong> With <code>ztachip.xpr</code> open, go to <strong>Flow Navigator</strong>. Under <strong>Project Manager</strong>, click <strong>Settings</strong>. Select <strong>Project Settings → Bitstream</strong>.</p>
+<p>Under <strong>Write Bitstream</strong>, check <code>-bin_file</code> as shown below and click <strong>OK</strong>. Vivado will generate <code>main.bin</code> alongside <code>main.bit</code>. Use <code>main.bin</code> to program the Arty’s flash.</p>
+<div class="photo instruction">
+<img src="media/Documentation_images_arty_vivado-bin-file.png" width="652" data-focus="80 67" alt="Vivado Settings with Project Settings → Bitstream selected and -bin_file checked under Write Bitstream.">
+</div>
+<a id="1-run-synthesis"></a>
+<p><strong>Run synthesis.</strong> In <strong>Flow Navigator</strong>, click <strong>Run Synthesis</strong> and confirm the launch.</p>
+<div class="photo instruction">
+<img src="media/Documentation_images_vivado_step1.bmp" width="225" alt="Run Synthesis in the Vivado Flow Navigator.">
+</div>
+<a id="2-run-implementation"></a>
+<p><strong>Run implementation.</strong> When synthesis finishes, select <strong>Run Implementation</strong> and click <strong>OK</strong>.</p>
+<div class="photo instruction">
+<img src="media/Documentation_images_vivado_step2.bmp" width="305" alt="Synthesis Completed dialog with Run Implementation selected.">
+</div>
+<a id="3-generate-the-bitstream"></a>
+<p><strong>Generate the bitstream.</strong> After implementation, check that timing constraints are met. Select <strong>Generate Bitstream</strong> and click <strong>OK</strong>.</p>
+<div class="photo instruction">
+<img src="media/Documentation_images_vivado_step3.bmp" width="336" alt="Implementation Completed dialog with Generate Bitstream selected.">
+</div>
+<a id="4-open-hardware-manager"></a>
+<p><strong>Open Hardware Manager.</strong> When Vivado finishes generating the bitstream, select <strong>Open Hardware Manager</strong> and click <strong>OK</strong>.</p>
+<div class="photo instruction">
+<img src="media/Documentation_images_vivado_step4.bmp" width="376" alt="Bitstream Generation Completed dialog with Open Hardware Manager selected.">
+</div>
+<div class="check">
+<p><strong>Find the flash image.</strong> Look for <code>HW/examples/GHRD/ztachip.runs/impl_1/main.bin</code>. If it’s missing, check <code>-bin_file</code> in <strong>Bitstream</strong> settings and run <strong>Generate Bitstream</strong> again.</p>
+</div>
+<h4 class="build-step" id="4-program-the-flash">4. Program the flash</h4>
+<a id="program-the-flash"></a>
+<div class="note">
+<p><strong>Programming replaces the existing flash image.</strong> Keep the Arty powered and connected until programming and verification finish.</p>
+</div>
+<a id="1-connect-the-arty"></a>
+<p><strong>Connect the Arty.</strong> Connect the <strong>PROG/UART</strong> port to your computer with a Micro-USB data cable. Close any active OpenOCD session. If Vivado runs on the Windows host, release the Digilent USB device from the virtual machine.</p>
+<p>Click <strong>Open target → Auto Connect</strong>. Look for <code>xc7a100t</code> in the hardware device list.</p>
+<div class="photo instruction">
+<img src="media/Documentation_images_vivado_step5.bmp" width="370" alt="Open target link in Hardware Manager.">
+</div>
+<a id="2-select-the-flash-memory"></a>
+<p><strong>Select the flash memory.</strong> Right-click the FPGA and choose <strong>Add Configuration Memory Device</strong>. Select the flash part fitted to your board and click <strong>OK</strong>.</p>
+<p>Check the chip marking on your board. The Arty comes with different flash parts, including <code>S25FL127S</code> and <code>S25FL128S</code>. The screenshot shows one example.</p>
+<div class="photo instruction">
+<img src="media/Documentation_images_vivado_step5_1.bmp" width="475" alt="Add Configuration Memory Device dialog with an example 128 Mbit flash part highlighted.">
+</div>
+<a id="3-program-and-verify"></a>
+<p><strong>Program and verify.</strong> Accept the prompt to program the memory. If the prompt doesn’t appear, right-click the flash device and choose <strong>Program Configuration Memory Device</strong>.</p>
+<p>For <strong>Configuration file</strong>, select <code>main.bin</code> from <code>ztachip.runs/impl_1</code>. Enable <strong>Erase</strong>, <strong>Program</strong> and <strong>Verify</strong>, then click <strong>OK</strong>. Wait for Vivado to report success.</p>
+<div class="photo instruction">
+<img src="media/Documentation_images_vivado_step7.bmp" width="546" alt="Program Configuration Memory Device in the flash device context menu.">
+</div>
+<h4 class="build-step" id="5-check-startup">5. Check startup</h4>
+<a id="check-startup"></a>
+<p>Close the hardware target in Vivado. Power off the Arty, fit the <strong>JP1</strong> mode jumper for <strong>QSPI</strong> boot and power the board back on.</p>
+<div class="check">
+<p><strong>Look for the DONE LED.</strong> It lights when the FPGA loads its design. The VGA monitor can stay blank until you start an application.</p>
+</div>
 </section>
-<section class="sec"><h2 id="5-run-bare-metal">5. Run bare metal</h2>
+<section class="sec"><h2 id="4-open-the-ztachip-panel">4. Open the ZTACHIP panel</h2>
+<a id="3-open-the-ztachip-panel"></a>
+<p>The ZTACHIP extension adds a project panel to the left side of VS Code. Use it to build, run and debug applications.</p>
+<div class="photo instruction">
+<img src="media/Documentation_images_arty_vscode-project.png" width="960" data-focus="14 28" alt="Full VS Code window with the ZTACHIP Project panel on the left and the source editor on the right.">
+</div>
+<p><strong>1. Open the project folder</strong> from Ubuntu Terminal as your regular user. If VS Code asks about workspace trust, review the folder and confirm you trust it before proceeding.</p>
+<pre data-lang="bash"><code>code ~/ztachip</code></pre>
+<p>If the project was already open when you installed or updated the extension, press <code>Ctrl+Shift+P</code> and run <strong>Developer: Reload Window</strong>.</p>
+<div class="action">
+<div><strong>2. Click the Z chip.</strong> In the Activity Bar at the far left, click the icon outlined in yellow below. The <strong>ZTACHIP</strong> panel opens.</div>
+<img src="media/Documentation_images_arty_open-panel.png" data-focus="20 79" width="151" alt="The ZTACHIP chip icon outlined in yellow below the four-square Extensions icon in the Activity Bar.">
+</div>
+<div class="action">
+<div>If the icon is hidden, press <code>Ctrl+Shift+P</code> and run <strong>ZTACHIP: Open Project Panel</strong>.</div>
+<img src="media/Documentation_images_arty_palette.png" width="410" data-focus="26 44" alt="The ZTACHIP: Open Project Panel command selected in the Command Palette.">
+</div>
+</section>
+<section class="sec"><h2 id="5-tutorials">5. Tutorials</h2>
+<a id="3-running-the-demos"></a>
+<p>You’ll run a camera application in C++ and MicroPython, then add a visual chatbot that answers questions about an image.</p>
+<p>The last two tutorials move to your PC. You’ll simulate the application, then trace a single kernel through the hardware simulator and check its results.</p>
+</section>
+<section class="sec"><h3 id="51-bare-metal-camera-demo">Tutorial 1 - Bare metal camera demo</h3>
+<a id="tutorial-1-bare-metal-camera-demo"></a>
+<a id="5-run-bare-metal"></a>
 <a id="run-bare-metal"></a>
 <a id="first-example"></a>
 <a id="36-upload-the-software-image-with-gdb"></a>
 <a id="361-bare-metal-mode"></a>
 <a id="37-start-the-image-transfer"></a>
-<p>This runs the built-in C++ program from <a href="https://github.com/ztachip/ztachip/blob/master/SW/src/main.cpp">SW/src/main.cpp</a>. Keep USB connected and Ethernet unplugged for the first run.</p>
+<p>Run the built-in C++ application on your Arty. Leave Ethernet unplugged for this first run.</p>
+<a id="check-the-connection"></a>
+<a id="3-check-the-connection"></a>
+<a id="32-open-the-serial-port"></a>
+<a id="34-launch-openocd"></a>
+<p><strong>Before launching</strong>, power the Arty and connect it by USB. Close any open Vivado hardware target and serial terminal using the board. In VirtualBox, attach <strong>Devices → USB → Digilent USB Device</strong> to Ubuntu.</p>
 <div class="action">
-<div><strong>1. Open the ZTACHIP panel</strong> In VS Code, open the <code>ztachip</code> folder. If the panel is closed, click the <strong>Z</strong> chip on the far left. If the icon is hidden, <a href="#3-open-the-ztachip-panel">open the panel from the Command Palette</a>.</div>
-<img src="media/Documentation_images_arty_open-panel.png" data-focus="20 79" width="151" alt="Click the Z chip outlined in yellow in the left Activity Bar.">
-</div>
-<div class="action">
-<div><strong>2. Choose Bare metal</strong> Set <strong>Program</strong> to <strong>Bare metal</strong> and <strong>Target</strong> to <strong>FPGA</strong>. Stay on the <strong>Project</strong> tab.</div>
+<div><strong>1. Choose Bare metal</strong> Set <strong>Program</strong> to <strong>Bare metal</strong> and <strong>Target</strong> to <strong>FPGA</strong>. Leave the <strong>JTAG</strong> settings at their defaults. The extension starts OpenOCD at launch. With one recognized Digilent board, it also selects the serial port automatically.</div>
 <img src="media/Documentation_images_arty_config.png" width="320" data-focus="62 55" alt="Under Project, choose Bare metal in Program and FPGA in Target.">
 </div>
 <div class="action">
-<div><strong>3. Start the demo</strong> Under <strong>Execution</strong>, click the solid green triangle for <strong>Run Without Debugging</strong> or press <code>Ctrl+F5</code>. VS Code builds the application, starts OpenOCD and loads the board over USB. Wait for <strong>Running</strong>.</div>
+<div><strong>2. Start the demo</strong> Under <strong>Execution</strong>, click the solid green triangle for <strong>Run Without Debugging</strong> or press <code>Ctrl+F5</code>. VS Code builds and loads the application over USB. Look for <strong>ZTACHIP BUILD COMPLETE - SUCCESS</strong> in <strong>Terminal</strong>. Wait for <strong>Loading</strong> to change to <strong>Running</strong> beside <strong>Execution</strong>.</div>
 <img src="media/Documentation_images_arty_run.png" width="320" data-focus="38 37" alt="In Execution, Run Without Debugging is the second button, with a solid green triangle.">
 </div>
 <div class="check">
-<p><strong>Look at the VGA monitor.</strong> You may see <code>Download models. Please wait...</code>. With Ethernet disconnected, the program skips the chatbot after the request times out and goes straight to the four-view demo.</p>
+<p><strong>Check the VGA monitor.</strong> The board may briefly show <code>Download models. Please wait...</code> and report <code>Could not load model file</code> in <strong>ZTA Serial</strong>. With Ethernet disconnected, it skips the chatbot and opens the four camera views. Wave a hand in front of the camera. The lower-right view should respond to the motion.</p>
 </div>
 <div class="result">
 <div class="photo">
@@ -384,142 +656,173 @@ code .</code></pre>
 <p><strong>Top left</strong> — Object detection. Recognized objects get boxes and labels.</p>
 <p><strong>Top right</strong> — Edge detection. Outlines appear in white.</p>
 <p><strong>Bottom left</strong> — Harris corners. Look for marks on sharp corners.</p>
-<p><strong>Bottom right</strong> — Optical flow. Wave a hand to see motion. A still scene can look black.</p>
+<p><strong>Bottom right</strong> — Optical flow. A still scene can look black.</p>
 </div>
 </div>
 <div class="action">
-<div><strong>4. Try the individual views</strong> Press and release any user button, <strong>BTN0</strong> through <strong>BTN3</strong>, to cycle through object detection, edges, corners and optical flow. With Ethernet unplugged, the cycle returns to four views after skipping the chatbot.</div>
+<div><strong>3. Try the individual views</strong> Press and release any user button, <strong>BTN0</strong> through <strong>BTN3</strong>, to cycle through object detection, edges, corners and optical flow. Press again to return to all four views.</div>
 <img src="media/Documentation_images_arty_buttons.png" width="96" alt="Arty user buttons">
 </div>
 <div class="action">
-<div><strong>5. Click Stop Running</strong> End the VS Code session before switching programs. The board can continue running until you load the next application.</div>
+<div><strong>4. Click Stop Running</strong> End the VS Code session before switching programs. The board can continue running until you load the next application.</div>
 <img src="media/Documentation_images_arty_stop.png" width="320" data-focus="33 77" alt="While the status is Running, Stop Running is the red square button directly above Restart Program.">
 </div>
-<details>
-<summary>Where are Build and the C++ source?</summary>
+<h5 id="build-and-inspect-the-c-source">Build and inspect the C++ source</h5>
 <div class="action">
 <div><strong>Build without running</strong> Click <strong>Build</strong> in <strong>Project</strong>. Look for <strong>SUCCESS</strong> in <strong>Terminal</strong>. If it reports <strong>FAILED</strong>, start with the first error in that window.</div>
 <img src="media/Documentation_images_arty_build.png" width="320" data-focus="26 86" alt="Build is the hammer button to the left of Rebuild, below Target.">
 </div>
-<p>The application starts in <a href="https://github.com/ztachip/ztachip/blob/master/SW/src/main.cpp">SW/src/main.cpp</a>. Open <a href="https://github.com/ztachip/ztachip/blob/master/SW/src/vision_ai.cpp">SW/src/vision_ai.cpp</a> to see how the demo generates each view.</p>
-<div class="photo">
+<p>The application starts in <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/src/main.cpp">SW/src/main.cpp</a>. See <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/src/vision_ai.cpp">SW/src/vision_ai.cpp</a> for the code that generates each camera view.</p>
+<div class="photo instruction">
 <img src="media/Documentation_images_arty_bare-metal.png" width="860" data-focus="10 28" alt="The Build button in the Project tab and the open SW/src/main.cpp editor tab in VS Code.">
 </div>
-</details>
 </section>
-<section class="sec"><h2 id="6-run-micropython">6. Run MicroPython</h2>
+<section class="sec"><h3 id="52-micropython-camera-demo">Tutorial 2 - MicroPython camera demo</h3>
+<a id="tutorial-2-micropython-camera-demo"></a>
+<a id="6-run-micropython"></a>
 <a id="run-micropython"></a>
 <a id="15-micropython-integration-recommended"></a>
 <a id="362-micropython-mode-recommended"></a>
-<p>Run the same four views with <a href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/advanced_example.py">advanced_example.py</a>. Keep the camera and monitor connected. You can use the same FPGA design and leave Ethernet unplugged.</p>
+<p>Start MicroPython on the Arty, then send <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/advanced_example.py">advanced_example.py</a> to run the same camera demo.</p>
 <div class="action">
-<div><strong>1. Open the ZTACHIP panel</strong> In VS Code, open the <code>ztachip</code> folder. If the panel is closed, click the <strong>Z</strong> chip on the far left. If the icon is hidden, <a href="#3-open-the-ztachip-panel">open the panel from the Command Palette</a>.</div>
-<img src="media/Documentation_images_arty_open-panel.png" data-focus="20 79" width="151" alt="Click the Z chip outlined in yellow in the left Activity Bar.">
-</div>
-<div class="action">
-<div><strong>2. Choose MicroPython</strong> Stop any active session. Set <strong>Program</strong> to <strong>MicroPython</strong>, then set <strong>Target</strong> to <strong>FPGA</strong>.</div>
+<div><strong>1. Choose MicroPython</strong> Set <strong>Program</strong> to <strong>MicroPython</strong>, then select <strong>FPGA</strong> again. VS Code remembers the target separately for each program.</div>
 <img src="media/Documentation_images_arty_micro.png" width="320" data-focus="62 55" alt="Under Project, choose MicroPython in Program and FPGA in Target.">
 </div>
 <div class="action">
-<div><strong>3. Start MicroPython</strong> Under <strong>Execution</strong>, click the solid green triangle for <strong>Run Without Debugging</strong>. The first build downloads the MicroPython source. Wait for <strong>Running</strong>.</div>
+<div><strong>2. Start MicroPython</strong> Under <strong>Execution</strong>, click the solid green triangle for <strong>Run Without Debugging</strong>. Keep Ubuntu online for the first build so it can download MicroPython. Wait for <strong>Running</strong> beside <strong>Execution</strong>.</div>
 <img src="media/Documentation_images_arty_run.png" width="320" data-focus="38 37" alt="In Execution, Run Without Debugging is the second button, with a solid green triangle.">
 </div>
 <div class="action">
-<div><strong>4. Find the prompt</strong> Click the <strong>ZTA Serial</strong> tab in the bottom panel. Click inside it and press <code>Enter</code> once if needed. Wait for <code>&gt;&gt;&gt;</code>.</div>
+<div><strong>3. Find the prompt</strong> Click the <strong>ZTA Serial</strong> tab in the bottom panel. Wait for an empty <code>&gt;&gt;&gt;</code> prompt. If the panel is blank, click inside it and press <code>Enter</code> once. A blank VGA screen is normal at this point.</div>
 <img src="media/Documentation_images_arty_serial-tab.png" width="456" data-focus="65 16" alt="The ZTA Serial tab is to the right of Terminal. The MicroPython prompt is visible below it.">
 </div>
+<a id="send-the-script"></a>
 <div class="action">
-<div><strong>5. Copy the whole script</strong> In VS Code, press <code>Ctrl+P</code>. Enter <code>micropython/examples/advanced_example.py</code> and press <code>Enter</code>. Click in the editor, then press <code>Ctrl+A</code> and <code>Ctrl+C</code>.</div>
+<div><strong>4. Copy the whole script</strong> In VS Code, press <code>Ctrl+P</code>, type <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/advanced_example.py">micropython/examples/advanced_example.py</a> and press <code>Enter</code>. Click inside the editor, then press <code>Ctrl+A</code> and <code>Ctrl+C</code> to copy the entire file.</div>
 <img src="media/Documentation_images_arty_quick-open.png" width="470" data-focus="21 76" alt="VS Code Quick Open showing advanced_example.py in the micropython/examples folder.">
 </div>
 <div class="action">
-<div><strong>6. Click Paste &amp; Run</strong> The button is at the top right of <strong>ZTA Serial</strong>. The script runs on the board as soon as the transfer finishes.</div>
+<div><strong>5. Send the script to the board</strong> At the empty <code>&gt;&gt;&gt;</code> prompt, click <strong>Paste &amp; Run</strong> at the top right of <strong>ZTA Serial</strong>. The extension sends the script and runs it automatically.</div>
 <img src="media/Documentation_images_arty_paste.png" width="456" data-focus="88 44" alt="Paste &amp; Run is at the upper right of ZTA Serial, across from the connection status.">
 </div>
-<div class="check">
-<p><strong>Check the VGA monitor.</strong> You should see the same four views as in Bare metal. Move something in front of the camera to check the motion view.</p>
-</div>
-<div class="photo">
+<p><strong>Keyboard alternative</strong></p>
+<ul>
+<li>Click inside <strong>ZTA Serial</strong> at the <code>&gt;&gt;&gt;</code> prompt.</li>
+<li>Press <code>Ctrl+E</code> to enter paste mode. Wait for <code>===</code>.</li>
+<li>Press <code>Ctrl+V</code> to paste the script. Wait until the last line, <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/advanced_example.py#L67">zta.DeleteAll()</a>, appears.</li>
+<li>Press <code>Ctrl+D</code> to run the script. To cancel before running, press <code>Ctrl+C</code> instead.</li>
+</ul>
+<div class="photo instruction">
 <img src="media/Documentation_images_arty_micropython.png" width="890" data-focus="95 71" alt="The advanced_example.py editor tab and Paste &amp; Run in ZTA Serial are highlighted in VS Code.">
-<span>Copy the script from the editor. Use Paste &amp; Run in ZTA Serial to send it to the board.</span>
+</div>
+<div class="check">
+<p><strong>Check the VGA monitor.</strong> You should see the same four views as in Bare metal. Move a hand in front of the camera to check the motion view.</p>
 </div>
 <div class="action">
-<div><strong>7. Return to the prompt</strong> Press a user button once. The script exits and <code>&gt;&gt;&gt;</code> returns. You can edit and resend the script without rebuilding MicroPython.</div>
+<div><strong>6. Return to the prompt</strong> Press and release any Arty user button (<strong>BTN0</strong> through <strong>BTN3</strong>). When <code>&gt;&gt;&gt;</code> returns, you can edit the script and repeat steps 4 and 5 without rebuilding MicroPython.</div>
 <img src="media/Documentation_images_arty_buttons.png" width="96" alt="Arty user buttons">
 </div>
 <div class="action">
-<div><strong>8. End the session</strong> Click <strong>Stop Running</strong> before switching back to Bare metal.</div>
+<div><strong>7. End the session</strong> Click <strong>Stop Running</strong> before switching back to Bare metal.</div>
 <img src="media/Documentation_images_arty_stop.png" width="320" data-focus="33 77" alt="While the status is Running, Stop Running is the red square button directly above Restart Program.">
 </div>
-<details>
-<summary>How to send the script with the keyboard</summary>
-<p>Click in <strong>ZTA Serial</strong> at <code>&gt;&gt;&gt;</code>. Press <code>Ctrl+E</code> and wait for <code>===</code>. Paste the script, then press <code>Ctrl+D</code> to execute it. Press <code>Ctrl+C</code> to cancel paste mode.</p>
-</details>
 </section>
-<section class="sec"><h2 id="7-visual-chatbot">7. Visual chatbot</h2>
+<section class="sec"><h3 id="53-bare-metal-visual-chatbot">Tutorial 3 - Bare metal visual chatbot</h3>
+<a id="tutorial-3-bare-metal-visual-chatbot"></a>
+<a id="7-visual-chatbot"></a>
 <a id="visual-chatbot"></a>
 <a id="advanced-example"></a>
-<h3 id="71-download-the-zuf-files">7.1 Download the ZUF files</h3>
+<p>The visual chatbot uses <a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/HuggingFaceTB/SmolVLM2-256M-Video-Instruct">SmolVLM2-256M-Video-Instruct</a> to answer questions about a camera image. The Arty runs the model locally. You’ll need an Ethernet cable and a dedicated wired port on your computer to load the model.</p>
+<p><strong>ZUF is ZTACHIP’s model file format.</strong> It stores model settings and trained weights in a layout the accelerator can use. The chatbot needs two files.</p>
+<table>
+<tr><th>File</th><th>Purpose</th></tr>
+<tr><td><code>VISION_ZTA_Z.ZUF</code></td><td>The vision encoder and projector turn the camera image into input for the language model.</td></tr>
+<tr><td><code>TEXT_ZTA.ZUF</code></td><td>The language model and tokenizer process your question and generate the answer.</td></tr>
+</table>
+<p>Choose <strong>Download ZUF</strong> for the ready-made files from GitHub or <strong>Build ZUF</strong> to convert the original model from Hugging Face.</p>
+<div class="alternatives">
+<a href="#531-get-the-zuf-files">Download ZUF</a>
+<a href="#build-zuf-files-from-hugging-face">Build ZUF</a>
+</div>
+</section>
+<section class="sec"><h4 id="531-get-the-zuf-files">Tutorial 3 - Get the ZUF files</h4>
+<a id="71-get-the-zuf-files"></a>
+<a id="71-download-the-zuf-files"></a>
 <a id="download-the-zuf-files"></a>
 <a id="4-set-up-vlm-and-llm-files-with-tftp"></a>
 <a id="35-demo-preparation"></a>
-<p><strong>Advanced example.</strong> Ask the board about a camera image. The Bare metal chatbot uses a language model for text and a vision encoder to interpret the picture. The FPGA loads both files over Ethernet. Use the prebuilt SmolVLM2-256M files from the <a href="https://github.com/ztachip/ztachip/releases/tag/VLM_SUPPORT">VLM_SUPPORT release on GitHub</a>.</p>
-<p><strong>Download both files</strong> to <code>~/Downloads</code> on Ubuntu. Keep the names and capitalization exactly as shown. You can also find these links under <strong>Assets</strong> on the release page.</p>
+<div class="method">
+<h5 id="download-the-prebuilt-files">Download the prebuilt files</h5>
+<p>Save both files from the <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/releases/tag/VLM_SUPPORT">GitHub release</a> in <code>~/Downloads</code> on Ubuntu. Use the two download links or the terminal commands below. Keep the original filenames.</p>
 <div class="downloads">
-<a href="https://github.com/ztachip/ztachip/releases/download/VLM_SUPPORT/TEXT_ZTA.ZUF"><strong>TEXT_ZTA.ZUF</strong><span>Language model (LLM) and tokenizer</span><small>121,099,489 bytes</small></a>
-<a href="https://github.com/ztachip/ztachip/releases/download/VLM_SUPPORT/VISION_ZTA_Z.ZUF"><strong>VISION_ZTA_Z.ZUF</strong><span>Vision encoder and projector for the VLM</span><small>105,502,337 bytes</small></a>
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/releases/download/VLM_SUPPORT/TEXT_ZTA.ZUF"><strong>TEXT_ZTA.ZUF</strong><span>Language model (LLM) and tokenizer</span><small>121,099,489 bytes</small></a>
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/releases/download/VLM_SUPPORT/VISION_ZTA_Z.ZUF"><strong>VISION_ZTA_Z.ZUF</strong><span>Vision encoder and projector for the VLM</span><small>105,502,337 bytes</small></a>
 </div>
-<details>
-<summary>Download both files from Ubuntu Terminal instead</summary>
+<p>If you prefer the terminal, these commands download the same two files.</p>
 <pre data-lang="bash"><code>mkdir -p ~/Downloads
 cd ~/Downloads
 release=https://github.com/ztachip/ztachip/releases/download/VLM_SUPPORT
 curl -fLO &quot;$release/TEXT_ZTA.ZUF&quot;
 curl -fLO &quot;$release/VISION_ZTA_Z.ZUF&quot;</code></pre>
-</details>
-<details>
-<summary>Verify the downloads or use a local model checkpoint</summary>
+<h5 id="verify-the-downloaded-files">Verify the downloaded files</h5>
 <p>Run this check on Ubuntu. Both filenames should report <code>OK</code>. If either fails, download that file again before starting TFTP.</p>
 <pre data-lang="bash"><code>cd ~/Downloads
 sha256sum -c &lt;&lt;&#x27;ZUF&#x27;
 e1f83c78d6ea15be695d6ca4af1de8f10d7f127a1ae6fbb40b96df185c5b1d44  TEXT_ZTA.ZUF
 4db3efdb5718723a9892661557a77899a36d8268f767b2c13586032523cda66c  VISION_ZTA_Z.ZUF
 ZUF</code></pre>
-<p>To build the files yourself from SmolVLM2-256M, follow the <a href="https://github.com/ztachip/ztachip/blob/master/SW/apps/llm/models/README.md">ZUF generator instructions</a>. Use <code>--target zta</code> and <code>--verify-known</code> for the reference model. Copy the two ZUF outputs from <code>SW/apps/llm/models/generated/</code> to <code>~/Downloads</code>.</p>
-</details>
+</div>
+<div class="method">
+<h5 id="build-zuf-files-from-hugging-face">Build ZUF files from Hugging Face</h5>
+<p>The <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/llm/models/generate_zuf.py">ZUF generator</a> downloads a fixed revision of SmolVLM2-256M from Hugging Face and converts it into the two FPGA model files. The first download is about 1 GB.</p>
+<p><strong>1. Set up Python.</strong> In Ubuntu Terminal, use 64-bit Python 3.11 or later. Ubuntu 24.04 includes Python 3.12, the version used to test the generator. Install the <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/llm/models/requirements.txt">required packages</a> in a virtual environment.</p>
+<pre data-lang="bash"><code>sudo apt install python3-venv
+cd ~/ztachip/SW/apps/llm/models
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt</code></pre>
+<p><strong>2. Generate and verify the files.</strong> Stay in the same terminal. For a repeat build, replace <code>generated</code> with a fresh folder name throughout the remaining steps.</p>
+<pre data-lang="bash"><code>python generate_zuf.py --target zta --out-dir generated \
+  --embedding INT8 --fp16-subnormals off --verify-known</code></pre>
+<p><code>--target zta</code> packs the weights for the FPGA. The demo uses INT8 text embeddings. The generator sets FLOAT16 subnormals to zero because the FPGA’s floating-point unit does not support them.</p>
+<p><strong>3. Check the result.</strong> With <code>--verify-known</code>, the generator compares both files against the reference SHA-256 hashes. Wait for <code>Completed. Report: generated/build_report.json</code>. If verification fails, check the report before continuing.</p>
+<p><strong>4. Copy the two files to <code>~/Downloads</code>.</strong> Leave the report in <code>generated</code>.</p>
+<pre data-lang="bash"><code>mkdir -p ~/Downloads
+cp -i generated/TEXT_ZTA.ZUF generated/VISION_ZTA_Z.ZUF ~/Downloads/
+deactivate</code></pre>
+<p>For Windows instructions or an existing local checkpoint, see the <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/llm/models/README.md">model generator guide</a>.</p>
+</div>
 </section>
-<section class="sec"><h3 id="72-start-the-tftp-server">7.2 Start the TFTP server</h3>
+<section class="sec"><h4 id="532-start-the-tftp-server">Tutorial 3 - Start the TFTP server</h4>
+<a id="72-start-the-tftp-server"></a>
 <a id="start-the-tftp-server"></a>
-<p>The Arty uses <strong>USB</strong> to load the program and <strong>Ethernet</strong> to fetch the two model files from a TFTP file server. Leave both cables connected during the chatbot demo.</p>
+<p>VS Code sends the program over <strong>USB</strong>. The Arty then uses <strong>Ethernet</strong> to request the model files from your computer. TFTP is the file transfer service that answers those requests. Keep both cables connected.</p>
+<a id="2-put-both-files-in-the-servers-root-folder"></a>
+<a id="721-prepare-the-tftp-server"></a>
+<p><strong>1. Prepare the TFTP folder.</strong> Choose one computer to serve the files. For the Ubuntu server, run this block in Ubuntu Terminal. If you use a Windows host or an existing TFTP server instead, skip the block and copy both files directly into that server’s TFTP root.</p>
+<pre data-lang="bash"><code>sudo apt install dnsmasq-base
+sudo install -d -m 755 /srv/tftp/ztachip
+cd ~/Downloads
+sudo install -m 644 TEXT_ZTA.ZUF VISION_ZTA_Z.ZUF /srv/tftp/ztachip/
+ls -l /srv/tftp/ztachip</code></pre>
+<p>On Ubuntu, check that <code>ls -l</code> lists both files. If <code>install</code> reports a missing file, check <code>~/Downloads</code> for a suffix such as <code>(1)</code>. Correct the name and run the copy command again.</p>
 <a id="1-set-the-computers-ethernet-address"></a>
-<p><strong>1. Set the computer’s Ethernet address</strong></p>
+<p><strong>2. Set the computer’s Ethernet address</strong></p>
 <p>Connect the Arty directly to a dedicated wired port on your computer. In Ubuntu, open <strong>Settings → Network</strong> and click the gear beside <strong>Wired</strong>. Open <strong>IPv4</strong>. Select <strong>Manual</strong>, enter the computer address below and use netmask <code>255.255.255.0</code> (prefix <code>/24</code>). Leave the gateway blank, apply and reconnect the wired interface.</p>
 <table>
 <tr><th>Device</th><th>IPv4 address</th></tr>
 <tr><td>TFTP computer</td><td><code>10.10.10.10</code></td></tr>
 <tr><td>Arty A7 (set by firmware)</td><td><code>10.10.10.99</code></td></tr>
 </table>
-<details>
-<summary>Using Windows with an Ubuntu VM or an existing TFTP server?</summary>
-<p>Choose <strong>one</strong> computer to serve the files.</p>
+<p><strong>In VirtualBox</strong>, configure the address on the computer running the server.</p>
 <ul>
 <li><strong>Ubuntu guest</strong> — bridge a network adapter to the physical Ethernet port. Assign <code>10.10.10.10</code> inside Ubuntu and continue below.</li>
 <li><strong>Windows host</strong> — assign <code>10.10.10.10</code> to the Windows Ethernet port. Bind your TFTP server to that address and place both files directly in its download folder. Keep the Digilent USB device attached to Ubuntu for VS Code.</li>
 </ul>
-<p>If a server is already running, skip the Ubuntu server commands. Allow TFTP on the private link and use a server that supports large file transfers with block number rollover.</p>
-</details>
-<a id="2-put-both-files-in-the-servers-root-folder"></a>
-<p><strong>2. Put both files in the server’s root folder</strong></p>
-<p>On Ubuntu, run these commands once with internet access. The server will expose only the files in <code>/srv/tftp/ztachip</code>.</p>
-<pre data-lang="bash"><code>sudo apt install dnsmasq-base
-sudo install -d -m 755 /srv/tftp/ztachip
-cd ~/Downloads
-sudo install -m 644 TEXT_ZTA.ZUF VISION_ZTA_Z.ZUF /srv/tftp/ztachip/
-ls -l /srv/tftp/ztachip</code></pre>
-<p>Check that both filenames and sizes match the <a href="#7-visual-chatbot">downloads</a>. The board requests these names directly, with no subfolder.</p>
+<p>Allow TFTP on the private link and use a server that supports large file transfers with block number rollover.</p>
 <a id="3-start-the-server-before-running-the-chatbot"></a>
-<p><strong>3. Start the server before running the chatbot</strong></p>
-<p>Find the interface with address <code>10.10.10.10/24</code>. Its name appears in the first column.</p>
+<p><strong>3. Start the Ubuntu TFTP server</strong></p>
+<p>If you are using the Ubuntu server, find the line containing <code>10.10.10.10/24</code> in the output of this command. The first column gives the interface name.</p>
 <pre data-lang="bash"><code>ip -br -4 address</code></pre>
 <p>Replace <code>enp3s0</code> in the first line with that interface name. Run this block each time you need to start the server.</p>
 <pre data-lang="bash"><code>IFACE=enp3s0
@@ -527,15 +830,15 @@ sudo dnsmasq --keep-in-foreground --conf-file=/dev/null --port=0 \
   --log-facility=- --bind-interfaces --interface=&quot;$IFACE&quot; \
   --enable-tftp=&quot;$IFACE&quot; --tftp-root=/srv/tftp/ztachip</code></pre>
 <div class="check">
-<p><strong>Leave this terminal open.</strong> An idle server waits for the Arty. When you launch the chatbot, look for requests from <code>10.10.10.99</code>. Press <code>Ctrl+C</code> in this terminal when you’re finished with the server.</p>
+<p><strong>Keep the TFTP server running through Tutorial 4.</strong> If you started it in Ubuntu Terminal, leave that window open. Expect requests from <code>10.10.10.99</code> when the chatbot starts.</p>
 </div>
 </section>
-<section class="sec"><h3 id="73-use-the-chatbot">7.3 Use the chatbot</h3>
+<section class="sec"><h4 id="533-use-the-chatbot">Tutorial 3 - Use the chatbot</h4>
+<a id="73-use-the-chatbot"></a>
 <a id="use-the-chatbot"></a>
 <a id="38-run-the-program"></a>
-<p>Keep Ethernet connected and the <a href="#72-start-the-tftp-server">TFTP server</a> running. In VS Code, <a href="#3-open-the-ztachip-panel">open the ZTACHIP panel</a>.</p>
 <div class="action">
-<div><strong>1. Return to Bare metal</strong> Stop any active session. Select <strong>Bare metal</strong> and <strong>FPGA</strong> in <strong>Project</strong>.</div>
+<div><strong>1. Return to Bare metal</strong> Set <strong>Program</strong> to <strong>Bare metal</strong> and <strong>Target</strong> to <strong>FPGA</strong>.</div>
 <img src="media/Documentation_images_arty_config.png" width="320" data-focus="62 55" alt="Under Project, choose Bare metal in Program and FPGA in Target.">
 </div>
 <div class="action">
@@ -554,42 +857,226 @@ sudo dnsmasq --keep-in-foreground --conf-file=/dev/null --port=0 \
 <div class="note">
 <p><strong>Wait for the cursor before typing.</strong> Any keystroke during image processing or answer generation cancels the operation. Follow-up questions reuse the captured image. Enter <code>$IMAGE</code> again to take a new picture.</p>
 </div>
+<p>When you finish, click <strong>Stop Running</strong> in VS Code. Leave Ethernet connected and the TFTP server running.</p>
+</section>
+<section class="sec"><h3 id="54-visual-chatbot-integrated-with-micropython">Tutorial 4 - Visual chatbot integrated with MicroPython</h3>
+<a id="54-micropython-visual-chatbot"></a>
+<a id="tutorial-4-micropython-visual-chatbot"></a>
+<p>Use MicroPython to connect the chatbot’s answer to an action. For example, you could turn on an indicator when the model reports an object in view.</p>
+<p><strong>1. Start the interpreter.</strong> Select <strong>MicroPython</strong> and <strong>FPGA</strong>. Click <strong>Run Without Debugging</strong> and wait for <code>&gt;&gt;&gt;</code> in <strong>ZTA Serial</strong>.</p>
+<p><strong>2. Run the chatbot.</strong> Open <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/chatbot.py">chatbot.py on GitHub</a> and click <strong>Copy raw file</strong>. In <strong>ZTA Serial</strong>, click <strong>Paste &amp; Run</strong>.</p>
+<div class="photo instruction">
+<img src="media/Documentation_images_arty_paste.png" width="456" data-focus="88 44" alt="Paste &amp; Run at the upper right of ZTA Serial.">
+</div>
+<p><strong>3. Capture an image.</strong> When the cursor blinks on the VGA monitor, point the camera at an object. Type <code>$IMAGE</code> in <strong>ZTA Serial</strong> and press <code>Enter</code>.</p>
+<p><strong>4. Ask about the picture.</strong> This script requests an initial description automatically. Wait for the description to finish and the cursor to return, then enter <code>What color is the largest object?</code> and press <code>Enter</code>.</p>
+<p><strong>5. Try a new scene.</strong> Follow-up questions use the last picture, even if the camera moves. Enter <code>$IMAGE</code> again to capture a new one.</p>
+<p>Click <strong>Stop Running</strong> when finished. If you started the Ubuntu TFTP server, press <code>Ctrl+C</code> in its terminal.</p>
+</section>
+<section class="sec"><h3 id="55-simulate-ztachip-on-pc">Tutorial 5 - Simulate ZTACHIP on PC</h3>
+<a id="tutorial-5-pc-sim-camera-demo"></a>
+<p>A <strong>kernel function</strong> performs one operation, such as detecting edges. A <strong>graph</strong> connects kernels to form an application.</p>
+<p>See the <a target="_blank" rel="noopener noreferrer" href="https://ztachip.github.io/ztachip_programmer_guide.html">ZTACHIP Programmer Guide</a> for kernel design and the <a target="_blank" rel="noopener noreferrer" href="https://ztachip.github.io/visionai_programmer_guide.html#21-graph-structure">VisionAI Stack Programmer’s Guide</a> for graphs.</p>
+<p><strong>PC Sim</strong> runs the C/C++ reference versions of the kernels on your computer. The <strong>HW simulator</strong> runs the FPGA-accelerated versions so you can compare their results with the reference.</p>
+<div class="check">
+<p><strong>AI agents can implement and validate kernels autonomously in the cloud without an FPGA board.</strong></p>
+</div>
+<h5 id="how-the-pc-sim-hal-works">How the PC Sim HAL works</h5>
+<p>The <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/hal/hal.h#L56-L69">hardware abstraction layer (HAL)</a> lets the demo use the same device calls on the PC and the Arty. <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/hal/pc/hal.c#L16-L30">SW/hal/pc/hal.c</a> starts the simulator. <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/sim_pc/base/sim_pc.c">SW/sim_pc/base/sim_pc.c</a> implements the simulated devices.</p>
+<ul>
+<li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/sim_pc/base/sim_pc.c#L176-L200">Camera</a></strong> — The selected photo supplies each camera frame. Press <code>F2</code> to switch between the two sample photos.</li>
+<li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/sim_pc/base/sim_pc.c#L110-L156">Display</a></strong> — The simulator shows each processed frame in a desktop window.</li>
+<li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/sim_pc/base/sim_pc.c#L306-L314">Pushbutton</a></strong> — The simulator turns each <code>F1</code> keystroke into one press of the Arty pushbutton.</li>
+</ul>
 <div class="action">
-<div><strong>Return to the camera demo</strong> Press and release a user button to see the four views again. <a href="https://www.youtube.com/watch?v=032UpIU4tdA">Watch the demo video</a>.</div>
-<img src="media/Documentation_images_arty_buttons.png" width="96" alt="Arty user buttons">
+<div><strong>1. Choose PC Sim</strong> Set <strong>Program</strong> to <strong>Bare metal</strong>, then set <strong>Target</strong> to <strong>PC Sim</strong>. You should see <strong>Project Properties</strong> with no JTAG tab.</div>
+<img src="media/Documentation_images_arty_pc-select.png" width="320" data-focus="62 74" alt="ZTACHIP Project Properties with Bare metal selected under Program and PC Sim under Target.">
+</div>
+<div class="action">
+<div><strong>2. Launch the demo</strong> Under <strong>Execution</strong>, click <strong>Run Without Debugging</strong> or press <code>Ctrl+F5</code>. VS Code builds the program automatically. Wait for <strong>Running</strong> and a separate <strong>ztachip PC Simulator</strong> window.</div>
+<img src="media/Documentation_images_arty_pc-run.png" width="320" data-focus="40 78" alt="The solid green triangle for Run Without Debugging highlighted under Execution.">
+</div>
+<div class="note">
+<p><strong>If ZTA Serial says <code>Could not load model file</code></strong>, the program skips the optional chatbot and starts the camera demo. If the chatbot opens instead, click inside the simulator and press <code>F1</code> once to reach the camera demo.</p>
+</div>
+<p><strong>3. Check the four views.</strong> Look for two cats with detection boxes at the top left, white edges at the top right and red corner markers at the bottom left. The motion view at the bottom right stays black while the picture is still.</p>
+<div class="photo instruction">
+<img src="media/Documentation_images_arty_pc-camera.png" width="640" data-focus="25 25" alt="PC Sim shows two cats on a pink couch. The four views show labeled cats, white outlines, red corner points and a black motion view.">
+</div>
+<p><strong>4. Try the controls.</strong> Click inside the simulator window first. If <code>F1</code> opens the VS Code Command Palette, press <code>Esc</code> to dismiss it and click the picture of the cats.</p>
+<table>
+<tr><th>Key</th><th>What happens in the simulator</th></tr>
+<tr><td><code>F1</code></td><td>Simulates one press of an Arty pushbutton. Each press advances to the next demo.</td></tr>
+<tr><td><code>F2</code></td><td>Switches between <code>camera.bmp</code> and <code>camera2.bmp</code> in <code>SW/sim_pc</code>. The cat on the left moves six pixels.</td></tr>
+<tr><td><code>Esc</code></td><td>Closes the simulator and ends the run.</td></tr>
+</table>
+<p><strong>Try the motion detector.</strong> From the four views, press <code>F1</code> four times, pausing after each press. You’ll see object detection, edges, corners and finally the motion detection view. Now tap <code>F2</code>. A colored outline of the moving cat flashes briefly, then the screen goes black. Each tap of <code>F2</code> repeats the effect.</p>
+<div class="photo instruction">
+<img src="media/Documentation_images_arty_pc-motion.png" width="480" data-focus="28 48" alt="Motion detection immediately after F2. Colored streaks trace the cat on the left while the stationary cat on the right stays black.">
+</div>
+<p><strong>5. Try MicroPython.</strong> Press <code>Esc</code> in the simulator and wait for <strong>Stopped</strong> in the ZTACHIP panel. Select <strong>MicroPython</strong> and <strong>PC Sim</strong>, then click <strong>Run Without Debugging</strong>.</p>
+<p>Copy the entire <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/advanced_example.py">micropython/examples/advanced_example.py</a> script from VS Code or click <strong>Copy raw file</strong> on GitHub. At <code>&gt;&gt;&gt;</code> in <strong>ZTA Serial</strong>, click <strong>Paste &amp; Run</strong>. Click inside the simulator. <code>F2</code> still switches images. In this script, <code>F1</code> ends the demo and returns you to <code>&gt;&gt;&gt;</code>. Click <strong>Stop Running</strong> before continuing.</p>
+</section>
+<section class="sec"><h3 id="56-debug-kernel-functions-with-the-hw-simulator">Tutorial 6 - Debug kernel functions with the HW simulator</h3>
+<a id="tutorial-6-debugging-kernel-functions-with-the-hw-simulator"></a>
+<p>The <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/simple/kernels/vector_add.p#L7-L13">simple kernel</a> adds two vectors of signed 16-bit integers element by element.</p>
+<p>Follow one sum, <code>6144 + 1000 = 7144</code>, from a processing core (PCORE) to external memory (DDR). Then <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/simple/test/test.cpp#L44-L48">check all 20,480 sums</a> against the <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/simple/reference/vector_add_ref.h#L7-L10">C++ reference</a>.</p>
+<p>For more on kernel functions and how they work together in a graph, see the <a target="_blank" rel="noopener noreferrer" href="https://ztachip.github.io/visionai_programmer_guide.html#21-graph-structure">VisionAI Stack Programmer’s Guide</a>.</p>
+<div class="check">
+<p><strong>AI agents can develop and validate kernels autonomously in the cloud without an FPGA board.</strong> After testing the C/C++ reference kernels in <strong>PC Sim</strong>, an agent can accelerate one kernel at a time. From the command line, it can run each accelerated kernel in the <strong>HW simulator</strong>, compare outputs for the same inputs and fix mismatches.</p>
 </div>
 </section>
-<section class="sec"><h2 id="8-troubleshooting">8. Troubleshooting</h2>
-<a id="troubleshooting"></a>
-<a id="help"></a>
-<details>
-<summary>Ubuntu cannot find the board or reports LIBUSB_ERROR_ACCESS</summary>
-<p>Check for the Digilent adapter in Ubuntu Terminal.</p>
-<pre data-lang="bash"><code>lsusb -d 0403:6010</code></pre>
-<p>A line containing <code>0403:6010</code> confirms that Ubuntu sees the adapter. If the command prints nothing, check board power and the USB <strong>data</strong> cable. In VirtualBox, select <strong>Devices → USB</strong> and attach the Digilent device to Ubuntu.</p>
-<p>For <code>LIBUSB_ERROR_ACCESS</code>, run <code>sudo ./tools/openocd/setup-usb.sh</code> from <code>~/ztachip</code>. Reconnect USB or reattach the device to the guest. If the board lost power, wait for the <strong>DONE</strong> LED to light.</p>
-</details>
-<details>
-<summary>VS Code cannot connect to the Arty or loading stops</summary>
-<p>Close Vivado’s hardware target and any manually started OpenOCD instance. A lit DONE LED confirms configuration but cannot identify the design. Confirm that the matching <a href="Vivado.html">ZTACHIP bitstream</a> is loaded. In <strong>JTAG</strong>, select <strong>Open last OpenOCD log</strong> to see why the launch failed. If the processor no longer responds, power-cycle the board and reload the design as needed.</p>
-</details>
-<details>
-<summary>ZTA Serial is missing or there is no prompt</summary>
-<p>Wait for <strong>Running</strong>. Press <code>Ctrl+Shift+P</code> and select <strong>ZTACHIP: Open Serial</strong>. Close any other terminal using the board’s serial port. Check <strong>JTAG → UART port</strong> and choose <strong>Auto</strong> for a single Arty. The board uses 115200 baud, 8N1, no flow control. Only MicroPython shows <code>&gt;&gt;&gt;</code>. Click inside the terminal and press <code>Enter</code>.</p>
-</details>
-<details>
-<summary>The monitor is blank or the edges do not move</summary>
-<p>Check the VGA input on the monitor. In MicroPython, confirm you sent the whole script using <strong>Paste &amp; Run</strong>. The <code>&gt;&gt;&gt;</code> prompt by itself does not start the camera. With power disconnected, <a href="#4-connect-the-board">check the Pmod locations and camera wiring</a>.</p>
-</details>
-<details>
-<summary>The chatbot skips to camera demos or reports “Could not load model file”</summary>
-<p>Check the <a href="#72-start-the-tftp-server">server terminal</a>. No requests usually means the wrong network interface, a blocked transfer or a disconnected cable. For a missing file, check that the two original filenames are directly in the TFTP root. For a transfer that always stops partway through, check large-file support.</p>
-<p>The board first reads a short header, then requests the whole file. Some servers report that first request as aborted. Check that the full transfer follows and that the chatbot reaches its prompt.</p>
-</details>
-<a id="next-time"></a>
-<p><strong>Next time</strong></p>
-<p>Power on the Arty, <a href="Vivado.html#5-check-startup">check the DONE LED</a> and run <code>code ~/ztachip</code> in Ubuntu Terminal. Start TFTP only if you’re using the chatbot. <a href="#3-open-the-ztachip-panel">Open the ZTACHIP panel</a>, select your program and <strong>FPGA</strong>, then click <strong>Run Without Debugging</strong>. VS Code builds any changed files first.</p>
-<p><a href="MicropythonUserGuide.html">MicroPython guide</a> · <a href="AI.html">AI-assisted application development</a></p></section><nav class="pagerbar"><button class="pbtn" id="pgprev" onclick="secStep(-1)"><span class="arrow">&#9664;</span><span class="lbl" id="pgprevlbl">Previous</span></button><span class="pgcount" id="pgcount"></span><button class="pbtn" id="pgnext" onclick="secStep(1)"><span class="lbl" id="pgnextlbl">Next</span><span class="arrow">&#9654;</span></button></nav></div></div>
+<section class="sec"><h4 id="561-build-and-set-a-breakpoint">Tutorial 6 - Build and set a breakpoint</h4>
+<div class="action">
+<div><strong>1. Build the standalone test</strong> In the ZTACHIP panel, select <strong>Kernel test</strong>, <strong>simple</strong> and <strong>HW simulator</strong> in that order. Click <strong>Build</strong>. The first build also compiles the hardware model. Wait for <strong>SUCCESS</strong> in Terminal.</div>
+<img src="media/Documentation_images_arty_hw-select.png" width="320" data-focus="42 78" alt="The ZTACHIP panel with Kernel test, simple, HW simulator and the Build button outlined in yellow.">
+</div>
+<div class="action">
+<div><strong>2. Break when the result is ready</strong> Press <code>Ctrl+P</code>, enter <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/simple/test/test.cpp">SW/apps/simple/test/test.cpp</a> and press <code>Enter</code>. In <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/simple/test/test.cpp#L28-L30">vector_add_done()</a>, place the cursor on <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/simple/test/test.cpp#L29"><code>asm volatile("nop");</code></a> and press <code>F9</code>. A red dot appears beside line 29 in this version.</div>
+<img src="media/Documentation_images_arty_hw-editor.png" width="700" data-focus="18 51" alt="A red breakpoint in the editor gutter beside the nop inside vector_add_done() on line 29.">
+</div>
+<p><strong>Why this breakpoint works.</strong> The accelerator may still be running when <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/simple/kernels/vector_add.m#L38-L43">vector_add()</a> returns. The <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/simple/test/test.cpp#L39-L43">test</a> waits for completion and flushes the data cache before reaching your breakpoint. The results are now in DDR, ready for the CPU to check.</p>
+<div class="action">
+<div><strong>3. Start debugging</strong> Click <strong>Start Debugging</strong> or press <code>F5</code>. The first stop is <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/tests/runner.cpp#L62">main()</a> in <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/tests/runner.cpp">SW/tests/runner.cpp</a>. Press <code>F5</code> again to continue to your breakpoint.</div>
+<img src="media/Documentation_images_arty_hw-debug.png" width="320" data-focus="37 70" alt="Start Debugging under Execution in the ZTACHIP panel.">
+</div>
+<div class="check">
+<p><strong>Check the stop.</strong> VS Code highlights the <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/simple/test/test.cpp#L28-L30">breakpoint in vector_add_done()</a>. Wait for <strong>Break · <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/simple/test/test.cpp#L29">test.cpp:29</a></strong> in the bottom panel. Stay paused while you inspect Activity and memory.</p>
+</div>
+<p>If the panel is hidden, press <code>Ctrl+J</code>. Look for <strong>ZTA Activity</strong> and <strong>ZTA Watch</strong> in the panel’s <strong>…</strong> menu if the tabs don’t fit. If neither appears, check that you selected <strong>HW simulator</strong> and started with <code>F5</code>.</p>
+</section>
+<section class="sec"><h4 id="562-read-zta-activity">Tutorial 6 - Read ZTA Activity</h4>
+<p>Open <strong>ZTA Activity</strong> at the bottom of VS Code. Time runs from left to right. The two hardware contexts, <strong>HART 0</strong> (blue) and <strong>HART 1</strong> (orange), alternate blocks so one can move data while the other computes.</p>
+<p><strong>Select the orange PCORE write near clock 3,721.</strong> The matching DDR read lights up. Both bars belong to the instruction that loads the first input at <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/simple/kernels/vector_add.m#L22-L23">vector_add.m:22</a>. Your clock numbers may differ.</p>
+<div class="photo instruction">
+<img src="media/Documentation_images_arty_hw-activity.png" width="930" data-focus="71 40" alt="ZTA Activity showing the selected HART 1 transfer from DDR to PCORE. The diamond marks issue. The light dashed section precedes the solid orange section.">
+</div>
+<h5 id="how-to-read-the-pending-portion">How to read the pending portion</h5>
+<p>The <strong>diamond</strong> marks the transfer request. The <strong>light dashes</strong> show the wait until the PCORE accepts its first data.</p>
+<div class="transfer-example">
+<div class="transfer-name">HART 1 · PCORE write</div>
+<div class="transfer-ticks"><span>Issue<br><strong>3,721</strong></span><span>First write<br><strong>3,910</strong></span></div>
+<div class="transfer-track" aria-hidden="true"><span></span><span></span></div>
+<div class="transfer-key"><span>Pending</span><span>Estimated activity</span></div>
+</div>
+<p><strong>Pending = 3,910 − 3,721 = 189 clocks</strong> (1.512 µs at 125 MHz). The <strong>solid bar</strong> estimates activity, including later stalls. <strong>Completion unknown</strong> means the trace cannot confirm when the transfer ended.</p>
+<p>Hover over the paired <strong>DDR read</strong>. Its first data is estimated four clocks earlier, at 3,906, giving <strong>185 pending clocks</strong>. The waits overlap, so don’t add them. HART 0 can use the bus while HART 1 waits.</p>
+<h5 id="read-the-rows-and-percentages">Read the rows and percentages</h5>
+<table>
+<tr><th>Rows</th><th>What happens in <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/simple/kernels/vector_add.m#L12-L36">simple</a></th></tr>
+<tr><td><strong>DDR read → PCORE write</strong></td><td>Two transfers <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/simple/kernels/vector_add.m#L22-L25">load the input vectors</a> for each block.</td></tr>
+<tr><td><strong>PCORE execution</strong></td><td>Each short bar shows one call to <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/simple/kernels/vector_add.p#L7-L13">vadd::add()</a>.</td></tr>
+<tr><td><strong>PCORE read → DDR write</strong></td><td>The kernel <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/simple/kernels/vector_add.m#L33-L34">writes the result back to DDR</a>.</td></tr>
+<tr><td><strong>FPU execution</strong> and <strong>Scratch read/write</strong></td><td>These rows stay at 0% because this integer kernel uses neither unit.</td></tr>
+</table>
+<p><strong>Time and Bandwidth exclude the pending portion.</strong> Both are estimates over the whole captured window, even when you zoom.</p>
+<ul>
+<li><strong>Time</strong> measures the share of clocks spent computing or transferring data in that row. Rows can overlap.</li>
+<li><strong>Bandwidth</strong> also accounts for transfer width. A 64-bit transfer on a 128-bit bus at 60% active time gives 30% estimated bandwidth.</li>
+</ul>
+<div class="note">
+<p><strong>Where to look first.</strong> DDR reads occupy <strong>92.9%</strong> of this capture and PCORE execution <strong>11.6%</strong>. Check whether long waits for input leave the cores idle. <strong>Wrapped</strong> means older events were overwritten. Check more captures before drawing conclusions about the whole kernel.</p>
+</div>
+<p>Use <strong>+</strong> and <strong>−</strong> to zoom. <strong>Double-click a labeled bar</strong> to open the generated C code in VS Code. For this transfer, the generated call <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/simple/kernels/vector_add.m#L22-L23">ZTA_TRANSFER_22()</a> points back to <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/simple/kernels/vector_add.m#L22">vector_add.m:22</a>. Edit the original source there.</p>
+</section>
+<section class="sec"><h4 id="563-inspect-pcore-scratch-and-ddr">Tutorial 6 - Inspect PCORE, Scratch and DDR</h4>
+<p>To interpret core, thread and memory values, see the <a target="_blank" rel="noopener noreferrer" href="https://ztachip.github.io/ztachip_programmer_guide.html">ZTACHIP Programmer Guide</a>.</p>
+<p>Stay paused at <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/simple/test/test.cpp#L28-L30">vector_add_done()</a> and open <strong>ZTA Watch</strong> at the bottom of VS Code.</p>
+<p><strong>1. Inspect a PCORE.</strong> Select <strong>PCORE</strong>. Set <strong>.p object</strong> to <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/simple/kernels/vector_add.p#L3-L7">vadd</a>, <strong>Memory</strong> to <strong>Private</strong>, and <strong>Core</strong>, <strong>Thread</strong> and <strong>HART</strong> to <code>0</code>. Each row holds one vector. Columns <code>0</code> through <code>7</code> are its eight lanes.</p>
+<div class="photo instruction">
+<img src="media/Documentation_images_arty_hw-pcore.png" width="845" data-focus="20 48" alt="ZTA Watch showing private vadd vectors on core 0, thread 0, HART 0. Lane 0 shows x[0] = 6144, y[0] = 1000 and z[0] = 7144.">
+</div>
+<p>Read down column <code>0</code>. The <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/simple/kernels/vector_add.p#L9">first vector addition</a> gives <code>6144 + 1000 = 7144</code>. Check column <code>1</code> the same way. You should see <code>6145 + 2000 = 8145</code>.</p>
+<p>Choose <strong>All</strong> under <strong>Core</strong> or <strong>Thread</strong> to compare workers. <strong>Shared</strong> variables belong to a core, so there is no thread selector for them. The available choices depend on the selected object.</p>
+<p class="watch-step"><strong>2. Find the same result in DDR.</strong> Select <strong>DDR</strong>. Enter <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/simple/test/test.cpp#L7-L12"><code>data.z[16384]</code></a> in the address field, choose <code>i16</code> for signed 16-bit values, set <strong>Count</strong> to <code>8</code> and click <strong>Read</strong>. Read again after each new stop.</p>
+<div class="photo instruction">
+<img src="media/Documentation_images_arty_hw-ddr.png" width="845" data-focus="20 73" alt="DDR read of eight signed 16-bit values starting at data.z[16384]. The first values are 7144, 8145 and 9146.">
+</div>
+<div class="check">
+<p class="watch-step"><strong>Compare all eight lanes.</strong> Repeat the read with <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/simple/test/test.cpp#L14-L25"><code>data.expected[16384]</code></a>. Both rows should match the eight lanes of <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/simple/kernels/vector_add.p#L9"><code>z[0]</code></a> exactly.</p>
+<p><code>7144  8145  9146  3147  4148  5149  6150  7151</code></p>
+</div>
+<p><strong>How to find the index.</strong> The test numbers its <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/simple/kernels/vector_add.h#L5-L15">ten blocks</a> from 0 through 9. HART 0 takes the even blocks, so its last block is 8. Each block contains 2,048 elements. Core 0, thread 0 starts at <code>8 × 2048 = 16384</code>. Reading <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/simple/test/test.cpp#L10">data.z</a> alone starts at the first block.</p>
+<p><strong>3. Inspect Scratch.</strong> Select <strong>Scratch</strong>. Enter byte offset <code>0</code>, choose <code>x32</code>, set <strong>Count</strong> to <code>8</code> and click <strong>Read</strong>. This displays eight 32-bit words, starting at offset <code>0x00000000</code>. Both Scratch and DDR use <strong>Count</strong> for the number of values.</p>
+<div class="photo instruction">
+<img src="media/Documentation_images_arty_hw-scratch.png" width="845" data-focus="14 66" alt="Scratch memory read starting at byte offset 0 with x32 and Count 8. The grid shows eight hexadecimal words in 32 bytes.">
+</div>
+<p class="watch-step">The <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/simple/kernels/vector_add.m#L21-L34">simple kernel</a> transfers data directly between DDR and the PCOREs, so Scratch holds no results from this test. For kernels that use Scratch, you can enter a field such as <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/llm/kernels/vlm.m#L176-L182"><code>ws-&gt;scale[0]</code></a> when its pointer is in scope.</p>
+</section>
+<section class="sec"><h4 id="564-verify-all-results">Tutorial 6 - Verify all results</h4>
+<div class="action">
+<div><strong>1. Resume the test</strong> Return to <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/simple/test/test.cpp#L29">test.cpp</a> and click the red dot on line 29 to remove the breakpoint. Click <strong>Continue Debugging</strong> or press <code>F5</code>. The CPU now <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/simple/test/test.cpp#L44-L48">checks all 20,480 results</a> against the reference.</div>
+<img src="media/Documentation_images_arty_hw-continue.png" width="320" data-focus="40 50" alt="Continue Debugging highlighted in the ZTACHIP panel.">
+</div>
+<p><strong>2. Check ZTA Serial.</strong> Look for <code>PASS</code> after <code>RUN simple</code>. Another <code>RUN simple</code> means the test has started the next pass.</p>
+<div class="photo instruction">
+<img src="media/Documentation_images_arty_hw-pass.png" width="843" data-focus="7 57" alt="The ZTA Serial tab shows RUN simple, PASS and the start of the next test.">
+</div>
+<div class="action">
+<div><strong>3. Stop after a pass</strong> Click <strong>Stop Debugging</strong> or press <code>Shift+F5</code>. Wait for <strong>Stopped</strong> in the project panel.</div>
+<img src="media/Documentation_images_arty_hw-stop.png" width="320" data-focus="37 48" alt="Stop Debugging with a red square in the ZTACHIP panel.">
+</div>
+<p>If the debugger stops at <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/tests/runner.cpp#L17-L19">kernel_failed()</a>, inspect <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/tests/runner.cpp#L29">kernel_error_index</a>, <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/tests/runner.cpp#L30">kernel_expected</a> and <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/tests/runner.cpp#L31">kernel_actual</a> in VS Code’s <strong>Watch</strong> view. Use the index to compare <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/simple/test/test.cpp#L46">data.z</a> and <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/simple/test/test.cpp#L45">data.expected</a> in <strong>ZTA Watch → DDR</strong>.</p>
+<div class="check">
+<p><strong>A pass means all 20,480 sums matched the C++ reference.</strong></p>
+</div>
+</section>
+<section class="sec"><h2 id="6-from-idea-to-product">6. From idea to product</h2>
+<p>Imagine a robot that sorts objects on a workbench. You decide what it should do and judge the result. AI agents can help design the system, write code and run tests.</p>
+<div class="pair product-step">
+<div>
+<h5 id="1-define-the-task">1. Define the task</h5>
+<p><strong>You define success.</strong> The robot must place the orange cube in the blue tray, leave the blue ball alone and stay still when there’s no cube.</p>
+<p class="examples"><strong>Examples</strong> <span><a target="_blank" rel="noopener noreferrer" href="GettingStarted.html#53-bare-metal-visual-chatbot">Tutorial 3</a> · Visual chat</span> <span><a target="_blank" rel="noopener noreferrer" href="GettingStarted.html#54-visual-chatbot-integrated-with-micropython">Tutorial 4</a> · Acting on an AI response</span></p>
+</div>
+<div class="photo">
+<img src="media/Documentation_images_arty_product-idea.webp" width="1080" height="720" alt="An inventor sketches a robot placing an orange cube in a blue tray.">
+</div>
+</div>
+<div class="pair product-step">
+<div>
+<h5 id="2-design-the-system-together">2. Design the system together</h5>
+<p><strong>You and an AI agent</strong> choose a vision algorithm or model to locate the cube and tray. Together, identify the kernels it needs and define the hardware abstraction layer (HAL) for the camera, arm and gripper.</p>
+<p><strong>ZTACHIP’s hardware is flexible and extensible.</strong> Choose <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/HW/src/config.vhd#L22-L30">four or eight processing cores</a> to fit your FPGA. An AI agent can also design and implement a custom hardware interface for the gripper using your command and timing specifications.</p>
+<p class="examples"><strong>Examples</strong> <span><a target="_blank" rel="noopener noreferrer" href="GettingStarted.html#51-bare-metal-camera-demo">Tutorial 1</a> · Camera input</span> <span><a target="_blank" rel="noopener noreferrer" href="GettingStarted.html#55-simulate-ztachip-on-pc">Tutorial 5</a> · HAL design</span></p>
+</div>
+<div class="photo">
+<img src="media/Documentation_images_arty_product-design.webp" width="1080" height="720" alt="The inventor and a mint-green AI agent plan how a camera, a vision algorithm and a gripper work together.">
+</div>
+</div>
+<div class="pair product-step">
+<div>
+<h5 id="3-prove-the-idea-in-pc-sim">3. Prove the idea in PC Sim</h5>
+<p><strong>An AI agent helps you write and test</strong> the C/C++ reference kernels and the simulated HAL. In PC Sim, use photos of the workbench with and without the cube. Have the simulated HAL record the arm and gripper commands.</p>
+<p><strong>You check the commands</strong> for each scene and save the test inputs and expected outputs for each kernel.</p>
+<p class="examples"><strong>Example</strong> <span><a target="_blank" rel="noopener noreferrer" href="GettingStarted.html#55-simulate-ztachip-on-pc">Tutorial 5</a> · PC Sim</span></p>
+</div>
+<div class="photo">
+<img src="media/Documentation_images_arty_product-pc-sim.webp" width="1080" height="720" alt="An AI agent writes code while the inventor reviews the simulated robot’s response on screen.">
+</div>
+</div>
+<div class="pair product-step">
+<div>
+<h5 id="4-verify-the-kernels-and-hardware-together">4. Verify the kernels and hardware together</h5>
+<p><strong>AI agents can work autonomously in the cloud</strong> without an FPGA board. They convert each C/C++ reference kernel into an FPGA-accelerated version, replay the saved inputs and compare the simulated results with the reference outputs.</p>
+<p><strong>The HW simulator and the FPGA build use the same ZTACHIP register-transfer level (RTL) source code.</strong> This lets agents verify hardware changes by rebuilding the simulator and testing the updated logic. For example, they can check the gripper commands and timing against your specifications, then rerun the kernel tests.</p>
+<p class="examples"><strong>Example</strong> <span><a target="_blank" rel="noopener noreferrer" href="GettingStarted.html#56-debug-kernel-functions-with-the-hw-simulator">Tutorial 6</a> · Kernel testing in the HW simulator</span></p>
+</div>
+<div class="photo">
+<img src="media/Documentation_images_arty_product-hw-sim.webp" width="1080" height="720" alt="Two AI agents compare the simulated FPGA result with the C++ reference and confirm that they match.">
+</div>
+</div>
+<div class="pair product-step">
+<div>
+<h5 id="5-test-the-real-robot">5. Test the real robot</h5>
+<p><strong>You test the FPGA prototype in the lab.</strong> Switch to the <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/hal/fpga/hal.c#L6-L17">FPGA HAL</a> and add drivers for the arm and gripper. Vary the lighting and move the cube. Check that only the cube reaches the tray and that the robot stays still when the cube is absent.</p>
+<p>If you’re building your own ASIC, complete chip verification and physical signoff. At <strong>tapeout</strong>, send the final layout to the foundry for fabrication. Repeat the lab tests on the first chips.</p>
+<p class="examples"><strong>Examples</strong> <span><a target="_blank" rel="noopener noreferrer" href="GettingStarted.html#51-bare-metal-camera-demo">Tutorial 1</a> · Bare metal on FPGA</span> <span><a target="_blank" rel="noopener noreferrer" href="GettingStarted.html#52-micropython-camera-demo">Tutorial 2</a> · MicroPython on FPGA</span></p>
+</div>
+<div class="photo">
+<img src="media/Documentation_images_arty_product-lab.webp" width="1080" height="720" alt="The inventor checks the physical robot as it places the cube in the tray and leaves the blue ball untouched.">
+</div>
+</div></section><nav class="pagerbar"><button class="pbtn" id="pgprev" onclick="secStep(-1)"><span class="arrow">&#9664;</span><span class="lbl" id="pgprevlbl">Previous</span></button><span class="pgcount" id="pgcount"></span><button class="pbtn" id="pgnext" onclick="secStep(1)"><span class="lbl" id="pgnextlbl">Next</span><span class="arrow">&#9654;</span></button></nav></div></div>
 <script>
 function navToggle() { document.body.classList.toggle('nav-hidden'); }
 // on a phone the panel starts hidden, so the document is what you see first
@@ -615,7 +1102,7 @@ document.addEventListener('click', function (e) {
         plabel = document.getElementById('pgprevlbl'),
         nlabel = document.getElementById('pgnextlbl'),
         count = document.getElementById('pgcount'),
-        page = {},                       // heading id -> page holding it
+        page = {"": 0},                       // heading id -> page holding it
         cur = 0;
     if (secs.length < 2) { return; }
     secs.forEach(function (s, i) {
@@ -642,7 +1129,7 @@ document.addEventListener('click', function (e) {
     }
     function stamp(el) {
         if (el && el.id) {
-            try { history.replaceState(null, '', '#' + el.id); } catch (e) { }
+            try { if (location.hash !== '#' + el.id) history.pushState({guide: true}, '', '#' + el.id); } catch (e) { }
         }
     }
     // label the pager with its destinations, and dim it at either end
@@ -690,7 +1177,111 @@ document.addEventListener('click', function (e) {
     fromHash();
 })();
 </script>
-<script>// The site's shared toolbar and pager handle all navigation.
+<script>// Retain the standard toolbar, contents links, section arrows and footer.
+// The few optional steps use a second copy of the normal forward button.
+(() => {
+    const bar = document.querySelector('.pagerbar');
+    if (!bar) return;
+    const back = document.getElementById('pgprev');
+    const next = document.getElementById('pgnext');
+    const count = document.getElementById('pgcount');
+    const alternate = next.cloneNode(true);
+    alternate.id = 'pgalt';
+    alternate.querySelector('.lbl').removeAttribute('id');
+    bar.append(alternate);
+    history.scrollRestoration = 'manual';
+    back.onclick = () => {
+        if (history.state?.guide) return history.back();
+        // From a bookmark, step back without creating a new forward visit.
+        const prior = document.querySelector('.sec.on').previousElementSibling;
+        const heading = prior?.querySelector('h2, h3, h4');
+        if (heading) location.replace('#' + heading.id);
+    };
+
+    const side = document.querySelector('.side');
+    for (const list of side.querySelectorAll('ul ul')) {
+        const item = list.previousElementSibling;
+        const link = item?.querySelector('a');
+        if (!link) continue;
+        item.append(list);
+        const toggle = document.createElement('button');
+        toggle.className = 'fold';
+        list.id = 'items-' + link.hash.slice(1);
+        toggle.setAttribute('aria-controls', list.id);
+        const expand = open => {
+            list.hidden = !open;
+            toggle.setAttribute('aria-expanded', String(open));
+            toggle.setAttribute('aria-label', (open ? 'Collapse ' : 'Expand ') + link.textContent);
+        };
+        toggle.onclick = () => expand(list.hidden);
+        item.prepend(toggle);
+        expand(false);
+    }
+    // Short button labels for small screens. The full titles stay in Contents.
+    const destinations = {
+        '4-open-the-ztachip-panel': 'Open ZTACHIP',
+        '5-tutorials': 'Tutorials',
+        '51-bare-metal-camera-demo': 'Bare metal camera',
+        '52-micropython-camera-demo': 'MicroPython camera',
+        '53-bare-metal-visual-chatbot': 'Visual chatbot',
+        '532-start-the-tftp-server': 'TFTP setup',
+        '533-use-the-chatbot': 'Run the chatbot',
+        '54-visual-chatbot-integrated-with-micropython': 'MicroPython chat',
+        '55-simulate-ztachip-on-pc': 'PC Sim',
+        '56-debug-kernel-functions-with-the-hw-simulator': 'HW simulator',
+        '561-build-and-set-a-breakpoint': 'Set a breakpoint',
+        '562-read-zta-activity': 'ZTA Activity',
+        '563-inspect-pcore-scratch-and-ddr': 'Inspect memory',
+        '564-verify-all-results': 'Verify results',
+        '6-from-idea-to-product': 'From idea to product'
+    };
+    function refresh() {
+        const current = document.querySelector('.sec.on');
+        const target = document.getElementById(location.hash.slice(1));
+        const methods = current.querySelectorAll('.method');
+        if (methods.length) {
+            const selected = target?.closest('.method') || methods[0];
+            for (const method of methods) method.hidden = method !== selected;
+            if (selected.contains(target)) window.scrollTo(0, 0);
+        }
+        const options = current.querySelectorAll('.alternatives a');
+        back.querySelector('.lbl').textContent = 'Back';
+        if (history.state?.guide) back.classList.remove('off');
+        back.disabled = back.classList.contains('off');
+        const heading = current.nextElementSibling?.querySelector('h2, h3, h4');
+        next.hidden = !heading;
+        if (heading) {
+            const destination = destinations[heading.id] || heading.textContent;
+            next.querySelector('.lbl').textContent = options[0]?.textContent || 'Next · ' + destination;
+        }
+        alternate.hidden = options.length < 2;
+        if (!alternate.hidden) {
+            alternate.querySelector('.lbl').textContent = options[1].textContent;
+            alternate.onclick = () => options[1].click();
+        }
+        side.querySelector('[aria-current]')?.removeAttribute('aria-current');
+        const active = side.querySelector('a.here');
+        if (!active) return;
+        active.setAttribute('aria-current', 'page');
+        for (let item = active.parentElement.parentElement; item && item !== side; item = item.parentElement) {
+            const fold = item.querySelector(':scope > .fold[aria-expanded="false"]');
+            if (fold) fold.click();
+        }
+        const y = active.getBoundingClientRect().top;
+        if (side.clientHeight && (y < 55 || y > side.clientHeight - 30)) {
+            side.scrollTop += y - side.clientHeight / 2;
+        }
+    }
+    // A contents link may select a different method on this very page.
+    document.addEventListener('click', event => {
+        if (event.target.closest('a[href^="#"]')) refresh();
+    });
+    // The shared pager updates this count on direct links, arrows and Back.
+    new MutationObserver(refresh).observe(count, {childList:true});
+    refresh();
+})();
+
+
 (() => {
     document.querySelectorAll('pre[data-lang]').forEach(pre => {
         const snippet = document.createElement('div');
@@ -757,17 +1348,12 @@ document.addEventListener('click', function (e) {
             };
         });
     }
-    let folded;
-    window.addEventListener('beforeprint', () => {
-        folded = document.querySelectorAll('.main details:not([open])');
-        folded.forEach(section => { section.open = true; });
-    });
-    window.addEventListener('afterprint', () => folded?.forEach(section => { section.open = false; }));
 })();
 </script>
 <script>
 (function () {
     function followPCLink() {
+        if (document.getElementById(location.hash.slice(1))) return;
         if (/^#4(-running-ztachip-in-pc-simulation-mode|[1-9][0-9]?-(?!porting-))/.test(location.hash)) {
             location.replace('AI.html' + location.hash);
         }

@@ -130,30 +130,31 @@ body.nav-hidden .side { display:none; }
 .main { overflow-wrap:anywhere; }
 .sec { container-type:inline-size; }
 .sec a[id]:empty { display:block; scroll-margin-top:100px; }
-.sec h3 { scroll-margin-top:75px; }
-.intro, .pair, .result { display:grid; align-items:center; gap:12px 26px;
+.sec h2, .sec h3, .sec h4 { scroll-margin-top:75px; }
+.pair, .result { display:grid; align-items:center; gap:12px 26px;
     grid-template-columns:minmax(0,1fr) minmax(0,37%); }
 .result { grid-template-columns:minmax(0,34%) minmax(0,1fr); }
-.intro p:first-child, .pair p:first-child { margin-top:0; }
-.intro p:last-child, .pair p:last-child { margin-bottom:0; }
+.pair p:first-child { margin-top:0; }
+.pair p:last-child { margin-bottom:0; }
 .sec p img { vertical-align:middle; width:32px; border-radius:4px; }
-.quick, .check, .note, .route { padding:10px 15px; margin:16px 0; background:#f6f8fa;
+.check, .note, .route { padding:10px 15px; margin:16px 0; background:#f6f8fa;
     border-left:3px solid #9eafbf; }
 .check { border-color:#338153; }
 .note { border-color:#be730a; }
-.quick p, .check p, .note p, .route p { margin:0; }
+.check p, .note p, .route p { margin:0; }
 .route p + p { margin-top:10px; }
 
-.action { display:flex; align-items:center; flex-wrap:wrap; gap:10px 24px; padding:14px 0; }
+/* Keep each instruction and its screenshot together in reading order. */
+.action { padding:16px 0; }
 .action + .action { border-top:1px solid #d8dee4; }
-.action > div { flex:1 1 41%; min-width:0; }
-.action div > strong:first-child { display:block; }
-.action > .zoom { margin:0; min-width:0; max-width:53%; }
-.action img { display:block; flex:none; height:auto; border-radius:4px; }
+.action > div > strong:first-child { display:block; }
+.action > img, .action > .zoom { margin:10px 0 0; }
+.action img { display:block; height:auto; border-radius:4px; }
+
 .photo { text-align:center; color:#57606a; font-size:14px; margin:16px 0; }
 .photo img { display:block; height:auto; }
 .photo span { display:block; margin:7px auto 0; max-width:72ch; }
-.intro .photo, .pair .photo, .result .photo { margin:0; }
+.pair .photo, .result .photo { margin:0; }
 .zoom { display:block; cursor:zoom-in; background:none; border:0; padding:0;
     max-width:100%; margin:auto; }
 .zoom:hover, .zoom:focus-visible { outline:2px solid #0a6abf; }
@@ -175,8 +176,6 @@ html:has(dialog[open]) { overflow:hidden; }
 .snippet button { font:inherit; font-weight:normal; border:1px solid #bcc5cf; border-radius:5px;
     color:#0a4a8f; background:white; padding:3px 12px; cursor:pointer; }
 .snippet button:hover { background:#eaf2fb; }
-.sec details { padding:9px 0; border-top:1px solid #d8dce0; }
-.sec summary { color:#0a4a8f; font-weight:600; }
 .downloads { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:20px 0; }
 .downloads a { display:block; border:1px solid #d0d7de; background:#f6f8fa; padding:13px 16px;
     text-decoration:none; border-radius:6px; }
@@ -186,13 +185,10 @@ html:has(dialog[open]) { overflow:hidden; }
 .downloads span { font-size:16px; }
 
 @container (max-width:640px) {
-    .pair, .result, .intro, .downloads { grid-template-columns:minmax(0,1fr); }
-    .action { align-items:flex-start; flex-direction:column; }
-    .action > div { flex:none; }
-    .action > .zoom { max-width:100%; }
+    .pair, .result, .downloads { grid-template-columns:minmax(0,1fr); }
     .sec table { font-size:14px; }
     .sec th, .sec td { padding:7px; }
-    .sec td code { white-space:nowrap; }
+    .sec td code { white-space:normal; }
 }
 @media (min-width:821px) {
     body.nav-hidden .main { padding-top:48px; }
@@ -211,6 +207,133 @@ html:has(dialog[open]) { overflow:hidden; }
     .action, .photo, .snippet, .note, .check, tr { break-inside:avoid; }
     .sec h2, .sec h3, .sec p:has(+ .instruction) { break-after:avoid; }
 }
+
+/* Keep the standard page controls. A second forward action only appears
+   when there is an alternative to the next step. */
+.alternatives, .pagerbar [hidden], .method[hidden] { display:none; }
+.pagerbar #pgprev { margin-right:auto; }
+.pagerbar .pgcount { margin-right:auto; }
+.pagerbar .pbtn { max-width:none; }
+.pagerbar .arrow { font-variant-emoji:text; }
+.side li { position:relative; }
+.side .fold { position:absolute; left:-15px; top:0; width:24px; height:24px;
+    border:none; background:transparent; color:inherit; cursor:pointer; }
+.side .fold + a { display:block; padding-left:12px; }
+.side .fold::before { content:''; display:block; margin:auto; width:6px; height:6px;
+    border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(-45deg); }
+.side .fold[aria-expanded=true]::before { transform:rotate(45deg); }
+.side .fold:hover, .side .fold:focus-visible { color:#7fc4ff; }
+.side ul[hidden] { display:none; }
+.sec h5 { scroll-margin-top:75px; }
+.sec h3 { font-size:clamp(29px, 4.4cqi, 38px); line-height:1.17; text-wrap:balance;
+    letter-spacing:-.022em; padding-bottom:14px; border-bottom:1px solid #d8dee4; }
+.sec h4 { font-size:clamp(22px, 3.2cqi, 27px); line-height:1.22; text-wrap:balance; }
+.sec h5 { font-size:19px; }
+.pagerbar .pbtn .lbl { white-space:normal; overflow:visible; }
+.pagerbar .pbtn { min-width:0; }
+.pagerbar .arrow { font-family:Arial, sans-serif; }
+@media (max-width:530px) {
+    .pagerbar:not(:has(#pgalt:not([hidden]))) #pgnext { max-width:70%; }
+}
+.sec h4.build-step { font-size:19px; padding-top:15px; border-top:1px solid #d8dee4; }
+.check p + p { margin-top:10px; }
+@media (max-width:820px) {
+    .side .fold { height:39px; width:34px; left:-19px; }
+    .side .fold + a { padding-left:18px; }
+}
+@media (max-width:1050px) {
+    .pagerbar { flex-wrap:wrap; justify-content:flex-end; gap:6px; }
+    .pagerbar .pbtn { font-size:14px; padding:8px 9px; gap:5px; min-height:42px; }
+}
+@media (max-width:530px) {
+    .pagerbar:has(#pgalt:not([hidden])) { display:grid; grid-template-columns:auto 1fr 1fr; }
+    .pagerbar:has(#pgalt:not([hidden])) .pbtn { height:100%; justify-content:center; }
+    .pagerbar .pbtn .lbl { white-space:normal; overflow-wrap:normal; text-align:center; }
+}
+@media (max-width:435px) {
+    .pagerbar:has(#pgalt:not([hidden])) { grid-template-columns:1fr 1fr; }
+    .pagerbar:has(#pgalt:not([hidden])) .pgcount { display:block; justify-self:end; margin:0; }
+}
+@media print {
+    .method[hidden] { display:block; }
+}
+
+/* The highlighted portion of the recorded HART 1 write, enlarged. */
+.transfer-example { --wait:42%; color:#f1f1f1; max-width:540px; padding:14px 22px 16px;
+    margin:16px 0; border-radius:7px; background:#232323; font-size:15px; }
+.transfer-name { color:#ffbd80; font-weight:600; }
+.transfer-ticks, .transfer-track, .transfer-key { display:grid; grid-template-columns:var(--wait) 1fr; }
+.transfer-ticks, .transfer-key { line-height:1.35; }
+.transfer-ticks { color:#c9c9c9; margin-top:10px; }
+.transfer-ticks strong { font-variant-numeric:tabular-nums; color:#fff; }
+.transfer-track { height:20px; margin:6px 0 8px; position:relative; }
+.transfer-track span:first-child { background:repeating-linear-gradient(90deg,#ffd6ab 0 8px,transparent 8px 12px); }
+.transfer-track span:last-child { background:linear-gradient(90deg,#f3a453 60%,transparent); }
+.transfer-track::before { content:""; position:absolute; top:3px; left:-7px; width:14px; height:14px;
+    background:#f3a453; outline:2px solid #232323; transform:rotate(45deg); }
+.transfer-track::after { content:""; position:absolute; top:-4px; bottom:-4px; left:var(--wait);
+    border-left:2px solid white; }
+@media print { .transfer-example { print-color-adjust:exact; } }
+
+/* Give the illustration room alongside the introduction on a wide screen. */
+.main:has(.sec.on .cover) { max-width:1160px; margin-inline:auto; }
+.cover { display:grid; grid-template-columns:minmax(340px, 4fr) 6fr;
+    align-items:center; gap:3%; padding-top:clamp(20px, 3cqi, 40px); }
+.cover h1 { color:#08685e; font-size:14px; letter-spacing:.11em;
+    text-transform:uppercase; margin:0 0 12px; }
+.cover h2 { color:#0b2545; font-size:clamp(36px, 4.5cqi, 52px);
+    line-height:1.06; letter-spacing:-.035em; text-wrap:balance;
+    border:0; margin:0 0 16px; padding:0; }
+.cover p { margin:0; text-wrap:pretty; line-height:1.52; }
+.cover-lead p { font-size:clamp(18px, 1.85cqi, 21px); color:#344a60; }
+.cover-concepts strong { display:block; margin:20px 0 3px; color:#0b2545; font-size:19px; }
+.cover .photo { margin:0; }
+.cover .zoom, .cover img { width:100%; }
+.stack-fig { margin-top:clamp(30px, 4cqi, 48px); break-inside:avoid; }
+.stack-fig .stack-title { margin:0; padding:0; border:0; text-align:center;
+    font-size:clamp(24px, 3.5cqi, 40px); font-weight:800; line-height:1.15;
+    letter-spacing:-.025em; text-wrap:balance; }
+.stack-title strong { color:#08685e; font-weight:inherit; }
+.stack-fig .photo { margin:0; }
+.stack-fig .zoom, .stack-fig img { width:100%; }
+.stack-fig .zoom-cue { display:none; }
+.chip-options { display:grid; grid-template-columns:1fr 1fr; gap:4%; margin-top:12px; }
+.chip-options strong { display:block; color:#0b2545; font-size:19px; }
+.main:has(.sec.on .cover) .pagerbar { margin-top:24px; }
+.main:has(.sec.on .cover) #pgprev:disabled { display:none; }
+.main:has(.sec.on .cover) #pgnext { background:#0b3f70; border-color:#0b3f70;
+    color:white; font-size:16px; font-weight:600; padding:12px 20px; }
+.main:has(.sec.on .cover) #pgnext:hover { background:#0a58a4; }
+.main:has(.sec.on .cover) #pgnext .arrow { font-size:0; width:8px; height:8px;
+    border:solid white; border-width:2px 2px 0 0; transform:rotate(45deg); }
+@container (max-width:745px) {
+    .cover { grid-template-columns:minmax(0, 1fr); gap:0; padding-top:16px; }
+    .cover-copy { display:contents; }
+    .cover-concepts { order:2; }
+    .stack-fig .zoom + .zoom-cue { display:block; }
+    .chip-options { grid-template-columns:1fr; gap:16px; margin-top:20px; }
+    .cover .photo { margin:20px auto 0; width:min(100%, 575px); }
+    .cover h2 { font-size:clamp(32px, 7cqi, 42px); }
+}
+@media (max-width:820px) {
+    .main:has(.sec.on .cover) .pagerbar { justify-content:flex-end; }
+}
+
+/* Keep each example and its illustration together. The pair layout stacks on phones. */
+.product-step { padding:22px 0; break-inside:avoid; }
+.product-step + .product-step { border-top:1px solid #d8dee4; }
+.product-step h5 { margin:0 0 10px; color:#0b2545; font-size:clamp(21px, 2.4cqi, 25px);
+    line-height:1.2; text-wrap:balance; }
+.product-step p { margin:8px 0 0; line-height:1.5; }
+.product-step .photo { width:min(100%, 390px); margin:auto; }
+.product-step img, .product-step .zoom { width:100%; }
+.product-step a { overflow-wrap:normal; }
+.product-step .examples { display:flex; flex-wrap:wrap; align-items:baseline;
+    gap:4px 16px; margin-top:14px; font-size:15px; color:#47586a; }
+.product-step .examples a { white-space:nowrap; }
+@container (max-width:480px) {
+    .product-step .examples { flex-direction:column; }
+}
 </style>
 </head>
 <body>
@@ -224,92 +347,89 @@ html:has(dialog[open]) { overflow:hidden; }
 <li><a href="#4-program-the-flash">4. Program the flash</a></li>
 <li><a href="#5-check-startup">5. Check startup</a></li>
 </ul>
-</div><div class="main"><div class="navbar"><button class="navbtn navtoggle" onclick="navToggle()" title="Show or hide the contents" aria-label="Contents"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="2" rx="1"/><rect x="1" y="5" width="14" height="2" rx="1"/><rect x="1" y="9" width="14" height="2" rx="1"/><rect x="1" y="13" width="14" height="2" rx="1"/></svg></button><a class="navbtn" href="index.html" title="Home" aria-label="Home"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2 0.7 7.6h1.9V14.6h4V10.4h2.8v4.2h4V7.6h1.9z"/></svg></a><span class="gap"></span><button class="navbtn" id="secprev" onclick="secStep(-1)" title="Previous section" aria-label="Previous section"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.4 14.1 9.5 12.7 10.9 8 6.2 3.3 10.9 1.9 9.5z"/></svg></button><button class="navbtn" id="secnext" onclick="secStep(1)" title="Next section" aria-label="Next section"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12.6 1.9 6.5 3.3 5.1 8 9.8 12.7 5.1 14.1 6.5z"/></svg></button></div><section class="sec on"><h1 id="build-and-program-the-arty-a7-100t">Build and program the Arty A7-100T</h1>
-<p>Use Vivado to build the ZTACHIP hardware design and save it in the board’s flash memory. The Arty loads the design each time you power it on. You can then switch between Bare metal and MicroPython in VS Code without rebuilding the FPGA.</p>
-<div class="quick">
-<p><strong>Already programmed the board?</strong> <a href="GettingStarted.html#3-open-the-ztachip-panel">Open the ZTACHIP panel</a> or <a href="GettingStarted.html#5-run-bare-metal">run the camera demo</a>.</p>
-</div>
+</div><div class="main"><div class="navbar"><button class="navbtn navtoggle" onclick="navToggle()" title="Show or hide the contents" aria-label="Contents"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="2" rx="1"/><rect x="1" y="5" width="14" height="2" rx="1"/><rect x="1" y="9" width="14" height="2" rx="1"/><rect x="1" y="13" width="14" height="2" rx="1"/></svg></button><a class="navbtn" href="index.html" title="Home" aria-label="Home"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2 0.7 7.6h1.9V14.6h4V10.4h2.8v4.2h4V7.6h1.9z"/></svg></a><span class="gap"></span><button class="navbtn" id="secprev" onclick="secStep(-1)" title="Previous section" aria-label="Previous section"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.4 14.1 9.5 12.7 10.9 8 6.2 3.3 10.9 1.9 9.5z"/></svg></button><button class="navbtn" id="secnext" onclick="secStep(1)" title="Next section" aria-label="Next section"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12.6 1.9 6.5 3.3 5.1 8 9.8 12.7 5.1 14.1 6.5z"/></svg></button></div><h1 id="build-and-program-the-arty-a7-100t">Build and program the Arty A7-100T</h1>
+<p>You only need to program the Arty once for a given hardware design. It loads ZTACHIP from flash at power-up. You can then switch between Bare metal and MicroPython in VS Code without rebuilding the FPGA.</p>
 <h2 id="1-install-vivado">1. Install Vivado</h2>
 <a id="install-vivado"></a>
 <a id="vivado-setup"></a>
-<p>Download <a href="https://www.amd.com/en/support/downloads/adaptive-socs-and-fpgas.html">AMD Vivado</a>. Select <strong>Artix-7</strong> device support and install the <a href="https://docs.amd.com/r/en-US/ug973-vivado-release-notes-install-license/Installing-Cable-Drivers">USB cable drivers</a>. Older Vivado releases call the free edition <strong>WebPACK</strong>.</p>
-<p>Use the <a href="GettingStarted.html#2-install-the-tools">ZTACHIP checkout</a> that you’ll use to build the application. The <a href="https://github.com/ztachip/ztachip/blob/master/HW/examples/GHRD/create_project.tcl">project script</a> targets the <strong>Arty A7-100T</strong> (<code>xc7a100tcsg324-1</code>).</p>
-</section>
-<section class="sec"><h2 id="2-create-the-project">2. Create the project</h2>
+<p>Download <a target="_blank" rel="noopener noreferrer" href="https://www.amd.com/en/support/downloads/adaptive-socs-and-fpgas.html">AMD Vivado</a>. Select <strong>Artix-7</strong> device support and install the <a target="_blank" rel="noopener noreferrer" href="https://docs.amd.com/r/en-US/ug973-vivado-release-notes-install-license/Installing-Cable-Drivers">USB cable drivers</a>. Older Vivado releases call the free edition <strong>WebPACK</strong>.</p>
+<p>Use the same ZTACHIP checkout as your application. The <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/HW/examples/GHRD/create_project.tcl">project script</a> targets the <strong>Arty A7-100T</strong> (<code>xc7a100tcsg324-1</code>).</p>
+<h2 id="2-create-the-project">2. Create the project</h2>
 <a id="create-the-project"></a>
-<p>Open <strong>Tcl Console</strong> in Vivado. Run the block for the computer running Vivado. Adjust the first line if you saved the repository elsewhere.</p>
+<p><strong>For an existing project</strong>, check the updated files. If the project script and source list are unchanged, open <code>HW/examples/GHRD/ztachip.xpr</code> with the updated sources and continue to <strong>Build the image</strong>. If either changed, start with a clean copy of the updated <code>HW</code> folder.</p>
+<p>For a new project, start Vivado. Open <strong>Window → Tcl Console</strong> if the console is hidden. Run the block for the computer running Vivado. Adjust the folder path to your checkout.</p>
 <p><strong>Linux</strong></p>
 <pre data-lang="tcl"><code>cd [file normalize ~/ztachip/HW/examples/GHRD]
 set argv linux
 source create_project.tcl</code></pre>
 <p><strong>Windows</strong></p>
+<p>If you installed ZTACHIP in an Ubuntu VM and run Vivado on Windows, copy the entire <code>HW</code> folder from that checkout to <code>C:\work\ztachip\HW</code> on the host. Check that <code>HW\examples\GHRD</code> contains <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/HW/examples/GHRD/create_project.tcl">create_project.tcl</a> and <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/HW/examples/GHRD/mig.prj">mig.prj</a>.</p>
 <pre data-lang="tcl"><code>cd {C:/work/ztachip/HW/examples/GHRD}
 set argv {}
 source create_project.tcl</code></pre>
 <div class="check">
-<p><strong>Look for <code>ztachip.xpr</code> in <code>HW/examples/GHRD</code>.</strong> Open that file to resume work later. You only need to run the script once.</p>
+<p><strong>Look for <code>ztachip.xpr</code> in <code>HW/examples/GHRD</code>.</strong> Open that file to resume work later. Run the script only once per project.</p>
 </div>
-</section>
-<section class="sec"><h2 id="3-build-the-image">3. Build the image</h2>
+<h2 id="3-build-the-image">3. Build the image</h2>
 <a id="build-the-image"></a>
 <a id="fpga-image"></a>
-<p>Open <code>ztachip.xpr</code> if the project is closed. In <strong>Project Settings → Bitstream</strong>, enable <strong>-bin</strong> so Vivado creates the file you’ll write to flash.</p>
+<p><strong>Before synthesis, enable the binary flash image.</strong> With <code>ztachip.xpr</code> open, go to <strong>Flow Navigator</strong>. Under <strong>Project Manager</strong>, click <strong>Settings</strong>. Select <strong>Project Settings → Bitstream</strong>.</p>
+<p>Under <strong>Write Bitstream</strong>, check <code>-bin_file</code> as shown below and click <strong>OK</strong>. Vivado will generate <code>main.bin</code> alongside <code>main.bit</code>. Use <code>main.bin</code> to program the Arty’s flash.</p>
+<div class="photo instruction">
+<img src="media/Documentation_images_arty_vivado-bin-file.png" width="652" data-focus="80 67" alt="Vivado Settings with Project Settings → Bitstream selected and -bin_file checked under Write Bitstream.">
+</div>
 <a id="1-run-synthesis"></a>
-<p><strong>Step 1. Run synthesis.</strong> In <strong>Flow Navigator</strong>, click <strong>Run Synthesis</strong> and confirm the launch.</p>
+<p><strong>Run synthesis.</strong> In <strong>Flow Navigator</strong>, click <strong>Run Synthesis</strong> and confirm the launch.</p>
 <div class="photo instruction">
 <img src="media/Documentation_images_vivado_step1.bmp" width="225" alt="Run Synthesis in the Vivado Flow Navigator.">
 </div>
 <a id="2-run-implementation"></a>
-<p><strong>Step 2. Run implementation.</strong> When synthesis finishes, select <strong>Run Implementation</strong> and click <strong>OK</strong>.</p>
+<p><strong>Run implementation.</strong> When synthesis finishes, select <strong>Run Implementation</strong> and click <strong>OK</strong>.</p>
 <div class="photo instruction">
 <img src="media/Documentation_images_vivado_step2.bmp" width="305" alt="Synthesis Completed dialog with Run Implementation selected.">
 </div>
 <a id="3-generate-the-bitstream"></a>
-<p><strong>Step 3. Generate the bitstream.</strong> After implementation, check that timing constraints are met. Select <strong>Generate Bitstream</strong> and click <strong>OK</strong>.</p>
+<p><strong>Generate the bitstream.</strong> After implementation, check that timing constraints are met. Select <strong>Generate Bitstream</strong> and click <strong>OK</strong>.</p>
 <div class="photo instruction">
 <img src="media/Documentation_images_vivado_step3.bmp" width="336" alt="Implementation Completed dialog with Generate Bitstream selected.">
 </div>
 <a id="4-open-hardware-manager"></a>
-<p><strong>Step 4. Open Hardware Manager.</strong> When Vivado finishes generating the bitstream, select <strong>Open Hardware Manager</strong> and click <strong>OK</strong>.</p>
+<p><strong>Open Hardware Manager.</strong> When Vivado finishes generating the bitstream, select <strong>Open Hardware Manager</strong> and click <strong>OK</strong>.</p>
 <div class="photo instruction">
 <img src="media/Documentation_images_vivado_step4.bmp" width="376" alt="Bitstream Generation Completed dialog with Open Hardware Manager selected.">
 </div>
 <div class="check">
-<p><strong>Find the flash image.</strong> Look for <code>HW/examples/GHRD/ztachip.runs/impl_1/main.bin</code>. If it’s missing, enable <strong>-bin</strong> under <strong>Project Settings → Bitstream</strong> and repeat step 3.</p>
+<p><strong>Find the flash image.</strong> Look for <code>HW/examples/GHRD/ztachip.runs/impl_1/main.bin</code>. If it’s missing, check <code>-bin_file</code> in <strong>Bitstream</strong> settings and run <strong>Generate Bitstream</strong> again.</p>
 </div>
-</section>
-<section class="sec"><h2 id="4-program-the-flash">4. Program the flash</h2>
+<h2 id="4-program-the-flash">4. Program the flash</h2>
 <a id="program-the-flash"></a>
 <div class="note">
 <p><strong>Programming replaces the existing flash image.</strong> Keep the Arty powered and connected until programming and verification finish.</p>
 </div>
 <a id="1-connect-the-arty"></a>
-<p><strong>Step 1. Connect the Arty.</strong> Connect the <strong>PROG/UART</strong> port to your computer with a Micro-USB data cable. Close any active OpenOCD session. If Vivado runs on the Windows host, release the Digilent USB device from the virtual machine.</p>
+<p><strong>Connect the Arty.</strong> Connect the <strong>PROG/UART</strong> port to your computer with a Micro-USB data cable. Close any active OpenOCD session. If Vivado runs on the Windows host, release the Digilent USB device from the virtual machine.</p>
 <p>Click <strong>Open target → Auto Connect</strong>. Look for <code>xc7a100t</code> in the hardware device list.</p>
 <div class="photo instruction">
 <img src="media/Documentation_images_vivado_step5.bmp" width="370" alt="Open target link in Hardware Manager.">
 </div>
 <a id="2-select-the-flash-memory"></a>
-<p><strong>Step 2. Select the flash memory.</strong> Right-click the FPGA and choose <strong>Add Configuration Memory Device</strong>. Select the flash part fitted to your board and click <strong>OK</strong>.</p>
-<p>The screenshot shows one example. Check the part marking on your board against the <a href="https://digilent.com/reference/programmable-logic/arty-a7/reference-manual">Digilent Arty A7 reference manual</a> if you’re unsure which part to select.</p>
+<p><strong>Select the flash memory.</strong> Right-click the FPGA and choose <strong>Add Configuration Memory Device</strong>. Select the flash part fitted to your board and click <strong>OK</strong>.</p>
+<p>Check the chip marking on your board. The Arty comes with different flash parts, including <code>S25FL127S</code> and <code>S25FL128S</code>. The screenshot shows one example.</p>
 <div class="photo instruction">
 <img src="media/Documentation_images_vivado_step5_1.bmp" width="475" alt="Add Configuration Memory Device dialog with an example 128 Mbit flash part highlighted.">
 </div>
 <a id="3-program-and-verify"></a>
-<p><strong>Step 3. Program and verify.</strong> Accept the prompt to program the memory. If the prompt doesn’t appear, right-click the flash device and choose <strong>Program Configuration Memory Device</strong>.</p>
+<p><strong>Program and verify.</strong> Accept the prompt to program the memory. If the prompt doesn’t appear, right-click the flash device and choose <strong>Program Configuration Memory Device</strong>.</p>
 <p>For <strong>Configuration file</strong>, select <code>main.bin</code> from <code>ztachip.runs/impl_1</code>. Enable <strong>Erase</strong>, <strong>Program</strong> and <strong>Verify</strong>, then click <strong>OK</strong>. Wait for Vivado to report success.</p>
 <div class="photo instruction">
 <img src="media/Documentation_images_vivado_step7.bmp" width="546" alt="Program Configuration Memory Device in the flash device context menu.">
 </div>
-</section>
-<section class="sec"><h2 id="5-check-startup">5. Check startup</h2>
+<h2 id="5-check-startup">5. Check startup</h2>
 <a id="check-startup"></a>
 <p>Close the hardware target in Vivado. Power off the Arty, fit the <strong>JP1</strong> mode jumper for <strong>QSPI</strong> boot and power the board back on.</p>
 <div class="check">
 <p><strong>Look for the DONE LED.</strong> It lights when the FPGA loads its design. The VGA monitor can stay blank until you start an application.</p>
-</div>
-<p>Leave USB connected. If you use VirtualBox, attach the Digilent USB device to Ubuntu. In VS Code, click the <img src="media/Documentation_images_arty_chip.png" alt="Z chip"> <a href="GettingStarted.html#3-open-the-ztachip-panel">ZTACHIP icon</a>.</p>
-<p>Run the camera demo with <a href="GettingStarted.html#5-run-bare-metal">Bare metal</a> or <a href="GettingStarted.html#6-run-micropython">MicroPython</a>.</p></section><nav class="pagerbar"><button class="pbtn" id="pgprev" onclick="secStep(-1)"><span class="arrow">&#9664;</span><span class="lbl" id="pgprevlbl">Previous</span></button><span class="pgcount" id="pgcount"></span><button class="pbtn" id="pgnext" onclick="secStep(1)"><span class="lbl" id="pgnextlbl">Next</span><span class="arrow">&#9654;</span></button></nav></div></div>
+</div></div></div>
 <script>
 function navToggle() { document.body.classList.toggle('nav-hidden'); }
 // on a phone the panel starts hidden, so the document is what you see first
@@ -327,90 +447,179 @@ document.addEventListener('click', function (e) {
 
 <script>
 (function () {
-    var secs = [].slice.call(document.querySelectorAll('.main .sec')),
-        up = document.getElementById('secprev'),
-        down = document.getElementById('secnext'),
-        bprev = document.getElementById('pgprev'),
-        bnext = document.getElementById('pgnext'),
-        plabel = document.getElementById('pgprevlbl'),
-        nlabel = document.getElementById('pgnextlbl'),
-        count = document.getElementById('pgcount'),
-        page = {},                       // heading id -> page holding it
-        cur = 0;
-    if (secs.length < 2) { return; }
-    secs.forEach(function (s, i) {
-        [].slice.call(s.querySelectorAll('[id]')).forEach(function (el) {
-            page[el.id] = i;
-        });
-    });
+    var heads = [].slice.call(document.querySelectorAll(
+                    '.main h2[id], .main h3[id], .main h4[id]')),
+        prev = document.getElementById('secprev'),
+        next = document.getElementById('secnext'),
+        OFF = 12,      // gap left above a heading once it has been jumped to
+        CUR = 40;      // a heading this near the top counts as the one being read
+    if (!heads.length || !prev || !next) { return; }
 
-    function heading(s) {
-        return s.querySelector('h2, h3') || s.querySelector('h1, h4');
+    function top(el) {
+        return el.getBoundingClientRect().top + window.pageYOffset;
     }
-    function label(s) {
-        var h = heading(s);
-        return h ? h.textContent.replace(/\s+/g, ' ').trim() : '';
+    // index of the section being read, or -1 while above the first heading
+    function here() {
+        // With the sidebar hidden the toolbar sits above the reading column.
+        OFF = document.body.classList.contains('nav-hidden') ? 56 : 12;
+        CUR = OFF + 28;
+        var y = window.pageYOffset + CUR, at = -1;
+        for (var i = 0; i < heads.length; i++) {
+            if (top(heads[i]) <= y) { at = i; }
+        }
+        return at;
     }
-    function show(i, hash) {
-        if (i < 0 || i >= secs.length) { return; }
-        secs[cur].classList.remove('on');
-        cur = i;
-        secs[cur].classList.add('on');
-        window.scrollTo(0, 0);
-        if (hash !== false) { stamp(heading(secs[cur])); }
+    function label(el) {
+        return el.textContent.replace(/\s+/g, ' ').trim();
+    }
+    function go(y, hash) {
+        window.scrollTo(0, y);
+        if (hash) {
+            try { history.replaceState(null, '', hash); } catch (e) { /* file:// */ }
+        }
         mark();
     }
-    function stamp(el) {
-        if (el && el.id) {
-            try { history.replaceState(null, '', '#' + el.id); } catch (e) { }
+    function step(dir) {
+        var i = here(), j;
+        if (i < 0) {                       // above the first heading
+            if (dir > 0) { go(top(heads[0]) - OFF, '#' + heads[0].id); }
+            return;
         }
+        // part-way down a section, Previous returns to that section's heading
+        if (dir < 0 && window.pageYOffset + OFF - top(heads[i]) > CUR - OFF) {
+            go(top(heads[i]) - OFF, '#' + heads[i].id);
+            return;
+        }
+        j = i + dir;
+        if (j < 0) { go(0, ''); return; }   // back past the first: page top
+        if (j >= heads.length) { return; }
+        go(top(heads[j]) - OFF, '#' + heads[j].id);
     }
-    // label the pager with its destinations, and dim it at either end
+    // dim an arrow when there is nowhere to go, and name the target section
     function mark() {
-        var back = cur > 0, on = cur < secs.length - 1;
-        [up, bprev].forEach(function (b) { b.classList.toggle('off', !back); });
-        [down, bnext].forEach(function (b) { b.classList.toggle('off', !on); });
-        up.title = back ? 'Previous: ' + label(secs[cur - 1]) : 'Previous section';
-        down.title = on ? 'Next: ' + label(secs[cur + 1]) : 'Next section';
-        plabel.textContent = back ? label(secs[cur - 1]) : 'Previous';
-        nlabel.textContent = on ? label(secs[cur + 1]) : 'Next';
-        count.textContent = (cur + 1) + ' of ' + secs.length;
-        var was = document.querySelectorAll('.side a.here');
-        for (var k = 0; k < was.length; k++) { was[k].classList.remove('here'); }
-        var h = heading(secs[cur]),
-            link = h && document.querySelector('.side a[href="#' + h.id + '"]');
-        if (link) {
-            link.classList.add('here');
-            if (link.scrollIntoView) { link.scrollIntoView({block: 'nearest'}); }
-        }
+        var i = here();
+        prev.classList.toggle('off', window.pageYOffset < 8);
+        next.classList.toggle('off', i >= heads.length - 1);
+        prev.title = i > 0 ? 'Previous section: ' + label(heads[i - 1])
+                           : 'Back to the top';
+        next.title = i < heads.length - 1
+                     ? 'Next section: ' + label(heads[i + 1]) : 'Next section';
     }
-    window.secStep = function (d) { show(cur + d); };
-
-    // a link to a heading opens the page holding it, then scrolls to it
-    document.addEventListener('click', function (e) {
-        var a = e.target.closest && e.target.closest('a[href^="#"]');
-        if (!a) { return; }
-        var id = a.getAttribute('href').slice(1), i = page[id];
-        if (i === undefined) { return; }
-        e.preventDefault();
-        if (i !== cur) { show(i, false); }
-        var el = document.getElementById(id);
-        if (el && el !== heading(secs[i])) { el.scrollIntoView(); }
-        stamp(el);
+    window.secStep = step;
+    var pending = false;
+    window.addEventListener('scroll', function () {
+        if (pending) { return; }
+        pending = true;
+        window.requestAnimationFrame(function () { pending = false; mark(); });
     });
-    // arriving with #section in the address bar opens that page
-    function fromHash() {
-        var id = decodeURIComponent(location.hash.slice(1)), i = page[id];
-        if (i === undefined) { mark(); return; }
-        show(i, false);
-        var el = document.getElementById(id);
-        if (el && el !== heading(secs[i])) { el.scrollIntoView(); }
-    }
-    window.addEventListener('hashchange', fromHash);
-    fromHash();
+    mark();
 })();
 </script>
-<script>// The site's shared toolbar and pager handle all navigation.
+<script>// Retain the standard toolbar, contents links, section arrows and footer.
+// The few optional steps use a second copy of the normal forward button.
+(() => {
+    const bar = document.querySelector('.pagerbar');
+    if (!bar) return;
+    const back = document.getElementById('pgprev');
+    const next = document.getElementById('pgnext');
+    const count = document.getElementById('pgcount');
+    const alternate = next.cloneNode(true);
+    alternate.id = 'pgalt';
+    alternate.querySelector('.lbl').removeAttribute('id');
+    bar.append(alternate);
+    history.scrollRestoration = 'manual';
+    back.onclick = () => {
+        if (history.state?.guide) return history.back();
+        // From a bookmark, step back without creating a new forward visit.
+        const prior = document.querySelector('.sec.on').previousElementSibling;
+        const heading = prior?.querySelector('h2, h3, h4');
+        if (heading) location.replace('#' + heading.id);
+    };
+
+    const side = document.querySelector('.side');
+    for (const list of side.querySelectorAll('ul ul')) {
+        const item = list.previousElementSibling;
+        const link = item?.querySelector('a');
+        if (!link) continue;
+        item.append(list);
+        const toggle = document.createElement('button');
+        toggle.className = 'fold';
+        list.id = 'items-' + link.hash.slice(1);
+        toggle.setAttribute('aria-controls', list.id);
+        const expand = open => {
+            list.hidden = !open;
+            toggle.setAttribute('aria-expanded', String(open));
+            toggle.setAttribute('aria-label', (open ? 'Collapse ' : 'Expand ') + link.textContent);
+        };
+        toggle.onclick = () => expand(list.hidden);
+        item.prepend(toggle);
+        expand(false);
+    }
+    // Short button labels for small screens. The full titles stay in Contents.
+    const destinations = {
+        '4-open-the-ztachip-panel': 'Open ZTACHIP',
+        '5-tutorials': 'Tutorials',
+        '51-bare-metal-camera-demo': 'Bare metal camera',
+        '52-micropython-camera-demo': 'MicroPython camera',
+        '53-bare-metal-visual-chatbot': 'Visual chatbot',
+        '532-start-the-tftp-server': 'TFTP setup',
+        '533-use-the-chatbot': 'Run the chatbot',
+        '54-visual-chatbot-integrated-with-micropython': 'MicroPython chat',
+        '55-simulate-ztachip-on-pc': 'PC Sim',
+        '56-debug-kernel-functions-with-the-hw-simulator': 'HW simulator',
+        '561-build-and-set-a-breakpoint': 'Set a breakpoint',
+        '562-read-zta-activity': 'ZTA Activity',
+        '563-inspect-pcore-scratch-and-ddr': 'Inspect memory',
+        '564-verify-all-results': 'Verify results',
+        '6-from-idea-to-product': 'From idea to product'
+    };
+    function refresh() {
+        const current = document.querySelector('.sec.on');
+        const target = document.getElementById(location.hash.slice(1));
+        const methods = current.querySelectorAll('.method');
+        if (methods.length) {
+            const selected = target?.closest('.method') || methods[0];
+            for (const method of methods) method.hidden = method !== selected;
+            if (selected.contains(target)) window.scrollTo(0, 0);
+        }
+        const options = current.querySelectorAll('.alternatives a');
+        back.querySelector('.lbl').textContent = 'Back';
+        if (history.state?.guide) back.classList.remove('off');
+        back.disabled = back.classList.contains('off');
+        const heading = current.nextElementSibling?.querySelector('h2, h3, h4');
+        next.hidden = !heading;
+        if (heading) {
+            const destination = destinations[heading.id] || heading.textContent;
+            next.querySelector('.lbl').textContent = options[0]?.textContent || 'Next · ' + destination;
+        }
+        alternate.hidden = options.length < 2;
+        if (!alternate.hidden) {
+            alternate.querySelector('.lbl').textContent = options[1].textContent;
+            alternate.onclick = () => options[1].click();
+        }
+        side.querySelector('[aria-current]')?.removeAttribute('aria-current');
+        const active = side.querySelector('a.here');
+        if (!active) return;
+        active.setAttribute('aria-current', 'page');
+        for (let item = active.parentElement.parentElement; item && item !== side; item = item.parentElement) {
+            const fold = item.querySelector(':scope > .fold[aria-expanded="false"]');
+            if (fold) fold.click();
+        }
+        const y = active.getBoundingClientRect().top;
+        if (side.clientHeight && (y < 55 || y > side.clientHeight - 30)) {
+            side.scrollTop += y - side.clientHeight / 2;
+        }
+    }
+    // A contents link may select a different method on this very page.
+    document.addEventListener('click', event => {
+        if (event.target.closest('a[href^="#"]')) refresh();
+    });
+    // The shared pager updates this count on direct links, arrows and Back.
+    new MutationObserver(refresh).observe(count, {childList:true});
+    refresh();
+})();
+
+
 (() => {
     document.querySelectorAll('pre[data-lang]').forEach(pre => {
         const snippet = document.createElement('div');
@@ -477,12 +686,6 @@ document.addEventListener('click', function (e) {
             };
         });
     }
-    let folded;
-    window.addEventListener('beforeprint', () => {
-        folded = document.querySelectorAll('.main details:not([open])');
-        folded.forEach(section => { section.open = true; });
-    });
-    window.addEventListener('afterprint', () => folded?.forEach(section => { section.open = false; }));
 })();
 </script>
 </body>
