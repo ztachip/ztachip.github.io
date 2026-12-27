@@ -880,6 +880,7 @@ sudo dnsmasq --keep-in-foreground --conf-file=/dev/null --port=0 \
 <p><strong>PC Sim</strong> runs the C/C++ reference versions of the kernels on your computer. The <strong>HW simulator</strong> runs the FPGA-accelerated versions so you can compare their results with the reference.</p>
 <div class="check">
 <p><strong>AI agents can implement and validate kernels autonomously in the cloud without an FPGA board.</strong></p>
+<p>AI agents use the command-line interface (CLI) to build and test C/C++ reference kernels in <strong>PC Sim</strong> without opening VS Code. The <a target="_blank" rel="noopener noreferrer" href="https://ztachip.github.io/AI-Agents.html#22-pc-sim-and-headless-tests">Command-line guide for AI agents</a> shows how to run tests without a display and debug with GDB.</p>
 </div>
 <h5 id="how-the-pc-sim-hal-works">How the PC Sim HAL works</h5>
 <p>The <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/hal/hal.h#L56-L69">hardware abstraction layer (HAL)</a> lets the demo use the same device calls on the PC and the Arty. <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/hal/pc/hal.c#L16-L30">SW/hal/pc/hal.c</a> starts the simulator. <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/sim_pc/base/sim_pc.c">SW/sim_pc/base/sim_pc.c</a> implements the simulated devices.</p>
@@ -923,7 +924,8 @@ sudo dnsmasq --keep-in-foreground --conf-file=/dev/null --port=0 \
 <p>Follow one sum, <code>6144 + 1000 = 7144</code>, from a processing core (PCORE) to external memory (DDR). Then <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/simple/test/test.cpp#L44-L48">check all 20,480 sums</a> against the <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/simple/reference/vector_add_ref.h#L7-L10">C++ reference</a>.</p>
 <p>For more on kernel functions and how they work together in a graph, see the <a target="_blank" rel="noopener noreferrer" href="https://ztachip.github.io/visionai_programmer_guide.html#21-graph-structure">VisionAI Stack Programmer’s Guide</a>.</p>
 <div class="check">
-<p><strong>AI agents can develop and validate kernels autonomously in the cloud without an FPGA board.</strong> After testing the C/C++ reference kernels in <strong>PC Sim</strong>, an agent can accelerate one kernel at a time. From the command line, it can run each accelerated kernel in the <strong>HW simulator</strong>, compare outputs for the same inputs and fix mismatches.</p>
+<p><strong>AI agents can develop and validate kernels autonomously in the cloud without an FPGA board.</strong> After testing the C/C++ reference kernels in <strong>PC Sim</strong>, an agent can accelerate one kernel at a time. It can run each accelerated kernel in the <strong>HW simulator</strong>, compare outputs for the same inputs and fix mismatches.</p>
+<p>AI agents use the command-line interface (CLI) without opening VS Code. The <a target="_blank" rel="noopener noreferrer" href="https://ztachip.github.io/AI-Agents.html">Command-line guide for AI agents</a> shows how to build with Make and debug with GDB.</p>
 </div>
 </section>
 <section class="sec"><h4 id="561-build-and-set-a-breakpoint">Tutorial 6 - Build and set a breakpoint</h4>
