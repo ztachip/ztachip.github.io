@@ -168,14 +168,6 @@ dialog div { overflow:auto; max-height:calc(100dvh - 85px); }
 dialog img { display:block; max-width: max(100%, 980px); height:auto; cursor:zoom-out; }
 html:has(dialog[open]) { overflow:hidden; }
 
-.snippet { margin:14px 0; }
-.snippet pre { white-space:pre-wrap; overflow-wrap:anywhere; margin:0; border-radius:0 0 6px 6px; }
-.snippet > div { display:flex; align-items:center; justify-content:space-between;
-    font-size:14px; font-weight:bold; padding:5px 10px 5px 12px;
-    background:#f6f8fa; border:1px solid #d0d7de; border-bottom:0; border-radius:6px 6px 0 0; }
-.snippet button { font:inherit; font-weight:normal; border:1px solid #bcc5cf; border-radius:5px;
-    color:#0a4a8f; background:white; padding:3px 12px; cursor:pointer; }
-.snippet button:hover { background:#eaf2fb; }
 .downloads { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:20px 0; }
 .downloads a { display:block; border:1px solid #d0d7de; background:#f6f8fa; padding:13px 16px;
     text-decoration:none; border-radius:6px; }
@@ -334,6 +326,14 @@ html:has(dialog[open]) { overflow:hidden; }
 @container (max-width:480px) {
     .product-step .examples { flex-direction:column; }
 }
+.snippet { margin:14px 0; }
+.snippet pre { white-space:pre-wrap; overflow-wrap:anywhere; margin:0; border-radius:0 0 6px 6px; }
+.snippet > div { display:flex; align-items:center; justify-content:space-between;
+    font-size:14px; font-weight:bold; padding:5px 10px 5px 12px;
+    background:#f6f8fa; border:1px solid #d0d7de; border-bottom:0; border-radius:6px 6px 0 0; }
+.snippet button { font:inherit; font-weight:normal; border:1px solid #bcc5cf; border-radius:5px;
+    color:#0a4a8f; background:white; padding:3px 12px; cursor:pointer; }
+.snippet button:hover { background:#eaf2fb; }
 </style>
 </head>
 <body>
@@ -621,35 +621,6 @@ document.addEventListener('click', function (e) {
 
 
 (() => {
-    document.querySelectorAll('pre[data-lang]').forEach(pre => {
-        const snippet = document.createElement('div');
-        const bar = document.createElement('div');
-        const copy = document.createElement('button');
-        snippet.className = 'snippet';
-        bar.textContent = pre.dataset.lang === 'tcl' ? 'Vivado Tcl Console' : 'Ubuntu Terminal';
-        copy.textContent = 'Copy';
-        copy.setAttribute('aria-live', 'polite');
-        let reset;
-        copy.onclick = async () => {
-            const code = pre.querySelector('code');
-            try {
-                await navigator.clipboard.writeText(code.textContent);
-                copy.textContent = 'Copied';
-            } catch {
-                const range = document.createRange();
-                range.selectNodeContents(code);
-                getSelection().removeAllRanges();
-                getSelection().addRange(range);
-                copy.textContent = 'Press Ctrl+C';
-            }
-            clearTimeout(reset);
-            reset = setTimeout(() => { copy.textContent = 'Copy'; }, 2400);
-        };
-        pre.before(snippet);
-        bar.append(copy);
-        snippet.append(bar, pre);
-    });
-
     // Keep diagrams readable at their native resolution without loading other assets.
     if (typeof HTMLDialogElement !== 'undefined') {
         const viewer = document.createElement('dialog');
@@ -686,6 +657,39 @@ document.addEventListener('click', function (e) {
             };
         });
     }
+})();
+</script><script>// Label a snippet with the environment that accepts its contents.
+(() => {
+    const labels = { tcl: 'Vivado Tcl Console', gdb: 'GDB', python: 'MicroPython', json: 'JSON output' };
+    if (document.querySelector('.agent-links')) labels.bash = 'Bash';
+    document.querySelectorAll('pre[data-lang]').forEach(pre => {
+        const snippet = document.createElement('div');
+        const bar = document.createElement('div');
+        const copy = document.createElement('button');
+        snippet.className = 'snippet';
+        bar.textContent = labels[pre.dataset.lang] || 'Ubuntu Terminal';
+        copy.textContent = 'Copy';
+        copy.setAttribute('aria-live', 'polite');
+        let reset;
+        copy.onclick = async () => {
+            const code = pre.querySelector('code');
+            try {
+                await navigator.clipboard.writeText(code.textContent);
+                copy.textContent = 'Copied';
+            } catch {
+                const range = document.createRange();
+                range.selectNodeContents(code);
+                getSelection().removeAllRanges();
+                getSelection().addRange(range);
+                copy.textContent = 'Press Ctrl+C';
+            }
+            clearTimeout(reset);
+            reset = setTimeout(() => { copy.textContent = 'Copy'; }, 2400);
+        };
+        pre.before(snippet);
+        bar.append(copy);
+        snippet.append(bar, pre);
+    });
 })();
 </script>
 </body>

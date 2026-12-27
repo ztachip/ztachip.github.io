@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZTACHIP command-line guide for AI agents</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%2222%22%20y%3D%222%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%2242%22%20y%3D%222%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%222%22%20y%3D%2222%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%232fd3c0%22/%3E%3Crect%20x%3D%2242%22%20y%3D%2222%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%222%22%20y%3D%2242%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2242%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%2242%22%20y%3D%2242%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3C/svg%3E">
+<style>
+:root { color-scheme: light; }
+body { margin:0; background:#ffffff; color:#24292f;
+       font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+       font-size:17px; line-height:1.65; }
+h1,h2,h3,h4,h5,h6 { line-height:1.3; margin:26px 0 10px 0; }
+h1 { font-size:30px; } h2 { font-size:25px; border-bottom:1px solid #d8dce0;
+     padding-bottom:6px; } h3 { font-size:20px; } h4 { font-size:18px; }
+h5,h6 { font-size:17px; }
+a { color:#0a58ca; }
+img { max-width:100%; }
+p { margin:10px 0; }
+ul { margin:8px 0 8px 0; padding-left:26px; }
+li { margin:3px 0; }
+hr { border:0; border-top:1px solid #d8dce0; margin:24px 0; }
+
+pre { background:#e4e6e8; padding:12px 14px; border:1px solid #d8dce0;
+      border-radius:6px; overflow-x:auto; }
+pre code { background:transparent; color:#1f2328; padding:0;
+           font-size:14px; line-height:1.55; }
+code { background:#e4e6e8; color:#1f2328; padding:1px 4px; border-radius:4px;
+       font-family:'Cascadia Code',Consolas,'Liberation Mono',monospace;
+       font-size:14px; }
+
+
+table { border-collapse:collapse; margin:8px 0 16px 0; }
+th, td { border:1px solid #c9ced4; padding:6px 10px; vertical-align:top; }
+th { background:#eef1f4; text-align:left; }
+
+details > summary { cursor:pointer; }
+
+.layout { display:flex; align-items:flex-start; gap:0; }
+.side { flex:0 0 auto; width:290px; min-width:150px; max-width:70%;
+        resize:horizontal; overflow:auto; height:100vh; box-sizing:border-box;
+        position:sticky; top:0; background:#000000; color:#e8eaed;
+        padding:56px 16px 26px 16px; font-size:14px; line-height:1.7; }
+.side a { color:#e8eaed; text-decoration:none; }
+.side a:hover { text-decoration:underline; }
+.side ul { list-style:none; margin:4px 0 4px 4px; padding-left:12px; }
+.side .plate { background:#d6e8ff; color:#0b2545; padding:9px 10px;
+        border-radius:6px; text-align:center; font-weight:bold;
+        margin:0 0 14px 0; line-height:1.35; }
+.main { flex:1 1 auto; min-width:0; padding:0 30px; max-width:940px; }
+.page { padding:0 40px; max-width:960px; margin:0 auto; }
+
+/* landing page */
+.hero { text-align:center; padding:38px 24px 30px 24px; margin:0 0 6px 0;
+        background:#0b2545; color:#ffffff; border-radius:12px; }
+.hero .mark { width:66px; height:66px; display:block; margin:0 auto 16px auto; }
+.hero h1 { margin:0 0 12px 0; font-size:36px; color:#ffffff;
+        border:0; letter-spacing:-0.5px; }
+.hero p { margin:0 auto; max-width:640px; font-size:17px; color:#c8d6e8;
+        line-height:1.55; }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+        gap:16px; margin:26px 0 40px 0; }
+.card { display:block; text-decoration:none; background:#f6f8fa;
+        border:1px solid #d0d7de; border-radius:10px; padding:18px 20px;
+        transition:border-color .15s, box-shadow .15s, transform .15s; }
+.card:hover { border-color:#0a6abf; box-shadow:0 4px 14px rgba(10,37,69,.10);
+        transform:translateY(-2px); }
+/* the starting point, picked out from the reference guides */
+.card.start { background:#e8f7ec; border-color:#9fd3ae; }
+.card.start:hover { border-color:#2f8f4e; box-shadow:0 4px 14px rgba(47,143,78,.18); }
+.card .t { display:block; color:#0a4a8f; font-weight:700; font-size:17px;
+        margin-bottom:7px; }
+.card .d { display:block; color:#41484f; font-size:14px; line-height:1.55; }
+
+/* toolbar: show / hide the navigation panel, and return home */
+.navbar { position:fixed; top:10px; left:10px; z-index:40;
+        display:flex; align-items:flex-start; gap:8px; }
+.navbtn { display:inline-flex; align-items:center; justify-content:center;
+        width:36px; height:31px; padding:0; cursor:pointer;
+        background:#1f2937; color:#e8eaed; border:1px solid #3a4553;
+        border-radius:6px;
+        box-shadow:0 2px 0 #080d13, inset 0 1px 0 rgba(255,255,255,.10); }
+.navbtn:hover { background:#2b3a4d; }
+.navbtn .ico { width:17px; height:17px; fill:currentColor; display:block; }
+/* the contents button sits pressed in while the panel is open */
+body:not(.nav-hidden) .navtoggle { background:#0c131b; border-color:#26313f;
+        box-shadow:inset 0 2px 5px rgba(0,0,0,.7); transform:translateY(2px); }
+body.nav-hidden .side { display:none; }
+/* step to the previous or next section; dimmed at the ends of the document */
+.navbar .gap { width:10px; }
+.navbtn.off { opacity:.38; cursor:default; box-shadow:none; }
+.navbtn.off:hover { background:#1f2937; }
+
+/* one section at a time, with a pager below it */
+.sec { display:none; }
+.sec.on { display:block; }
+.pagerbar { display:flex; align-items:center; justify-content:space-between;
+        gap:12px; margin:38px 0 44px 0; padding-top:16px;
+        border-top:1px solid #d8dee4; }
+.pbtn { display:inline-flex; align-items:center; gap:8px; max-width:42%;
+        padding:9px 14px; cursor:pointer; font-family:inherit; font-size:14px;
+        color:#0a4a8f; background:#f6f8fa; border:1px solid #d0d7de;
+        border-radius:7px; text-align:left; }
+.pbtn:hover { background:#eaf2fb; border-color:#0a6abf; }
+.pbtn.off { opacity:.4; cursor:default; }
+.pbtn.off:hover { background:#f6f8fa; border-color:#d0d7de; }
+.pbtn .lbl { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.pbtn .arrow { flex:0 0 auto; color:#57606a; }
+.pgcount { flex:0 0 auto; color:#57606a; font-size:13px; white-space:nowrap; }
+/* the section being read, marked in the contents panel */
+.side a.here { color:#7fc4ff; font-weight:bold; }
+
+/* phones: the panel covers the screen, and closes once a section is chosen */
+@media (max-width:820px) {
+  .layout { display:block; }
+  .side { position:fixed; inset:0; width:100% !important; max-width:none;
+          height:100vh; resize:none; padding:60px 20px 30px 20px;
+          font-size:16px; z-index:30; }
+  .main { padding:52px 18px 0 18px; max-width:none; }
+  .page { padding:52px 18px 0 18px; }
+  /* the arrows would act on the document behind the contents overlay */
+  body:not(.nav-hidden) .navbar .gap,
+  body:not(.nav-hidden) #secprev,
+  body:not(.nav-hidden) #secnext { display:none; }
+  .pgcount { display:none; }
+  .pbtn { max-width:48%; }
+}
+
+.main { max-width:900px; padding-bottom:64px; overflow-wrap:anywhere; }
+.main h1, .main h2, .main h3 { color:#0b2545; }
+.main h1 { font-size:clamp(31px,4vw,44px); letter-spacing:-.03em; }
+.main h2 { margin-top:42px; padding-top:16px; border-top:3px solid #138577;
+    border-bottom:0; }
+.main h3 { margin-top:32px; }
+.main h1 + p { font-size:19px; }
+.agent-links { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0; }
+.agent-links a { background:#edf4fa; color:#0b4778; font-weight:600; font-size:15px;
+    border:1px solid #c5daea; border-radius:6px; padding:6px 11px; text-decoration:none; }
+.agent-links a:hover, .agent-links a:focus-visible { background:#dcecf9; text-decoration:underline; }
+.agent-start { padding:10px 20px; background:#eff9f7; border-radius:6px;
+    border-left:4px solid #138577; margin:20px 0; }
+.agent-start p:first-child { color:#075a52; font-size:19px; }
+.main .snippet pre { white-space:pre; }
+.main .snippet > div { background:#203d58; color:white; border:0; }
+.main .snippet button { min-width:76px; }
+.main pre { background:#102942; border:0; padding:16px; line-height:1.4; }
+.main pre code { color:#ecf7fb; }
+.main table { font-size:16px; width:100%; }
+.main th { background:#ecf3f8; color:#0b2545; }
+.main td { padding:9px 12px; }
+.main tr:nth-child(odd) td { background:#f8fafc; }
+.side { background:#0b2545; }
+.side .plate { background:#2fd3c0; }
+.side > ul { padding:0; margin-left:0; }
+.side > ul > li { margin-top:12px; font-weight:bold; }
+.side ul ul a { color:#d5e4f1; }
+.side ul ul ul { display:none; }
+.side a:focus-visible, .side a:hover { color:#62e8d6; }
+body.nav-hidden .navbar { inset:0 0 auto; padding:10px; background:#fff;
+    border-bottom:1px solid #d8dce0; }
+body.nav-hidden .main { padding-top:52px; margin:0 auto; }
+body.nav-hidden .main [id] { scroll-margin-top:54px; }
+@media(max-width:640px) {
+    .main { font-size:16px; padding-inline:14px; }
+    .main h1 { font-size:clamp(23px,7.3vw,31px); }
+    .main h2 { font-size:22px; }
+    .main h1 + p { font-size:17px; }
+    .agent-links a { font-size:14px; padding:5px 8px; }
+    .agent-start { padding:6px 12px; }
+    .main table { font-size:14px; }
+    .main th, .main td { padding:6px; }
+    .main td:first-child:has(code) { width:36%; }
+    .main code { font-size:13px; }
+    .main pre { padding:12px; }
+    .main .snippet pre { white-space:pre-wrap; }
+}
+@media print {
+    .navbar, .side, .agent-links, .snippet button { display:none; }
+    .main { padding:0; max-width:none; }
+    .main .snippet > div { background:white; color:black; }
+    .main .snippet pre { white-space:pre-wrap; }
+    .main pre { white-space:pre-wrap; background:white; }
+    .main pre code { color:black; }
+    h1,h2,h3,h4 { break-after:avoid; }
+    tr,pre,img { break-inside:avoid; }
+}
+.snippet { margin:14px 0; }
+.snippet pre { white-space:pre-wrap; overflow-wrap:anywhere; margin:0; border-radius:0 0 6px 6px; }
+.snippet > div { display:flex; align-items:center; justify-content:space-between;
+    font-size:14px; font-weight:bold; padding:5px 10px 5px 12px;
+    background:#f6f8fa; border:1px solid #d0d7de; border-bottom:0; border-radius:6px 6px 0 0; }
+.snippet button { font:inherit; font-weight:normal; border:1px solid #bcc5cf; border-radius:5px;
+    color:#0a4a8f; background:white; padding:3px 12px; cursor:pointer; }
+.snippet button:hover { background:#eaf2fb; }
+</style>
+</head>
+<body>
+<div class="layout"><div class="side">
+<div class="plate">ZTACHIP command-line guide for AI agents</div>
+<b>Contents</b>
+<ul>
+<li><a href="#1-prepare-a-cloud-worker">1. Prepare a cloud worker</a></li>
+<ul>
+<li><a href="#11-choose-the-verification-level">1.1 Choose the verification level</a></li>
+<li><a href="#12-provision-once">1.2 Provision once</a></li>
+<li><a href="#13-check-each-job">1.3 Check each job</a></li>
+</ul>
+<li><a href="#2-build-run-and-debug">2. Build, run and debug</a></li>
+<ul>
+<li><a href="#21-select-the-entry-point">2.1 Select the entry point</a></li>
+<li><a href="#22-pc-sim-and-headless-tests">2.2 PC Sim and headless tests</a></li>
+<li><a href="#23-micropython">2.3 MicroPython</a></li>
+<li><a href="#24-standalone-kernel-tests">2.4 Standalone kernel tests</a></li>
+<li><a href="#25-fpga-firmware-and-board-access">2.5 FPGA firmware and board access</a></li>
+</ul>
+<li><a href="#3-modify-the-project">3. Modify the project</a></li>
+<ul>
+<li><a href="#31-change-the-application">3.1 Change the application</a></li>
+<li><a href="#32-connect-a-graph-node">3.2 Connect a graph node</a></li>
+<li><a href="#33-register-a-standalone-test">3.3 Register a standalone test</a></li>
+<li><a href="#34-edit-the-correct-source">3.4 Edit the correct source</a></li>
+</ul>
+<li><a href="#4-add-a-kernel-from-scratch">4. Add a kernel from scratch</a></li>
+<ul>
+<li><a href="#41-build-a-cpu-reference">4.1 Build a CPU reference</a></li>
+<li><a href="#42-define-the-interface-and-the-pcore-operation">4.2 Define the interface and the PCORE operation</a></li>
+<li><a href="#43-schedule-one-tile-per-hart">4.3 Schedule one tile per HART</a></li>
+<li><a href="#44-check-every-output">4.4 Check every output</a></li>
+<li><a href="#45-prove-the-test-catches-a-defect">4.5 Prove the test catches a defect</a></li>
+</ul>
+<li><a href="#5-debug-a-running-program">5. Debug a running program</a></li>
+<ul>
+<li><a href="#51-open-the-right-session">5.1 Open the right session</a></li>
+<li><a href="#52-inspect-one-verified-sum">5.2 Inspect one verified sum</a></li>
+<li><a href="#53-stop-at-a-dispatch-and-at-completion">5.3 Stop at a dispatch and at completion</a></li>
+<li><a href="#54-standard-gdb-commands-for-agents">5.4 Standard GDB commands for agents</a></li>
+<li><a href="#55-what-the-launcher-adds">5.5 What the launcher adds</a></li>
+<li><a href="#56-check-symbols-without-launching-a-target">5.6 Check symbols without launching a target</a></li>
+</ul>
+<li><a href="#6-ztachip-gdb-reference">6. ZTACHIP GDB reference</a></li>
+<ul>
+<li><a href="#61-help-status-and-source-mapping">6.1 Help, status and source mapping</a></li>
+<li><a href="#62-select-and-inspect-pcore-symbols">6.2 Select and inspect PCORE symbols</a></li>
+<li><a href="#63-raw-memory-and-register-commands">6.3 Raw memory and register commands</a></li>
+<li><a href="#64-scratch-structures-and-ddr-variables">6.4 Scratch structures and DDR variables</a></li>
+</ul>
+<li><a href="#7-read-the-trace-and-measure-a-kernel">7. Read the trace and measure a kernel</a></li>
+<ul>
+<li><a href="#71-capture-and-inspect-events">7.1 Capture and inspect events</a></li>
+<li><a href="#72-choose-a-profiling-report">7.2 Choose a profiling report</a></li>
+<li><a href="#73-distinguish-waiting-from-data-movement">7.3 Distinguish waiting from data movement</a></li>
+<li><a href="#74-verify-a-performance-hypothesis">7.4 Verify a performance hypothesis</a></li>
+</ul>
+<li><a href="#8-automate-gdb-and-collect-json">8. Automate GDB and collect JSON</a></li>
+<ul>
+<li><a href="#81-run-a-test-with-an-exit-condition">8.1 Run a test with an exit condition</a></li>
+<li><a href="#82-capture-a-validated-pending-report">8.2 Capture a validated pending report</a></li>
+<li><a href="#83-interpret-ztapendingv1">8.3 Interpret zta.pending.v1</a></li>
+<li><a href="#84-optional-structured-inspection">8.4 Optional structured inspection</a></li>
+</ul>
+<li><a href="#9-freeze-the-hw-simulator-with-signal-tap">9. Freeze the HW simulator with Signal Tap</a></li>
+<ul>
+<li><a href="#91-gdb-commands-before-a-hold">9.1 GDB commands before a hold</a></li>
+<li><a href="#92-inspect-a-hold-from-another-process">9.2 Inspect a hold from another process</a></li>
+</ul>
+<li><a href="#10-diagnose-failures-and-finish-a-change">10. Diagnose failures and finish a change</a></li>
+<ul>
+<li><a href="#101-diagnose-a-failed-test">10.1 Diagnose a failed test</a></li>
+<li><a href="#102-recover-without-losing-evidence">10.2 Recover without losing evidence</a></li>
+<li><a href="#103-regression-checks-by-change">10.3 Regression checks by change</a></li>
+<li><a href="#104-report-the-result">10.4 Report the result</a></li>
+</ul>
+</ul>
+</div><div class="main"><div class="navbar"><button class="navbtn navtoggle" onclick="navToggle()" title="Show or hide the contents" aria-label="Contents"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="2" rx="1"/><rect x="1" y="5" width="14" height="2" rx="1"/><rect x="1" y="9" width="14" height="2" rx="1"/><rect x="1" y="13" width="14" height="2" rx="1"/></svg></button><a class="navbtn" href="index.html" title="Home" aria-label="Home"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2 0.7 7.6h1.9V14.6h4V10.4h2.8v4.2h4V7.6h1.9z"/></svg></a><span class="gap"></span><button class="navbtn" id="secprev" onclick="secStep(-1)" title="Previous section" aria-label="Previous section"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.4 14.1 9.5 12.7 10.9 8 6.2 3.3 10.9 1.9 9.5z"/></svg></button><button class="navbtn" id="secnext" onclick="secStep(1)" title="Next section" aria-label="Next section"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12.6 1.9 6.5 3.3 5.1 8 9.8 12.7 5.1 14.1 6.5z"/></svg></button></div><h1 id="ztachip-command-line-guide-for-ai-agents">ZTACHIP command-line guide for AI agents</h1>
+<p><strong>This guide is primarily for AI agents developing, testing and debugging ZTACHIP code in the cloud.</strong> From a Linux shell, an agent can implement a kernel, compare its results with a C/C++ reference, diagnose failures and measure performance.</p>
+<p><strong>The ZTACHIP extension for VS Code is built on these command-line tools.</strong> It gives human developers a graphical interface to Make and GDB. ZTA Watch and ZTA Activity use the same symbol readers and trace decoder described here.</p>
+<div class="agent-links">
+<a href="#1-prepare-a-cloud-worker">Set up a worker</a>
+<a href="#2-build-run-and-debug">Build commands</a>
+<a href="#4-add-a-kernel-from-scratch">Add a kernel</a>
+<a href="#6-ztachip-gdb-reference">GDB reference</a>
+<a href="#8-automate-gdb-and-collect-json">Collect JSON</a>
+</div>
+<div class="agent-start">
+<p><strong>First check on a prepared worker</strong></p>
+<p>From the repository root, run one HW simulator test. It finishes automatically and needs no board, display, VS Code or OpenOCD session.</p>
+<pre data-lang="bash"><code>VERIFY_TIMEOUT=600 make verify TEST_KERNEL=simple</code></pre>
+<p>Require exit status 0 and <code>PASS simple, 20480 INT16 sums checked</code>. The first run builds the simulator. The 600-second limit covers the batch GDB process only. Set a separate job deadline for compilation and startup.</p>
+</div>
+<p><strong>For automation</strong>, read <code>Documentation/AI-Agents.md</code> in the checkout or fetch the <a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/ztachip/ztachip/master/Documentation/AI-Agents.md">raw Markdown</a>. Web links follow the main repository. Use the source and ELF from the same build for exact symbols and line numbers. For the human workflow, see <a target="_blank" rel="noopener noreferrer" href="GettingStarted.html">Getting Started</a>.</p>
+<h2 id="1-prepare-a-cloud-worker">1. Prepare a cloud worker</h2>
+<h3 id="11-choose-the-verification-level">1.1 Choose the verification level</h3>
+<table>
+<tr><th>Question</th><th>Environment</th><th>Evidence to keep</th></tr>
+<tr><td>Does the algorithm meet the requirement?</td><td>PC Sim runs the CPU reference kernels with the simulated hardware abstraction layer (HAL).</td><td>Fixed inputs, expected outputs, graph checks and numerical tolerances.</td></tr>
+<tr><td>Does the accelerator compute the same results?</td><td>The HW simulator runs RV32 firmware against the ZTACHIP RTL using Verilator.</td><td>A complete comparison, test exit status, first mismatch if any, and trace data.</td></tr>
+<tr><td>Does the product work on its board?</td><td>The FPGA runs the firmware on the programmed design and physical peripherals.</td><td>Board revision, bitstream, firmware, serial output and lab measurements.</td></tr>
+</table>
+<p>Agree on the data layout, representative examples and acceptance criteria with the person defining the product. Once the reference is accepted, an agent can implement, verify and profile individual kernels autonomously. It should report unresolved behavior and preserve the reference when changing the implementation.</p>
+<h3 id="12-provision-once">1.2 Provision once</h3>
+<p>Use an x86-64 Linux worker. The project targets Ubuntu 22.04 or newer. Allow at least 6 GB for toolchain setup, plus space for packages, the checkout, builds and fixtures. Use a writable native Linux filesystem with executable files, a path without spaces, a writable <code>/tmp</code> and local TCP loopback. The simulator launches a local GDB server. Keep separate checkouts or worktrees for concurrent jobs because generated kernel files are shared within one checkout.</p>
+<p>On a new worker, install Git if necessary and obtain the project. If a job has already checked out a specific commit, keep that checkout.</p>
+<pre data-lang="bash"><code>sudo apt update
+sudo apt install git
+git clone https://github.com/ztachip/ztachip.git
+cd ztachip</code></pre>
+<p><strong>Machine setup requires an administrator.</strong> Run the following once from a regular account on a new machine. The <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/install-toolchain.sh">installer</a> requests approval for missing Ubuntu packages. A successful reinstall replaces the entire <code>/opt/ztachip</code> directory. Keep this step out of routine CI jobs.</p>
+<pre data-lang="bash"><code>sudo ./install-toolchain.sh</code></pre>
+<p>For an unprivileged worker, provision the image in advance with the toolchain and OS dependencies. Use a regular user in containers. The installer checks for the invoking user and rejects a direct root session, including for <code>--check</code>. The tools include the RV32 compiler, GDB with its private Python runtime and a VexRiscv-capable OpenOCD. Make uses the <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/tools/toolchain.mk">managed installation</a> under <code>/opt/ztachip/current</code> by default. If it was installed under a custom prefix, export <code>ZTA_TOOLCHAIN_HOME</code> pointing to the directory containing <code>current</code>. Keep the <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/tools/toolchain/sources">pinned archives</a> available to the image build. The checkout supplies GHDL. The HW simulation build also needs Verilator and a host C++ compiler.</p>
+<p>A PC-only job can use host tools without installing the RISC-V tools. Use CMake 3.21 or newer, a C++17 compiler, SDL2 development files, GNU Make, Python 3 and GDB. Installing <code>libsdl2-dev</code> version 2.0.18 or newer avoids the CMake fallback download. The first MicroPython build has a separate <a href="#23-micropython">source dependency</a>.</p>
+<h3 id="13-check-each-job">1.3 Check each job</h3>
+<p>Use Bash. Unless a block says otherwise, start in the repository root. Run commands as the worker user. Do not include shell prompts or the GDB prompt in scripts. For a PC-only worker, skip the toolchain, RV32 GDB, Verilator and GHDL checks.</p>
+<pre data-lang="bash"><code>git rev-parse HEAD
+git status --short --branch
+./install-toolchain.sh --check
+make -s zta-gdb TARGET=fpga
+make help
+make list-kernels
+verilator --version
+tools/ghdl/ghdl/bin/ghdl --version</code></pre>
+<p>The tool check links RV32 C and C++, runs the Python-enabled GDB with the project commands, and checks OpenOCD driver support without connecting to a device. Look for <code>OpenOCD with VexRiscv and FTDI OK</code> and the active toolchain path. <code>make -s zta-gdb TARGET=fpga</code> prints the validated debugger path. Its target selection does not touch hardware.</p>
+<p>For a routine source update in a clean tracking clone, run <code>git pull --ff-only</code> and repeat the checks. Stop on a diverged branch. In CI, record the exact revision selected by the job instead. Check for stale <code>RISCV_PATH</code>, <code>RISCV_NAME</code>, <code>CROSS</code> or <code>GDB</code> overrides before replacing an installation. See <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/tools/toolchain/README.md">toolchain setup</a> for other installation layouts.</p>
+<h2 id="2-build-run-and-debug">2. Build, run and debug</h2>
+<h3 id="21-select-the-entry-point">2.1 Select the entry point</h3>
+<p><code>TARGET</code> selects the machine. <code>MODE</code> selects the program. A <strong>kernel debug</strong> session uses <code>make debug</code> with <code>TEST_KERNEL</code>, or the shorter <code>make sim</code> on Verilator. There is no <code>kernel-debug</code> target.</p>
+<table>
+<tr><th>Build command</th><th>Entry point and purpose</th></tr>
+<tr><td><code>make build TARGET=pc-sim MODE=bare-metal</code></td><td><a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/src/main.cpp">Application main</a> on the host with CPU references.</td></tr>
+<tr><td><code>make build TARGET=pc-sim MODE=micro-python</code></td><td><a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/micropython/ztachip_port/main.c">MicroPython main</a> on the host.</td></tr>
+<tr><td><code>make build TARGET=fpga MODE=bare-metal</code></td><td>RV32 application with the FPGA HAL and generated kernels.</td></tr>
+<tr><td><code>make build TARGET=fpga MODE=micro-python</code></td><td>RV32 interpreter with the built-in <code>zta</code> module.</td></tr>
+<tr><td><code>make build TARGET=verilator TEST_KERNEL=simple</code></td><td><a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/tests/runner.cpp">Standalone runner</a>, selected firmware and simulated hardware.</td></tr>
+<tr><td><code>make build TARGET=fpga TEST_KERNEL=simple</code></td><td>Same runner and test with the FPGA HAL. Builds firmware only.</td></tr>
+</table>
+<p>The default application is <code>TARGET=pc-sim MODE=bare-metal</code>. Setting <code>TEST_KERNEL</code> selects <code>MODE=standalone-kernel</code> automatically. Use one module name, its uppercase spelling, or <code>all</code>. Discover the actual choices with <code>make list-kernels</code>. Use neither <code>KERNEL</code> nor <code>UNIT_TEST</code>. Standalone tests run on Verilator or FPGA. Full applications run on PC Sim or FPGA.</p>
+<table>
+<tr><th>Make goal or option</th><th>Behavior</th></tr>
+<tr><td><code>config</code></td><td>Validate the selection. Print <code>ENTRY</code>, <code>PROGRAM</code>, and, where relevant, <code>MICROPY_DIR</code> or test flags. No compilation or board access.</td></tr>
+<tr><td><code>build</code></td><td>Build dependencies and the program incrementally.</td></tr>
+<tr><td><code>rebuild</code></td><td>Force recompilation. Applications rebuild release and debug variants unless <code>DEBUG=yes</code> or <code>DEBUG=no</code> selects one. Standalone uses a single optimized variant per target and module.</td></tr>
+<tr><td><code>run</code></td><td>Build and launch. Most demos and standalone runners repeat until interrupted.</td></tr>
+<tr><td><code>debug</code></td><td>Build and start the relevant debugger. The initial stop depends on the launcher and test scripts.</td></tr>
+<tr><td><code>JOBS=2</code></td><td>Limit build parallelism on small workers. Default is 4. Avoid running multiple build goals at once.</td></tr>
+<tr><td><code>DEBUG=yes</code></td><td>PC Sim selects the Debug configuration. RV32 kernels and applications retain <code>-O3 -ggdb</code>. Standalone firmware explicitly uses <code>DEBUG=no</code> and still includes symbols.</td></tr>
+</table>
+<p>Use <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/Makefile">the root Makefile</a> and <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/tools/project.mk">project rules</a>. The <code>debug</code> goal does not automatically set <code>DEBUG=yes</code>. Pass the same options to <code>config</code> and to the goal that builds the binary.</p>
+<pre data-lang="bash"><code>make config TARGET=pc-sim MODE=bare-metal DEBUG=yes
+make config TARGET=verilator MODE=standalone-kernel TEST_KERNEL=simple
+make config TARGET=fpga TEST_KERNEL=all</code></pre>
+<p>On a normal checkout, the default PC program is <code>build/pc-sim/bare-metal-release/sim_pc</code>. An FPGA application produces <code>build/fpga/bare-metal-release/ztachip.elf</code>. The two standalone paths are <code>tools/verilator/build/simple/firmware/simple.elf</code> and <code>tools/verilator/build/fpga/simple/firmware/simple.elf</code>. The directory name alone cannot identify the target. Use <code>PROGRAM</code>, especially when working on shared filesystems.</p>
+<h3 id="22-pc-sim-and-headless-tests">2.2 PC Sim and headless tests</h3>
+<p>Use deterministic host tests first. The <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/sim_pc/base/CMakeLists.txt">host HAL tests</a> exercise memory, jobs and simulated devices, including video with SDL’s dummy driver. These tests terminate and require no desktop.</p>
+<pre data-lang="bash"><code>(
+  set -eu
+  cmake -S SW/sim_pc -B build/hal-check -DZTA_HAL_TESTS=ON
+  cmake --build build/hal-check --target hal_smoke hal_video --parallel 2
+  ctest --test-dir build/hal-check --output-on-failure --no-tests=error
+)</code></pre>
+<p>Expect both <code>hal_headless</code> and <code>hal_pc_video</code> to pass. For an application session choose <strong>one</strong> of the following commands.</p>
+<table>
+<tr><th>Command</th><th>Use</th></tr>
+<tr><td><code>make run TARGET=pc-sim MODE=bare-metal</code></td><td>Open the camera demo on a worker with a display. Focus the SDL window. F1 simulates a button press and F2 swaps the two camera images.</td></tr>
+<tr><td><code>make debug TARGET=pc-sim MODE=bare-metal DEBUG=yes</code></td><td>Start native GDB at <code>main</code>. Use <code>break Graph::Verify</code>, <code>continue</code>, <code>bt</code> and <code>info locals</code>.</td></tr>
+<tr><td><code>make build TARGET=pc-sim MODE=bare-metal DEBUG=yes</code></td><td>Compile without launching the demo. Useful before a custom native GDB script.</td></tr>
+</table>
+<p>The <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/hal/pc/hal.c">PC HAL</a> and <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/sim_pc/base/sim_pc.c">device implementation</a> use BMP frames, an SDL display and synchronous CPU reference kernels. Set <code>ZTA_CAMERA</code> to an absolute BMP path to use a single input, or <code>ZTA_MODELS</code> to the directory of PC model files in the stock demo. See the <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/llm/models/README.md#pc-simulation">PC model instructions</a>. Host timings do not predict FPGA throughput. For headless CI, check outputs directly in a <a href="#31-change-the-application">finite program</a>.</p>
+<h3 id="23-micropython">2.3 MicroPython</h3>
+<pre data-lang="bash"><code>make config TARGET=pc-sim MODE=micro-python
+make build TARGET=pc-sim MODE=micro-python
+make build TARGET=fpga MODE=micro-python</code></pre>
+<p>The <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/tools/micropython_source.py">source helper</a> downloads and checks MicroPython v1.24.1 on first use. A worker without internet can use <code>MICROPY_DIR=/absolute/path/to/micropython-1.24.1</code> containing <code>py/py.mk</code>. Use the same option on every build. The two targets share source but compile separate libraries. The interpreter supplies <code>main</code>. The application file <code>SW/src/main.cpp</code> is excluded.</p>
+<p>Run <code>make run TARGET=pc-sim MODE=micro-python</code> and enter the following at <code>&gt;&gt;&gt;</code> in the terminal. On FPGA use <code>make run TARGET=fpga MODE=micro-python</code> and enter the same commands on the board UART.</p>
+<pre data-lang="python"><code>import zta
+print(zta.ButtonState())
+zta.SetLed(13)</code></pre>
+<p>Use Ctrl+E to enter paste mode, paste a script such as <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/advanced_example.py">advanced_example.py</a>, then Ctrl+D to execute. Ctrl+C interrupts a running script when the interpreter can service it. At an empty PC prompt Ctrl+D exits. The LED mask drives physical outputs on the board. A physical LED change cannot be observed in PC Sim.</p>
+<p>For an unattended PC check, use the dummy video driver and send carriage returns, followed by Ctrl+D. This test expects no button presses. It checks an entire output line so the echoed input cannot produce a false pass.</p>
+<pre data-lang="bash"><code>(
+  set -euo pipefail
+  mkdir -p build/agent
+  make build TARGET=pc-sim MODE=micro-python &gt;build/agent/mp-build.log 2&gt;&amp;1
+  printf &#x27;import zta\rprint(&quot;ZTA_READY&quot;, zta.ButtonState())\r\004&#x27; |
+    SDL_VIDEODRIVER=dummy timeout -k 5s 60s make run TARGET=pc-sim MODE=micro-python \
+      &gt;build/agent/repl.log 2&gt;&amp;1
+  tr -d &#x27;\r&#x27; &lt;build/agent/repl.log | grep -Fx &#x27;ZTA_READY 0&#x27;
+)</code></pre>
+<p>For C-level debugging use <code>make debug TARGET=pc-sim MODE=micro-python DEBUG=yes</code> or <code>make debug TARGET=fpga MODE=micro-python</code>. Break in the <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/micropython/ztachip_port/zta.c">native bindings</a> or <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/src/mpy.cpp">C++ bridge</a>. Native GDB steps through the interpreter and compiled functions. Test Python behavior with explicit assertions and output markers.</p>
+<h3 id="24-standalone-kernel-tests">2.4 Standalone kernel tests</h3>
+<table>
+<tr><th>Command</th><th>Where execution stops</th></tr>
+<tr><td><code>VERIFY_TIMEOUT=600 make verify TEST_KERNEL=simple</code></td><td>Batch GDB stops at <code>vector_add_done</code>, checks all 20,480 INT16 sums and the HART and AXI schedule, detaches and exits.</td></tr>
+<tr><td><code>VERIFY_TIMEOUT=600 make verify TEST_KERNEL=resize</code></td><td>Stops at <code>resize_done</code>. Compares 4,096 horizontal bytes and 2,048 vertical bytes with the host-generated reference.</td></tr>
+<tr><td><code>make verify TEST_KERNEL=canny</code></td><td>The default verifier checks one full selected iteration at <code>kernel_passed</code>. Large images can take hours. Set an appropriate timeout.</td></tr>
+<tr><td><code>make sim TEST_KERNEL=simple</code></td><td>Runs the custom check and leaves GDB open after the first result is ready.</td></tr>
+<tr><td><code>make sim TEST_KERNEL=resize</code></td><td>Stops at the first horizontal dispatch. Use <code>continue</code> and then <code>resize-check</code>.</td></tr>
+<tr><td><code>make debug TARGET=verilator TEST_KERNEL=canny</code></td><td>Uses the simulator debug scripts. The default debug script stops at <code>*main</code>.</td></tr>
+<tr><td><code>make run TARGET=verilator TEST_KERNEL=simple</code></td><td>Repeats the firmware test with UART and LED output. Ctrl+C stops the launcher.</td></tr>
+<tr><td><code>make build TARGET=fpga TEST_KERNEL=all</code></td><td>Builds one firmware image for all discovered tests without accessing a board.</td></tr>
+</table>
+<p><code>make verify</code> and <code>make sim</code> select Verilator automatically. They need a <code>TEST_KERNEL</code>. For other goals supply <code>TARGET</code> explicitly. The HW simulator uses the <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/tree/master/HW/src">SoC RTL</a> and <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/HW/riscv/xilinx_jtag/riscv.v">VexRiscv CPU</a>, with a simulated debug transport, memory controller and vendor primitives. It models UART, LEDs and a pushbutton. Use PC Sim or a board for camera, display and networking.</p>
+<p><strong>What a pass covers.</strong> The <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/tests/runner.cpp">runner</a> executes selected modules alphabetically. It emits <code>RUN name</code> before each test and <code>PASS</code> after a successful return. One LED advances per module. <code>kernel_passes</code> increments only after a full sweep. A failure lights all four LEDs and stops at <code>kernel_failed</code>. The <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/tests/README.md">suite</a> tests CNN kernels and excludes the two full MobileNet applications. A successful <code>resize-check</code> covers the compact two-pass fixture. Later bitmap cases require the normal runner. <code>TEST_KERNEL=all</code> uses the default suite scripts. Run <code>simple</code> and <code>resize</code> separately for their additional GDB checks.</p>
+<p><strong>Read simulator I/O.</strong> The <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/tools/verilator/devices.py">launcher</a> prints <code>Kernel UART and GPIO in</code> followed by a private directory under <code>/tmp</code>. While that session is alive, read <code>led</code> and <code>uart.out</code> there. Write <code>1</code> or <code>0</code> to <code>button</code> for press or release. Append bytes to <code>uart.in</code> to drive serial input. The simulated CPU must run to process the input. Save any required output before the launcher removes the directory. This directory belongs to one run.</p>
+<p><strong>Choose a time limit.</strong> By default <code>make verify</code> has no GDB time limit. A positive integer <code>VERIFY_TIMEOUT</code> is in seconds. It excludes the build, simulator startup and interactive <code>make sim</code>. A timeout is an incomplete test. Use a job deadline that also cleans up child processes. Do not enable Signal Tap triggers in <code>verify</code>.</p>
+<h3 id="25-fpga-firmware-and-board-access">2.5 FPGA firmware and board access</h3>
+<p>A cloud worker can compile any FPGA program. Running it requires a programmed board and access to its debugger. Obtain exclusive use of the board before resetting or loading it. See <a target="_blank" rel="noopener noreferrer" href="Vivado.html">Build and program the Arty</a> for bitstream and flash setup. <code>make build TARGET=fpga</code> only builds software.</p>
+<p>On a Linux lab machine with a Digilent adapter, run <code>sudo ./tools/openocd/setup-usb.sh</code> once if needed, reconnect the device and check <code>lsusb -d 0403:6010</code>. Close other JTAG clients. Use a separate UART terminal at 115200 baud, 8N1 for firmware output.</p>
+<pre data-lang="bash"><code>make config TARGET=fpga TEST_KERNEL=simple
+make debug TARGET=fpga TEST_KERNEL=simple</code></pre>
+<p>The <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/tools/openocd/launch.py">launcher</a> normally starts local OpenOCD on <code>localhost:3333</code>. The generated <code>board.gdb</code> connects to the RV32 CPU, resets and halts it, loads the matching ELF into RAM and continues. <code>debug</code> adds a temporary breakpoint at <code>*main</code>. <code>run</code> omits it. Both add <code>*kernel_failed</code> for standalone tests. They do not automatically load the simulator’s custom check commands.</p>
+<table>
+<tr><th>Connection</th><th>Shell command</th></tr>
+<tr><td>Run the full test suite continuously</td><td><code>make run TARGET=fpga TEST_KERNEL=all</code></td></tr>
+<tr><td>Reduce the JTAG clock to 5 MHz</td><td><code>ZTA_JTAG_KHZ=5000 make debug TARGET=fpga TEST_KERNEL=simple</code></td></tr>
+<tr><td>Use a trusted local board configuration</td><td><code>ZTA_OPENOCD_CONFIG=&quot;$HOME/boards/lab.cfg&quot; make debug TARGET=fpga OPENOCD=127.0.0.1:3340 TEST_KERNEL=simple</code></td></tr>
+<tr><td>Connect through an existing private tunnel to a lab GDB server</td><td><code>ZTA_AUTO_OPENOCD=no make debug TARGET=fpga OPENOCD=127.0.0.1:3334 TEST_KERNEL=simple</code></td></tr>
+</table>
+<p>The default Digilent clock is 30,000 kHz. <code>ZTA_JTAG_KHZ</code> accepts 1–30,000 for the default configuration. <code>ZTA_JTAG_SERIAL</code> selects a Digilent adapter. <code>ZTA_OPENOCD_BIN</code> selects the OpenOCD executable. A custom configuration must provide a compatible TAP, CPU, memory map and reset behavior. A default local server can be reused when its Tcl service confirms <code>saxon.cpu0</code>. Check <code>~/.cache/ztachip/openocd-3333.log</code> for the default managed server. An existing remote server still receives the reset and load sequence. Disconnecting GDB may leave hardware running.</p>
+<h2 id="3-modify-the-project">3. Modify the project</h2>
+<h3 id="31-change-the-application">3.1 Change the application</h3>
+<p>Start from the path that selects the code you want to test. A file can compile successfully for one target and never be linked on another.</p>
+<table>
+<tr><th>Change</th><th>Where to edit</th><th>How to exercise it</th></tr>
+<tr><td>Bare-metal control flow</td><td><a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/src/main.cpp">main.cpp</a>, <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/src/vision_ai.cpp">vision_ai.cpp</a></td><td>Run on PC Sim, then build the FPGA application.</td></tr>
+<tr><td>An existing processing node</td><td><a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/gaussian/gaussian.cpp">Gaussian node</a>, its <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/gaussian/gaussian.h">header</a> and <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/gaussian/kernels/gaussian.h">kernel interface</a></td><td>Verify the graph and compare outputs on fixed input.</td></tr>
+<tr><td>A reference implementation</td><td><a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/gaussian/reference/gaussian_ref.c">gaussian_ref.c</a> and its <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/gaussian/reference/gaussian_ref.h">contract</a></td><td>Exercise the host path first, then rerun the matching standalone comparison.</td></tr>
+<tr><td>A transfer, schedule or worker</td><td><a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/gaussian/kernels/gaussian.m">gaussian.m</a> and <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/gaussian/kernels/gaussian.p">gaussian.p</a></td><td>Use <code>make verify TEST_KERNEL=gaussian</code> with an appropriate deadline.</td></tr>
+<tr><td>An input, assertion or fixture</td><td><a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/gaussian/test/test.cpp">Module test</a>, <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/resize/test/test.mk">resize fixture recipe</a></td><td>Verify the affected module. Keep the original test when adding a regression case.</td></tr>
+<tr><td>A hardware function</td><td><a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/hal/hal.h">HAL interface</a>, <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/hal/pc/hal.c">PC</a>, <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/hal/fpga/hal.c">FPGA</a>, <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/hal/verilator/hal.c">Verilator</a></td><td>Test each supported HAL. Check capability bits for optional devices.</td></tr>
+<tr><td>A Python API</td><td><a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/src/mpy.cpp">C++ bridge</a>, <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/micropython/ztachip_port/zta.c">MicroPython bindings</a>, <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/edge_detection.py">examples</a></td><td>Build both interpreters and exercise the binding in the REPL.</td></tr>
+</table>
+<p>To try a different program, set <code>MAIN</code> in bare-metal mode. This example is a finite PC Sim smoke test. It uses the actual project build and the runtime without video.</p>
+<pre data-lang="bash"><code>(
+  set -eu
+  mkdir -p build/agent
+  cat &gt; build/agent/pc_check.cpp &lt;&lt;&#x27;EOF&#x27;
+#include &quot;hal/hal.h&quot;
+#include &lt;cstdio&gt;
+int main() {
+    if (HalInit() != ZtaStatusOk) return 1;
+    std::puts(&quot;PASS PC initialization&quot;);
+    return 0;
+}
+EOF
+  make run TARGET=pc-sim MODE=bare-metal DEBUG=yes MAIN=build/agent/pc_check.cpp
+)</code></pre>
+<p>Require <code>PASS PC initialization</code> and exit status zero. The selected program shares the target’s output path. Pass <code>MAIN</code> on each invocation to keep using it. Omit it on the next build to return to the stock main. For FPGA, use <code>make build TARGET=fpga MODE=bare-metal MAIN=path/to/main.cpp</code> with a board-appropriate entry point. The <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/hal/riscv/entry.c">RV32 entry support</a> supplies weak startup symbols for a custom main.</p>
+<p>Call <code>HalInit()</code> once. Before video, check <code>HalHas(HAL_CAMERA | HAL_DISPLAY)</code> and the return from <code>HalVideoInit</code>. With a custom PC entry point pass explicit paths in <code>HalVideoConfig</code> where needed. Poll <code>CameraCaptureReady()</code> before <code>CameraGetCapture()</code>. Acquire a new <code>DisplayGetBuffer()</code> after each <code>DisplayUpdateBuffer()</code>. The HAL owns these buffers.</p>
+<h3 id="32-connect-a-graph-node">3.2 Connect a graph node</h3>
+<p>The <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/gaussian/gaussian.cpp">Gaussian node</a> shows how a single graph can call different implementations. Its <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/gaussian/kernels/gaussian.h">kernel header</a> maps <code>kernel_gaussian_exe</code> to <code>kernel_ref_gaussian_exe</code> when <code>ZTA_SIM</code> is defined. The RV32 path calls the generated implementation. Check the actual header of the module being changed.</p>
+<ul>
+<li><strong>Specify the contract.</strong> Document input dimensions, channels, tensor format, stride, clipping, scale, signedness, rounding and saturation. Use <code>uintptr_t</code> for host addresses. Truncating a 64-bit PC pointer to RV32 width can corrupt a host test.</li>
+<li><strong>Implement the CPU path.</strong> Keep reference outputs independent of accelerator buffers. Use known small examples to verify the reference itself. For floating-point tests, choose error limits before measuring and define how zero, infinities and NaNs are treated.</li>
+<li><strong>Implement the node.</strong> Follow the local <code>Create</code>, <code>Verify</code>, <code>Execute</code> and <code>Cleanup</code> conventions. Validate the input and allocate the output and workspace in <code>Verify</code>. Pass <code>GetJobId(queue)</code> to the operation where the interface expects a job. Keep tensor and workspace storage alive through completion.</li>
+<li><strong>Wire the graph.</strong> In the <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/src/vision_ai.cpp">application graph</a>, connect producer output tensors to consumer inputs. Add nodes in dependency order. Check <code>graph.Verify()</code>, then <code>graph.Prepare()</code> before each run. <code>RunUntilCompletion()</code> blocks. For incremental execution repeat <code>Run(timeout)</code> while it returns <code>ZtaStatusPending</code>. Check <code>ZtaStatusOk</code> before using the result. Calling <code>Run</code> on an unprepared graph can return success without scheduling a node.</li>
+<li><strong>Link it on both targets.</strong> Add the node and CPU reference to the host <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/sim_pc/CMakeLists.txt">CMake target</a>. Add the required node sources and generated <code>apps/NAME/kernels/NAME.m.c</code> to <code>APP_SRCS</code> in <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/makefile">SW/makefile</a> for the FPGA application. Include reference objects there if the application needs them. Never add the raw <code>.m</code> or <code>.p</code> to the C++ compiler.</li>
+<li><strong>Expose Python only if required.</strong> Add the native operation in the C++ bridge, match its signature in the port, define the MicroPython function object and add it to <code>zta_module_globals_table</code>. Test valid and invalid arguments. Keep Python examples outside generated interpreter sources.</li>
+</ul>
+<p>See <a target="_blank" rel="noopener noreferrer" href="visionai_programmer_guide.html#21-graph-structure">Graph structure</a>, the <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/base/graph.cpp">scheduler</a> and the <a target="_blank" rel="noopener noreferrer" href="ztachip_programmer_guide.html">ZTACHIP Programmer’s Guide</a> for graph and instruction semantics.</p>
+<h3 id="33-register-a-standalone-test">3.3 Register a standalone test</h3>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/tests/modules.mk">Discovery</a> and <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/tests/standalone.mk">standalone linkage</a> differ from application linkage. Use a module directory name starting with a lowercase letter and containing only lowercase letters, digits and underscores. This also matches the VS Code discovery rule. Names must be unique after uppercasing. <code>all</code> is reserved.</p>
+<table>
+<tr><th>Path under <code>SW/apps/NAME/</code></th><th>Build rule</th></tr>
+<tr><td><code>test/test.cpp</code></td><td>Registers the module. Define a C++ function <code>void run_NAME()</code>. Return after a successful pass. Report failure with <code>test_fail(index, expected, actual)</code>.</td></tr>
+<tr><td><code>test/*.cpp</code> and <code>test/*.c</code></td><td>Direct children compile for the selected test. Put a separate host-only generator or test main under <code>test/host/</code>.</td></tr>
+<tr><td><code>kernels/OP.m</code> and <code>kernels/OP.p</code></td><td>One matching stem per operation. The selected modules’ generated kernels and common initialization kernel are linked.</td></tr>
+<tr><td><code>reference/*.c</code> and <code>reference/*.cpp</code></td><td>All modules’ reference implementations enter <code>libzta_ref.a</code>. The linker pulls needed objects. A broken reference can fail an unrelated build.</td></tr>
+<tr><td><code>*.cpp</code> at the module root</td><td>The selected module’s top-level C++ files are compiled. For example, <code>SW/apps/gaussian/gaussian.cpp</code>.</td></tr>
+<tr><td><code>test/files.txt</code></td><td>List required filenames from <code>SW/fs</code>, one per line. The <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/tests/embed.py">embedder</a> builds the test file table.</td></tr>
+<tr><td><code>test/test.mk</code></td><td>Optional fixture rules and extra dependencies. Write generated data under <code>$(OBJDIR)</code>. See <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/resize/test/test.mk">resize</a>.</td></tr>
+<tr><td><code>test/setup.gdb</code>, <code>test/debug.gdb</code>, <code>test/verify.gdb</code></td><td>Optional per-module replacements for the corresponding default scripts. Each file is selected independently.</td></tr>
+</table>
+<p>For example, <code>TEST_KERNEL=simple</code> defines the C/C++ macros <code>TEST_KERNEL</code> and <code>TEST_KERNEL_SIMPLE</code>. The <code>all</code> selection defines <code>TEST_KERNEL</code>, <code>TEST_KERNEL_ALL</code> and every selected module flag. Make generates <code>test_modules.h</code>. Never edit this header by hand. Check <code>make list-kernels</code> and <code>make config</code> before debugging a missing module.</p>
+<h3 id="34-edit-the-correct-source">3.4 Edit the correct source</h3>
+<p>A kernel function offloads work to the accelerator. Its <code>.m</code> source describes RISC-V orchestration, transfers and launches with <code>&gt;</code> instructions. Its <code>.p</code> partner describes the PCORE computation and local variables. Update both sides when a shape or lane layout changes.</p>
+<p>The <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/makefile.kernels">kernel generator rules</a> create <code>.m.c</code>, <code>.m.h</code> and <code>.p.img</code> beside the originals. Use <code>.m.c</code> to set or interpret source breakpoints and <code>.m.h</code> to inspect register writes. Edit the originals. After the first standalone build, an optional expanded listing is available with the same host compiler.</p>
+<pre data-lang="bash"><code>make -C SW -f makefile.kernels apps/simple/kernels/vector_add.m.expanded.c \
+  KERNEL_COMPILER=&quot;$PWD/SW/build/host/compiler/compiler&quot;</code></pre>
+<p>Keep large buffers out of task-local storage. <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/base/task.S">RV32 task stacks</a> are 2,048 bytes apart. The build checks individual generated functions against a 1,920-byte limit. Nested calls and saved state also consume space.</p>
+<p>After changing the compiler, shared headers, module list or trace layout, force regeneration before interpreting source tags. For example, <code>make rebuild TARGET=verilator TEST_KERNEL=simple</code> also forces a simulator rebuild. For an ordinary kernel edit, rerun <code>make verify</code> on that module. Avoid mixing generated sources from separate revisions.</p>
+<h2 id="4-add-a-kernel-from-scratch">4. Add a kernel from scratch</h2>
+<p>Build a small signed difference kernel called <code>delta</code>. The contract is <code>z[i] = x[i] - y[i]</code> for one vector per thread on each of two HARTs. Keep the inputs small enough that every result fits in INT16. This is a fixed-size test. A production API would also need to handle tails or reject incompatible lengths.</p>
+<p>Run the following blocks in order from a clean checkout. They create a new module only. Stop if <code>SW/apps/delta</code> already exists. No project file edits are needed for the standalone test.</p>
+<h3 id="41-build-a-cpu-reference">4.1 Build a CPU reference</h3>
+<p>Create the reference and a short host test. The two hand-calculated cases protect against reversing the operands in both implementations.</p>
+<pre data-lang="bash"><code>(
+  set -eu
+  mkdir SW/apps/delta
+  cd SW/apps/delta
+  mkdir reference kernels test
+  cat &gt; reference/delta_ref.h &lt;&lt;&#x27;EOF&#x27;
+#pragma once
+#include &lt;stdint.h&gt;
+inline void delta_ref(const int16_t *x, const int16_t *y,
+                      int16_t *z, int n) {
+    for (int i = 0; i &lt; n; ++i) z[i] = x[i] - y[i];
+}
+EOF
+  mkdir test/host
+  cat &gt; test/host/check.cpp &lt;&lt;&#x27;EOF&#x27;
+#include &quot;../../reference/delta_ref.h&quot;
+int main() {
+    const int16_t x[] = {4, -8}, y[] = {7, -10};
+    int16_t z[2] = {};
+    delta_ref(x, y, z, 2);
+    return z[0] == -3 &amp;&amp; z[1] == 2 ? 0 : 1;
+}
+EOF
+  mkdir -p ../../../build/agent
+  g++ -std=c++17 -Wall -Wextra test/host/check.cpp -o ../../../build/agent/check
+  ../../../build/agent/check
+)</code></pre>
+<p>A zero exit status means the host test passed. Putting its <code>main</code> under <code>test/host</code> keeps it out of the RV32 runner. For a test that also uses the PC HAL, use the <a href="#31-change-the-application">PC Sim entry point</a> instead.</p>
+<h3 id="42-define-the-interface-and-the-pcore-operation">4.2 Define the interface and the PCORE operation</h3>
+<p>The C header defines the shared contract. With four PCOREs, 16 threads and eight lanes, each HART handles 512 elements. The C++ caller needs C linkage because Make compiles the generated <code>.m.c</code> as C.</p>
+<pre data-lang="bash"><code>(
+  set -eu
+  cd SW/apps/delta/kernels
+  cat &gt; delta.h &lt;&lt;&#x27;EOF&#x27;
+#pragma once
+#include &quot;base/ztalib.h&quot;
+enum {
+    TILE = NUM_PCORE * NUM_THREAD_PER_CORE * VECTOR_WIDTH,
+    N_DELTA = 2 * TILE
+};
+#ifdef __cplusplus
+extern &quot;C&quot;
+#endif
+void delta_run(uint32_t job, int16_t *x, int16_t *y, int16_t *z);
+EOF
+  cat &gt; delta.p &lt;&lt;&#x27;EOF&#x27;
+vint16 delta16::x[1];
+vint16 delta16::y[1];
+vint16 delta16::z[1];
+
+_kernel_ void delta16::sub() {
+    _VMASK = -1;
+    z[0] = x[0] - y[0];
+}
+EOF
+)</code></pre>
+<h3 id="43-schedule-one-tile-per-hart">4.3 Schedule one tile per HART</h3>
+<p>The <code>.m</code> file runs on the RISC-V side after translation. It loads a distinct range for each HART, launches the PCORE code and queues a transfer back to DDR. The upper bound of a <code>MEM</code> slice is inclusive. <code>ztaTaskYield()</code> gives the other task a chance to issue work. It does not wait for a job to finish.</p>
+<pre data-lang="bash"><code>(
+  set -eu
+  cd SW/apps/delta/kernels
+  cat &gt; delta.m &lt;&lt;&#x27;EOF&#x27;
+#include &quot;delta.h&quot;
+#include &quot;delta.p.img&quot;
+
+&gt;DECLARE_MODULE;
+
+typedef struct { uint32_t x, y, z; } Args;
+
+static void tile(void *arg, int hart) {
+    Args *a = (Args *)arg;
+    int lo = hart * TILE;
+    int hi = lo + TILE - 1;
+    &gt; DTYPE(INT16) PCORE(NUM_PCORE)[:].THREAD[:].delta16::x[:][:]
+    &gt;     &lt;= DTYPE(INT16) MEM(a-&gt;x)[lo:hi];
+    &gt; DTYPE(INT16) PCORE(NUM_PCORE)[:].THREAD[:].delta16::y[:][:]
+    &gt;     &lt;= DTYPE(INT16) MEM(a-&gt;y)[lo:hi];
+    &gt; EXE_LOCKSTEP(delta16::sub, NUM_PCORE);
+    ztaTaskYield();
+    &gt; DTYPE(INT16) MEM(a-&gt;z)[lo:hi]
+    &gt;     &lt;= DTYPE(INT16) PCORE(NUM_PCORE)[:].THREAD[:].delta16::z[:][:];
+}
+
+void delta_run(uint32_t job, int16_t *x, int16_t *y, int16_t *z) {
+    Args a = {(uint32_t)x, (uint32_t)y, (uint32_t)z};
+    ztaInitPcore(zta_pcore_img);
+    ztaDualHartExecute(tile, &amp;a);
+    ztaJobDone(job);
+}
+EOF
+)</code></pre>
+<h3 id="44-check-every-output">4.4 Check every output</h3>
+<p>The test starts each output at an impossible value. It flushes before dispatch and after the queue reports completion. A mismatch preserves the first failing element. The runner owns initialization, serial output, LEDs and repetition.</p>
+<pre data-lang="bash"><code>(
+  set -eu
+  cat &gt; SW/apps/delta/test/test.cpp &lt;&lt;&#x27;EOF&#x27;
+#include &quot;tests/test.h&quot;
+#include &quot;../kernels/delta.h&quot;
+#include &quot;../reference/delta_ref.h&quot;
+
+alignas(4096) static int16_t x[N_DELTA];
+alignas(4096) static int16_t y[N_DELTA];
+alignas(4096) static int16_t z[N_DELTA];
+static int16_t expected[N_DELTA];
+
+void run_delta() {
+    for (int i = 0; i &lt; N_DELTA; ++i) {
+        x[i] = i - N_DELTA / 2;
+        y[i] = i % 13 - 6;
+        z[i] = INT16_MAX;
+    }
+    delta_ref(x, y, expected, N_DELTA);
+    FLUSH_DATA_CACHE();
+    delta_run(ztaGetNextJobId(0), x, y, z);
+    while (!ztaIsJobQueueDone(0)) {}
+    FLUSH_DATA_CACHE();
+    for (int i = 0; i &lt; N_DELTA; ++i)
+        if (z[i] != expected[i]) test_fail(i, expected[i], z[i]);
+}
+EOF
+  make list-kernels | grep -x delta
+  make config TARGET=verilator TEST_KERNEL=delta
+  VERIFY_TIMEOUT=600 make verify TEST_KERNEL=delta
+)</code></pre>
+<p>Expect <code>PASS delta, one complete iteration</code> and status zero. The comparison runs on the simulated CPU. A pass covers 1,024 results with this configuration. It does not add a node to a full application. Use <a href="#32-connect-a-graph-node">the integration checklist</a> for that.</p>
+<h3 id="45-prove-the-test-catches-a-defect">4.5 Prove the test catches a defect</h3>
+<p>In this new example only, temporarily change the subtraction in <code>delta.p</code> to addition. Run <code>VERIFY_TIMEOUT=600 make verify TEST_KERNEL=delta</code> again. Require a nonzero exit at <code>kernel_failed</code> with index 0, expected −506 and actual −518 on the four-core configuration. A compiler error or timeout does not count. Restore the subtraction, rerun the test and require a pass. Keep the original deterministic test in the suite.</p>
+<h2 id="5-debug-a-running-program">5. Debug a running program</h2>
+<h3 id="51-open-the-right-session">5.1 Open the right session</h3>
+<table>
+<tr><th>Launch</th><th>Debugger and initial state</th></tr>
+<tr><td><code>make debug TARGET=pc-sim MODE=bare-metal DEBUG=yes</code></td><td>Host GDB executes <code>start</code> and stops in the native program. Use ordinary GDB commands.</td></tr>
+<tr><td><code>make debug TARGET=fpga TEST_KERNEL=simple</code></td><td>RISC-V GDB loads the firmware through OpenOCD and stops at the entry address of <code>main</code>.</td></tr>
+<tr><td><code>make sim TEST_KERNEL=simple</code></td><td>RISC-V GDB connects to a new local simulator, stops at <code>vector_add_done</code> and runs <code>vector-add-check</code>.</td></tr>
+<tr><td><code>make sim TEST_KERNEL=resize</code></td><td>Stops at the first matching horizontal dispatch. A fallback stops at <code>kernel_resize_exe</code> if the pattern moved.</td></tr>
+<tr><td><code>make sim TEST_KERNEL=simple TAP=manual</code></td><td>Runs the setup and Signal Tap scripts, skips the automatic debug script and gives control at the initial CPU stop.</td></tr>
+</table>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/tools/verilator/run_gdb.py">run_gdb.py</a> loads the ELF into the simulator before attaching GDB on a temporary loopback port. Do not issue <code>load</code> or <code>monitor reset halt</code> on this transport. Start a fresh session to reload changed firmware. The <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/tools/verilator/gdb.hpp">simulator GDB server</a> supports single stepping, register and memory access, Ctrl+C and up to eight aligned instruction breakpoints. It has no data watchpoints. A source breakpoint may use several slots.</p>
+<p>The standard RV32 launchers source <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/tools/gdb/zta.py">zta.py</a>. Use <code>help zta</code> to check. If starting your own RV32 session from the project root, load the matching ELF with <code>file</code> and use <code>source tools/gdb/zta.py</code> once. Under <code>make sim</code> the GDB working directory is <code>tools/verilator</code>. Use <code>pwd</code> before sourcing additional scripts. Only source code from a trusted checkout.</p>
+<p><strong>How this maps to VS Code.</strong> The <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/tools/vscode/project.js">extension</a> discovers modules with <code>make list-kernels</code>, queries <code>make config</code> for <code>PROGRAM</code> and resolves the RV32 debugger with <code>make zta-gdb</code>. It uses the <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/tools/vscode/build.sh">Make build tasks</a>, then sets up its own GDB session. It loads <code>zta.py</code> and a <a href="#84-optional-structured-inspection">GDB adapter</a> for the accelerator panels. Its initial stop can differ from a module’s CLI debug script. To reproduce a panel observation, match the binary, stop location, HART, core, thread and capture mode.</p>
+<h3 id="52-inspect-one-verified-sum">5.2 Inspect one verified sum</h3>
+<p>Launch <code>make sim TEST_KERNEL=simple</code>. Wait for the success line and the GDB prompt. In the default four-core build the final tile left on HART 0 is block 8. It starts at element <code>8 × 2048 = 16384</code>. The first lane of core 0, thread 0 should agree with that DDR element.</p>
+<pre data-lang="gdb"><code>zta where
+zta status
+zta symbols vadd
+zta vm 0
+zta core 0
+zta thread 0
+zta print vadd::x[0]
+zta print vadd::y[0]
+zta print vadd::z[0]
+p data.x[16384]
+p data.y[16384]
+p data.z[16384]
+p data.expected[16384]
+x/8hd &amp;data.z[16384]
+zta log 8
+zta profile source
+zta profile pending 30</code></pre>
+<p>Expect <code>6144 + 1000 = 7144</code> in lane zero and in DDR. If the inputs differ, inspect the block address, lane order and HART. If the input lanes agree but the result lane differs, inspect the <code>.p</code> operation and mask. If the result lane agrees but DDR differs, check the store range, completion wait and cache handling. This is one localization check. Keep the full 20,480-element comparison.</p>
+<p>End an interactive simulator session with <code>detach</code>, then <code>quit</code>. Continuing from <code>vector_add_done</code> runs the firmware comparison. The runner then repeats. The temporary breakpoint is already gone, so set another stop first if you want to observe the next pass.</p>
+<h3 id="53-stop-at-a-dispatch-and-at-completion">5.3 Stop at a dispatch and at completion</h3>
+<p>Run <code>make sim TEST_KERNEL=resize</code>. The <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/resize/test/debug.gdb">debug script</a> finds the first horizontal launch in <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/resize/kernels/resize.m">resize.m</a>. Use the following commands when stopped there. The line numbers refer to the current source. Check the file again after editing.</p>
+<pre data-lang="gdb"><code>zta where
+info breakpoints
+zta break resize.m:226
+enable once $bpnum
+continue
+zta where
+continue
+resize-check
+x/16ub &amp;resize_output[0][0]
+zta profile all 127</code></pre>
+<p>The first <code>continue</code> reaches the vertical launch. The second reaches <code>resize_done</code>. Check the function after every stop. If you see <code>kernel_failed</code>, switch to <a href="#101-diagnose-a-failed-test">failure diagnosis</a>. <code>enable once $bpnum</code> disables the last breakpoint after one hit. If several independent breakpoints were created, inspect and manage each number.</p>
+<p><strong>A dispatch breakpoint stops the RISC-V CPU.</strong> It can occur before the command is issued or within optimized setup code. Previously submitted jobs can still be running. A <code>BARRIER</code> orders accelerator commands. For a final result, break after the CPU’s queue wait and cache flush, as in <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/resize/test/small.cpp">small.cpp</a>. Stopping inside a measured region can change timing. Repeat measurements in a fresh uninterrupted session.</p>
+<h3 id="54-standard-gdb-commands-for-agents">5.4 Standard GDB commands for agents</h3>
+<p>Use these commands with PC Sim or RISC-V GDB as indicated. For the complete GNU command set, use <code>help all</code> in the installed GDB or the <a target="_blank" rel="noopener noreferrer" href="https://sourceware.org/gdb/current/onlinedocs/gdb.html/">GNU GDB manual</a>. Methods for inspecting the accelerator follow in Section 6.</p>
+<table>
+<tr><th>Command</th><th>Effect and practical use</th></tr>
+<tr><td><code>help COMMAND</code>, <code>apropos WORD</code></td><td>Read command syntax or search installed commands. Use <code>help zta profile</code> for registered reports.</td></tr>
+<tr><td><code>pwd</code>, <code>info files</code>, <code>show architecture</code></td><td>Check script paths, loaded executable, sections and architecture before trusting addresses.</td></tr>
+<tr><td><code>file PATH</code>, <code>set substitute-path OLD NEW</code></td><td>Load local symbols before connection or remap a relocated source prefix. A path remap cannot fix mismatched binaries.</td></tr>
+<tr><td><code>target remote HOST:PORT</code></td><td>Connect to a server using the already selected local ELF. Make connects automatically. Use only for a separately managed session.</td></tr>
+<tr><td><code>set arch riscv:rv32</code>, <code>monitor reset halt</code>, <code>load</code></td><td>The FPGA launcher selects RV32, resets and halts the CPU, then writes the ELF into target memory. This changes board state. Use the launcher once per session.</td></tr>
+<tr><td><code>start</code>, <code>run ARGS</code></td><td>Native process only. Start at main or run from the beginning. On the managed remote targets use <code>continue</code>.</td></tr>
+<tr><td><code>break FUNC</code>, <code>break FILE:LINE</code>, <code>break *ADDRESS</code></td><td>Create a persistent function, line or exact instruction breakpoint. A C++ overloaded function can resolve to several locations.</td></tr>
+<tr><td><code>tbreak *kernel_passed</code>, <code>tbreak *kernel_failed</code></td><td>Stop once on the next completed sweep or firmware failure. Check existing temporary stops before adding duplicates.</td></tr>
+<tr><td><code>info breakpoints</code>, <code>disable 3</code>, <code>enable 3</code>, <code>delete 3</code></td><td>List, suspend, reactivate or delete a breakpoint by its GDB number. Never assume a fixed number across sessions.</td></tr>
+<tr><td><code>condition 3 hart == 1</code>, <code>ignore 3 4</code></td><td>Stop only for HART 1 if <code>hart</code> is available in that frame, or skip four hits. Remote conditions can be expensive.</td></tr>
+<tr><td><code>continue</code> or <code>c</code>, Ctrl+C</td><td>Resume, or interrupt a running target. During a Signal Tap hold use the tap client to release the clocks.</td></tr>
+<tr><td><code>step</code>, <code>next</code>, <code>finish</code>, <code>until LINE</code></td><td>Enter a source call, step over it, run to the caller, or advance to a line in the current frame. Optimized source can move nonlinearly.</td></tr>
+<tr><td><code>skip -gfile *.m.h</code>, <code>info skip</code></td><td>Skip generated header functions during source stepping and inspect the skip rules. Breakpoints still work. Macros can still map to multiple instructions in the generated C.</td></tr>
+<tr><td><code>stepi</code>, <code>nexti</code>, <code>x/6i $pc</code>, <code>disassemble /s FUNC</code></td><td>Step a CPU instruction, step over an instruction call, show upcoming instructions, or relate source to assembly. These do not single-step a PCORE lane.</td></tr>
+<tr><td><code>bt</code>, <code>bt full</code>, <code>frame 1</code>, <code>up</code>, <code>down</code></td><td>Inspect callers and select the frame that owns a pointer or argument. Use <code>frame 0</code> to return to the innermost frame.</td></tr>
+<tr><td><code>info args</code>, <code>info locals</code>, <code>info registers pc sp</code>, <code>info threads</code></td><td>Inspect function state, the CPU and GDB threads. Accelerator HARTs and PCORE threads have separate selectors.</td></tr>
+<tr><td><code>list</code>, <code>info line *$pc</code>, <code>info address NAME</code></td><td>Check the current source, line address range and symbol location.</td></tr>
+<tr><td><code>p EXPR</code>, <code>p/x EXPR</code>, <code>p/d EXPR</code>, <code>ptype TYPE</code>, <code>whatis EXPR</code></td><td>Inspect a C/C++ value, force hex or decimal, or inspect types. Use passive expressions. Calling target functions can change execution.</td></tr>
+<tr><td><code>set $i = 16384</code>, <code>p data.z[$i]</code></td><td>Store a debugger convenience variable and inspect an element. Avoid changing target variables while collecting evidence.</td></tr>
+<tr><td><code>x/16ub PTR</code>, <code>x/8hd PTR</code>, <code>x/8xw PTR</code>, <code>x/4fw PTR</code></td><td>Inspect unsigned bytes, signed 16-bit values, hexadecimal 32-bit words or FP32 values. GDB accepts the format and unit in either order.</td></tr>
+<tr><td><code>dump binary memory FILE START END</code></td><td>Save bytes from START up to but excluding END. Use a known allocated buffer at a stable stop.</td></tr>
+<tr><td><code>set pagination off</code>, <code>set confirm off</code>, <code>set remotetimeout 120</code></td><td>Disable paging, suppress confirmations in controlled scripts and set a remote response limit in seconds. A response timeout is separate from a job deadline.</td></tr>
+<tr><td><code>commands N</code>, <code>silent</code>, <code>end</code></td><td>Define commands for breakpoint N. Put <code>silent</code> first to suppress the stop message. A final <code>continue</code> resumes automatically. Avoid auto-resuming the failure stop.</td></tr>
+<tr><td><code>python</code>, <code>end</code></td><td>Run a multiline Python block in a Python-enabled GDB. Use <code>gdb.parse_and_eval</code> for a target expression and <code>gdb.execute</code> for a debugger command. See <a href="#82-capture-a-validated-pending-report">batch capture</a>.</td></tr>
+<tr><td><code>source FILE</code>, <code>-batch -x FILE</code></td><td>Execute a command file from GDB or at startup. Explicitly raise errors on mismatches. A printed warning alone need not make GDB fail.</td></tr>
+<tr><td><code>detach</code>, <code>quit</code>, <code>quit 1</code></td><td>Disconnect, exit, or exit with failure. A detached board can resume. The simulator launcher cleans up its child.</td></tr>
+</table>
+<h3 id="55-what-the-launcher-adds">5.5 What the launcher adds</h3>
+<p>The <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/tools/verilator/setup.gdb">default setup</a> sources the ZTA commands and sets a temporary failure stop. <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/tools/verilator/debug.gdb">Default debug</a> runs to main. <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/tools/verilator/verify.gdb">Default verify</a> runs to <code>kernel_passed</code> and checks the actual PC. A custom file <strong>replaces</strong> the corresponding default. Preserve required setup and failure stops when writing your own.</p>
+<table>
+<tr><th>Additional GDB command</th><th>Availability and checks</th></tr>
+<tr><td><code>vector-add-check</code></td><td><a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/simple/test/setup.gdb">Simple setup</a> defines it. At <code>vector_add_done</code> the <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/simple/test/check.py">checker</a> validates alternating launches, AXI beats and overlap, then reads every result. Requires the simple simulator trace from that run.</td></tr>
+<tr><td><code>resize-check</code></td><td><a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/resize/test/setup.gdb">Resize setup</a> defines it. At <code>resize_done</code> it compares both DDR buffers with <code>expected.bin</code> beside the ELF. A mismatch reports the first coordinate, reference and actual byte for each affected pass.</td></tr>
+</table>
+<p>On a board or in <code>TEST_KERNEL=all</code>, use runner breakpoints and the relevant module’s data. The simulator-only checks are not automatically available. For custom batch verification, stop at a named completion function, verify the actual stopping PC, read the expected amount of data, raise <code>gdb.GdbError</code> on a short read or mismatch, and detach after success.</p>
+<h3 id="56-check-symbols-without-launching-a-target">5.6 Check symbols without launching a target</h3>
+<p>If a worker cannot launch native inferiors, it can still inspect debug information. Run each example after building the corresponding program. The first checks native source locations. The second resolves PCORE symbols and an instruction breakpoint offline. Neither example runs the firmware or reads live registers.</p>
+<pre data-lang="bash"><code>(
+  set -eu
+  make build TARGET=pc-sim MODE=bare-metal DEBUG=yes
+  gdb -q -nx -batch build/pc-sim/bare-metal-debug/sim_pc \
+    -ex &#x27;info line main&#x27; -ex &#x27;info line Graph::Verify&#x27;
+)</code></pre>
+<pre data-lang="bash"><code>(
+  set -eu
+  make build TARGET=verilator TEST_KERNEL=simple
+  RVGDB=&quot;$(make -s zta-gdb TARGET=verilator)&quot;
+  &quot;$RVGDB&quot; -q -nx -batch tools/verilator/build/simple/firmware/simple.elf \
+    -ex &#x27;source tools/gdb/zta.py&#x27; -ex &#x27;info line vector_add_done&#x27; \
+    -ex &#x27;zta symbols vadd&#x27; -ex &#x27;zta break vector_add.m:29&#x27; -ex &#x27;info breakpoints&#x27;
+)</code></pre>
+<p><code>-q</code> omits the startup banner. <code>-nx</code> skips initialization files. <code>-ex</code> runs one command in sequence. <code>-batch</code> exits at the end of the command list and reports command errors. Check the expected symbols in the output as well as the status code.</p>
+<h2 id="6-ztachip-gdb-reference">6. ZTACHIP GDB reference</h2>
+<p>Use this section for breakpoints and inspection. Continue to <a href="#7-read-the-trace-and-measure-a-kernel">trace and profiles</a>, <a href="#8-automate-gdb-and-collect-json">structured replies</a> or <a href="#9-freeze-the-hw-simulator-with-signal-tap">Signal Tap</a> for the other command groups.</p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/tools/gdb/zta.py">tools/gdb/zta.py</a> registers the common RV32 commands. <code>[ARG]</code> in a syntax table means optional. In a real variable expression, brackets select an actual array index. Use zero-based indices, decimal or <code>0x</code> hex for addresses and coordinates. Trace window lengths are decimal. Keep symbol expressions together without spaces. Use the exact spelling and case shown by GDB.</p>
+<h3 id="61-help-status-and-source-mapping">6.1 Help, status and source mapping</h3>
+<table>
+<tr><th>Command</th><th>Arguments and effect</th></tr>
+<tr><td><code>zta</code></td><td>Print short usage for the core commands. <code>help zta</code> also lists loaded extensions. <code>help zta pcore</code> shows the full signature for one command.</td></tr>
+<tr><td><code>zta status</code></td><td>Read the number of free DP instruction slots, pending indications and the circular trace state. Report snapshot support, wrapping, first-write or completion support and compact mode when available. Leaves both FIFOs intact.</td></tr>
+<tr><td><code>zta break FILE.m:LINE</code></td><td>Find a <code>&gt;</code> instruction and set a RISC-V breakpoint on its generated macro. Use a positive source line. A continuation line maps to the instruction start. If a basename is ambiguous, use a path such as <code>apps/resize/kernels/resize.m:226</code>.</td></tr>
+<tr><td><code>zta where</code></td><td>Show the selected frame’s PC, function, original instruction, generated file and macro when mapped. A stop in the test or ordinary C++ source reports that it is outside generated kernel code.</td></tr>
+</table>
+<p><strong>Try an instruction breakpoint.</strong> Start a separate session with <code>make sim TEST_KERNEL=simple TAP=manual</code>. Run the following before the benchmark begins.</p>
+<pre data-lang="gdb"><code>zta break vector_add.m:29
+enable once $bpnum
+continue
+zta where
+info breakpoints
+zta status
+zta log 8</code></pre>
+<p>In this checkout, <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/simple/kernels/vector_add.m#L29">line 29</a> maps to <code>vector_add.m.c:33</code> and <code>ZTA_EXE_29()</code>. The original line is a source label. The generated C location is what GDB resolves through DWARF. If optimization produces several locations, some can be skipped or split into exact PC breakpoints. Use <code>info breakpoints</code> to check. End this diagnostic session and run <code>make verify TEST_KERNEL=simple</code> again before trusting the performance checks.</p>
+<p><strong>Reading the ELF.</strong> The compiler assigns one-based module and command numbers. <code>LOG_ID = (module &lt;&lt; 9) | command</code>. Module numbers run from 1 to 127, commands from 1 to 511. One source instruction can issue more than one command. Reordering modules can renumber tags. IDs are meaningful with the matching ELF. For example, this build maps 7171 to <code>vector_add.m:29</code>.</p>
+<pre data-lang="bash"><code>(
+  set -eu
+  elf=tools/verilator/build/simple/firmware/simple.elf
+  readelf -SW &quot;$elf&quot; | grep -F &#x27;.zta.&#x27;
+  readelf -p .zta.trace &quot;$elf&quot; | grep -F &#x27;vector_add.m:&#x27;
+  readelf -p .zta.symbols &quot;$elf&quot; | grep -F &#x27;vadd::&#x27;
+)</code></pre>
+<p><code>.zta.trace</code> maps hardware tags to source. <code>.zta.symbols</code> describes private, shared and accumulator variables. <code>.zta.iregs</code> contains named integer and pointer slots when emitted. Ordinary C/C++ types and structure offsets come from DWARF. Preserve the unstripped ELF, matching original and generated sources, and <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/HW/src/config.vhd">hardware configuration</a>.</p>
+<h3 id="62-select-and-inspect-pcore-symbols">6.2 Select and inspect PCORE symbols</h3>
+<p>Two accelerator contexts are called HARTs in the scheduler and VMs in the CLI. They are distinct from native GDB threads. A PCORE is a processing core inside a context. Each worker thread operates on vector lanes. Shared storage belongs to the selected VM and core, with no thread dimension.</p>
+<table>
+<tr><th>Command</th><th>Interpretation</th></tr>
+<tr><td><code>zta vm [N]</code></td><td>Select HART 0 or 1.</td></tr>
+<tr><td><code>zta core [N]</code></td><td>Select a zero-based core. The selector accepts 0–31. The read checks the actual hardware count, four in the default build.</td></tr>
+<tr><td><code>zta thread [N]</code></td><td>Select thread 0–15. A compact eight-thread class only permits 0–7 on read.</td></tr>
+<tr><td><code>zta symbols [TEXT]</code></td><td>List ELF variables whose qualified names contain the case-sensitive substring. Shows dimensions, storage kind, base element, vector slot, lane count or register. No target read is required.</td></tr>
+<tr><td><code>zta print CLASS::NAME [TYPE]</code></td><td>Read the chosen symbol in the selected context. For duplicate class names use <code>FILE.m!CLASS::NAME</code>. Supply indices to select a row, vector or lane.</td></tr>
+<tr><td><code>zta print PTR-&gt;FIELD [TYPE]</code></td><td>Read a numeric scratch field using a variable in the selected RV32 frame. Also accepts <code>TYPE@OFFSET-&gt;FIELD</code>.</td></tr>
+</table>
+<p>The three selectors start at zero. Each without an argument prints the current selection. Changing one leaves the other two unchanged. Set all three explicitly in scripts. Raw reads below take their own coordinates. An ELF symbol tells you where storage was allocated. Other kernels may have overwritten that storage since the operation of interest.</p>
+<p>At <code>resize_done</code> in <code>make sim TEST_KERNEL=resize</code>, try the following after <code>resize-check</code>.</p>
+<pre data-lang="gdb"><code>zta symbols resize_box
+zta vm 0
+zta core 0
+zta thread 0
+zta print resize_box::scale
+zta print resize_box::p_out
+zta print resize_box::outbuf[0] x16
+zta print resize_box::_A[0] x32
+zta pcore 0 0 shared 520 8 x16
+zta ireg 0 0 0 0 i13
+zta preg 0 0 0 1 x13</code></pre>
+<p>In the tested build, <code>scale</code> was I0 = 8. <code>p_out</code> was P1 = <code>0x1041</code>. Bit 12 selects shared memory. The low 12 bits give vector index 65. With eight elements per vector, element 520 starts <code>outbuf[0]</code>. Check this mapping in your ELF. Pointer reads do not dereference the value.</p>
+<p>For vector arrays the final optional index selects a lane. <code>zta print vadd::z</code> reads all four vectors, <code>zta print vadd::z[0]</code> reads eight lanes, and <code>zta print vector_add.m!vadd::z[0][0]</code> reads one value. A symbol read shows at most 256 elements. Narrow large arrays by indexing. Temporary operands with no persistent class symbol cannot be recovered by name.</p>
+<h3 id="63-raw-memory-and-register-commands">6.3 Raw memory and register commands</h3>
+<p>Halt all CPU threads before reading accelerator state. <code>127/127</code> free slots alone does not prove completion. The reader checks the busy flag and FIFO, waits briefly for two quiet samples, then checks again. A read can be refused if a task arrives or a device lacks the required inspection capability. Prefer a known post-completion breakpoint. Use one debugger per target.</p>
+<table>
+<tr><th>Syntax</th><th>Units, defaults and limits</th></tr>
+<tr><td><code>zta pcore VM CORE THREAD [INDEX [COUNT [TYPE]]]</code></td><td>Private 16-bit elements by index. Default index 0, count 8, type <code>i16</code>. Thread 0–15 has indices 0–127. For the eight-thread layout use <code>T/8</code>, T = 0–7, indices 0–255.</td></tr>
+<tr><td><code>zta pcore VM CORE shared [INDEX [COUNT [TYPE]]]</code></td><td>Shared 16-bit elements, indices 0–2047. Same defaults. Both PCORE forms allow 1–256 elements within the selected area. Formats are <code>i16</code>, <code>u16</code>, <code>x16</code>, <code>fp16</code> and <code>bf16</code>.</td></tr>
+<tr><td><code>zta xreg VM CORE THREAD SLOT [TYPE]</code></td><td>Read one eight-lane accumulator vector. Slots 0–7 for 16 threads, 0–15 with <code>T/8</code>. Each lane is 32 bits. Default <code>i32</code>, also <code>u32</code> or <code>x32</code>. Rows are labeled <code>slot.lane</code>.</td></tr>
+<tr><td><code>zta ireg VM CORE THREAD [SLOT [TYPE]]</code></td><td>Read I0–I3 or one slot 0–3. Default signed <code>i13</code>. Use a numeric thread 0–15.</td></tr>
+<tr><td><code>zta preg VM CORE THREAD [SLOT [TYPE]]</code></td><td>Read P0–P3 or one slot 0–3. Default <code>x13</code>. Raw integer and pointer commands accept <code>i13</code>, <code>u13</code>, <code>x13</code> and their <code>16</code> aliases. Values remain 13 bits. Provide a slot before the type.</td></tr>
+<tr><td><code>zta sram BYTE_OFFSET [COUNT [TYPE]]</code></td><td>Scratch address in bytes. Either 0–32767 or <code>0x40000000</code>–<code>0x40007fff</code>. Default 8 elements of <code>x32</code>. Count 1–256. Respect element alignment and keep the entire range inside 32 KiB.</td></tr>
+</table>
+<p><code>i</code> means signed integer, <code>u</code> unsigned and <code>x</code> hexadecimal. Scratch supports these three formats at 8, 16 and 32 bits, plus <code>fp16</code>, <code>bf16</code> and <code>fp32</code>. Changing a format reinterprets bytes. It does not convert the underlying data.</p>
+<pre data-lang="gdb"><code>zta pcore 0 0 0 24 8 x16
+zta pcore 1 0 shared 8 8 i16
+zta xreg 0 0 0 0 x32
+zta ireg 0 0 0
+zta preg 0 0 0
+zta sram 0 8 i32
+zta sram 0x40003000 8 fp32</code></pre>
+<p>Use <code>zta pcore 0 0 3/8 0 8 i16</code> or <code>zta xreg 0 0 3/8 8 x32</code> only for a compact worker layout. A named integer can occupy a P register. Check <code>zta symbols</code> for the actual allocation and the declared pointer scale. The hardware probe implements readback using a selector. Random register writes can interfere with the application.</p>
+<h3 id="64-scratch-structures-and-ddr-variables">6.4 Scratch structures and DDR variables</h3>
+<table>
+<tr><th>Command</th><th>Result</th></tr>
+<tr><td><code>zta fields PTR</code></td><td>Read the pointer value in the selected frame and list named fields, types and byte offsets from the start of scratch.</td></tr>
+<tr><td><code>zta fields TYPE@OFFSET</code></td><td>Compute the same layout from a known DWARF type and byte base, even if the pointer variable was optimized out.</td></tr>
+<tr><td><code>zta print ws-&gt;y2[0]</code></td><td>Read a complete row using its declared numeric type.</td></tr>
+<tr><td><code>zta print projection_ws@0-&gt;o[0][0] x32</code></td><td>Reinterpret two adjacent 16-bit values as one aligned 32-bit word.</td></tr>
+</table>
+<p>In the <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/llm/kernels/vlm.m">vision projection kernel</a>, <code>ws</code> is a scratch pointer and offset zero is valid. With the corresponding kernel linked, use <code>zta break vlm.m:347</code>, continue to the projection barrier, then check <code>zta where</code>. Wait for idle and inspect the workspace before reuse.</p>
+<pre data-lang="gdb"><code>zta fields projection_ws@0
+zta print projection_ws@0-&gt;y2[0][0]
+zta sram 0x3000 1 fp32
+zta print projection_ws@0-&gt;scale[0]
+zta sram 0x48c0 1 fp32</code></pre>
+<p>The symbolic and raw values in each pair should agree. The type describes 18,816 bytes in this build. If <code>ws</code> is available, <code>zta fields ws</code> and <code>zta print ws-&gt;scale[0]</code> use the current frame. Use a single <code>-&gt;</code> followed by field names, dots and zero-based constant array indices. Bit fields, pointer chasing and dynamic indices are unsupported. An explicit format must divide the selected byte range exactly and be naturally aligned.</p>
+<p><strong>DDR uses ordinary GDB.</strong> Use <code>p &amp;data.z[0]</code> for the array address, <code>p data.z[0]</code> for the first result, <code>p ptr</code> for a pointer value and <code>p &amp;ptr</code> for the storage holding that pointer. Read with <code>x/8hd ptr</code> or <code>x/16xb &amp;data.z[0]</code>. A low integer can be a scratch offset or a CPU address. Resolve the address space from the declaration and call site before reading. There is no <code>zta ddr</code> command.</p>
+<p>At the clean <code>vector_add_done</code> stop, export exactly the output bytes with the following GDB command. In a simulator session this writes under <code>tools/verilator/build/simple</code>.</p>
+<pre data-lang="gdb"><code>dump binary memory build/simple/z.bin &amp;data.z[0] (&amp;data.z[0]+20480)</code></pre>
+<p>Check for 40,960 bytes. Interpret pairs as little-endian signed INT16. Replace the hard-coded bound if the vector length changes.</p>
+<h2 id="7-read-the-trace-and-measure-a-kernel">7. Read the trace and measure a kernel</h2>
+<h3 id="71-capture-and-inspect-events">7.1 Capture and inspect events</h3>
+<p>All trace and profiling commands require a halted RV32 target. The current design uses a circular buffer containing the newest 127 records. Start with <code>zta status</code>. Look for <code>snapshot reads</code> and <code>DP first writes</code>. For every command below, <code>N</code> is a decimal <strong>record count</strong> from 1 through 127. Omitting it selects all retained records. One record can produce several displayed events.</p>
+<table>
+<tr><th>Command</th><th>Effect</th></tr>
+<tr><td><code>zta log</code></td><td>Read the retained history from oldest to newest. Modern snapshot reads preserve the records.</td></tr>
+<tr><td><code>zta log N</code></td><td>Show the newest N records in chronological order. Try <code>zta log 12</code> at a breakpoint.</td></tr>
+<tr><td><code>zta log on</code></td><td>Resume recording without discarding history. It does not resume the CPU.</td></tr>
+<tr><td><code>zta log off</code></td><td>Pause recording and keep history. Later activity is absent until recording resumes.</td></tr>
+<tr><td><code>zta log clear</code></td><td>Discard captured records and the overwrite warning. Recording remains in its current state. Save evidence before clearing.</td></tr>
+</table>
+<p><strong>To isolate a new test</strong>, stop at a known idle boundary, save the old log, clear it, ensure recording is on, and run to a named completion point. Do not clear, pause or step through an existing benchmark that relies on an uninterrupted trace.</p>
+<p>The Cycle column starts at the first timed record in the selected window. A short window and the full log can show different cycle numbers for the same event. The 17-bit timer wraps every 131,072 clocks. The decoder assumes consecutive timed records are less than one wrap apart. A long halt or quiet interval can make elapsed time ambiguous. PRINT records carry data and have no timestamps.</p>
+<p>The VM column identifies the issuing context when available. DDR busy flags are shared. A transfer descriptor can be attributed to a HART, but one DDR busy interval can cover multiple transfers. <code>active at first sample</code> means work may have started before the retained window. <code>launched while busy</code> means more than one launch can share a busy interval. A single final idle transition does not prove each launch’s finish time.</p>
+<p>A snapshot waits briefly for activity to settle, then captures the trace even if the accelerator remains busy. In the simulator, debugger reads can advance hardware clocks. If the log reports that the accelerator is still active, label the snapshot as partial. On a legacy consuming FIFO, stop recording before reading, preserve the first dump and avoid indexed reads, profiling or repeated polling of the log.</p>
+<h3 id="72-choose-a-profiling-report">7.2 Choose a profiling report</h3>
+<table>
+<tr><th>Command</th><th>What to look for</th></tr>
+<tr><td><code>zta profile [N]</code></td><td>Busy clocks and percent for compute and memory. Transfer rows also show active time and width-weighted bandwidth.</td></tr>
+<tr><td><code>zta profile source [N]</code></td><td>Count, minimum, maximum, average and total cycles for complete, unambiguous PCORE and FPU intervals across both VMs. Partial, overlapping or untagged spans appear separately. Transfer rows count issues by source.</td></tr>
+<tr><td><code>zta profile overlap [N]</code></td><td>Simultaneous PCORE and DDR, PCORE and FPU, FPU and DDR, both VMs, and all monitored units idle. DDR combines reads and writes. VM activity covers compute and local memory.</td></tr>
+<tr><td><code>zta profile stalls [N]</code></td><td>PCORE and FPU idle gaps with concurrent units and all-idle clocks. A gap touching a window edge can extend beyond it. Concurrent activity alone does not identify the cause.</td></tr>
+<tr><td><code>zta profile pending [N]</code></td><td>Group issue-to-first-write waits by tag, HART and route. Reports measured and missing samples separately.</td></tr>
+<tr><td><code>zta profile pending [N] --json</code></td><td>Same snapshot as a machine-readable report, plus individual transfers and estimated read timing. <code>json</code> is also accepted.</td></tr>
+<tr><td><code>zta profile all [N]</code></td><td>Run the five text reports on a single full-capture snapshot. Use this to compare reports over exactly the same interval.</td></tr>
+</table>
+<p><strong>Choose a compatible capture.</strong> The <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/simple/test/setup.gdb">simple setup</a> selects compact capture on supported hardware to preserve the full benchmark. Memory edges between transaction events are omitted. Use <code>zta profile source</code>, <code>zta profile pending</code> and the AXI CSV there. Summary, overlap, stalls and all reject compact traces. <code>TAP=manual</code> still loads the setup file. Use a fresh <code>resize</code> or <code>delta</code> session to exercise full capture. Clearing the ring does not reset the capture mode.</p>
+<p>Most profiles need two timed samples at distinct cycles. The window spans the first to last timed sample. Activity after the last sample is not extrapolated to the breakpoint. Time uses <code>main_clock_c</code> from <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/HW/src/config.vhd">config.vhd</a>, with 125 MHz as the fallback. Convert cycles to microseconds by multiplying by 1,000,000 and dividing by the clock frequency. Check that frequency against the hardware or simulator settings.</p>
+<h3 id="73-distinguish-waiting-from-data-movement">7.3 Distinguish waiting from data movement</h3>
+<p><strong>Pending</strong> starts at dispatch and ends at the first accepted destination write observed by the Data Plane (DP). It includes startup and queueing. This marker does not establish when the last byte reached external memory. The decoder compensates for the observation pipeline and estimates the first read up to four clocks before the first write, never before issue.</p>
+<p>The hardware tracks PCORE and scratch destinations separately per HART. Both HARTs share the DDR write counter. If a newer request supersedes a pending one, a marker is missing, logging was interrupted or the ring wrapped, the delay can be unknown. Never count an unknown as zero or assign the next idle edge to an arbitrary transaction. The log can measure a wait without measuring the transfer’s complete duration.</p>
+<table>
+<tr><th>Metric</th><th>How to interpret it</th></tr>
+<tr><td>Busy</td><td>Fraction of the sampled window with the engine busy. Includes pending time. The same engine active on both HARTs counts once. Different rows can overlap and sum above 100%.</td></tr>
+<tr><td>Active</td><td>Fraction attributed to moving data after excluding pending. Missing or ambiguous edges can give a range.</td></tr>
+<tr><td>Bandwidth</td><td>Active intervals weighted by endpoint bus width divided by the maximum DP bus width. Each endpoint is evaluated separately.</td></tr>
+<tr><td>Pending total</td><td>Sum of measured issue delays. Overlapping waits add together. It is possible for the total to exceed the observation window.</td></tr>
+</table>
+<p>In <code>DDR V8 X2 -&gt; PCORE V8 X2</code>, V8 means eight elements and X2 means two bytes per element. Each element is 16 bits and the endpoint is 128 bits wide. V8 X1 uses 8-bit elements on a 64-bit endpoint. With a 128-bit maximum, 400 active clocks at 64 bits in a 1,000-clock window give 40% active time and 20% bandwidth. A dash means unavailable. Preserve the bounds when the CLI displays a range.</p>
+<h3 id="74-verify-a-performance-hypothesis">7.4 Verify a performance hypothesis</h3>
+<p>Use the same workload, revision, clock and DDR model for the baseline and candidate. Make one change at a time. A timing improvement only counts after the numerical check still passes.</p>
+<ul>
+<li><strong>High compute utilization with little idle time.</strong> Compare <code>zta profile source</code> for the same launch counts. Check inner-loop work, vector lane use and redundant operations.</li>
+<li><strong>Low compute utilization with sustained memory activity.</strong> Compare transfer width and traffic volume. Check contiguity, reuse and tile shape. Test whether the second HART overlaps transfers with computation.</li>
+<li><strong>High busy time with low active time.</strong> Inspect the pending groups, measured coverage and queue order. A high total may simply mean more transfers. Compare averages and counts as well.</li>
+<li><strong>Long all-idle gaps.</strong> Inspect the RISC-V submission loop and synchronization points. Check for an incomplete trace before blaming firmware.</li>
+</ul>
+<p>For <code>simple</code>, <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/simple/test/check.py">check.py</a> filters accepted AXI beats to the input and output arrays. Active cycles are the union of read and write cycles. In one run, 6,090 of 7,374 cycles contained a read, a write or both (82.6%). Subtract simultaneous cycles once when combining reads and writes. Use raw counts because the displayed percentages are rounded. The payload is <code>20480 × 3 × 2 = 122880</code> bytes. The printed efficiency uses the busier data channel for this two-read, one-write workload. The AXI measurement and the DP profile use different windows and signals. Neither directly measures physical DDR pin utilization.</p>
+<pre data-lang="bash"><code>VERIFY_TIMEOUT=600 make verify TEST_KERNEL=simple DDR=&quot;--profile gen1 --strict-axi&quot;
+VERIFY_TIMEOUT=600 make verify TEST_KERNEL=simple DDR=&quot;--profile ghrd&quot;</code></pre>
+<p>The default kernel model is <code>gen1</code>, 800 MT/s ×32. <code>ghrd</code> models the Arty memory interface at about 666.7 MT/s ×16. The internal AXI width remains 128 bits. <code>--strict-axi</code> makes a 4 KiB burst crossing fail. Save <code>tools/verilator/build/simple/axi.csv</code>, <code>axi.csv.json</code>, the <code>axi-x32.svg</code> or <code>axi-x16.svg</code> timeline and stdout <strong>before the next run</strong>. The CSV is overwritten. See <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/tools/verilator/README.md#choose-a-ddr-configuration">model options and limitations</a>.</p>
+<h2 id="8-automate-gdb-and-collect-json">8. Automate GDB and collect JSON</h2>
+<h3 id="81-run-a-test-with-an-exit-condition">8.1 Run a test with an exit condition</h3>
+<p>Prefer <code>make verify</code> for a routine regression. Use Bash <code>pipefail</code> when piping through <code>tee</code> so a failing Make process cannot be hidden. Require both process success and the expected test result. As a second check, save the revision, build selection and exact comparison.</p>
+<pre data-lang="bash"><code>(
+  set -euo pipefail
+  mkdir -p build/agent
+  git rev-parse HEAD &gt; build/agent/revision.txt
+  git status --short &gt; build/agent/worktree.txt
+  make config TARGET=verilator TEST_KERNEL=resize &gt; build/agent/config.txt
+  VERIFY_TIMEOUT=600 make verify TEST_KERNEL=resize 2&gt;&amp;1 | tee build/agent/resize.log
+  grep -Fx &#x27;PASS resize, 6144 pixels checked against the PC reference&#x27; build/agent/resize.log
+)</code></pre>
+<p>Use the module’s actual pass line. For default verification this is <code>PASS NAME, one complete iteration</code>. A line containing only <code>PASS</code> on UART covers one completed module. The next module can still fail.</p>
+<h3 id="82-capture-a-validated-pending-report">8.2 Capture a validated pending report</h3>
+<p>This example runs unattended on a provisioned Linux worker with GNU <code>timeout</code>. It uses the normal simulator launcher, setup and AXI trace. The small wrapper adds <a target="_blank" rel="noopener noreferrer" href="https://sourceware.org/gdb/current/onlinedocs/gdb.html/Mode-Options.html">GDB batch mode</a>. <code>TAP=manual</code> leaves execution under the control of the supplied command file. Run it from the repository root. It writes only under <code>build/agent/simple</code> in addition to the usual build outputs.</p>
+<pre data-lang="bash"><code>(
+  set -eu
+  unset TRIGGER
+  export ZTA_CAPTURE=&quot;$PWD/build/agent/simple&quot;
+  mkdir -p &quot;$ZTA_CAPTURE&quot;
+  RVGDB=&quot;$(make -s zta-gdb TARGET=verilator)&quot;
+  export RVGDB
+  test -x &quot;$RVGDB&quot;
+  cat &gt; &quot;$ZTA_CAPTURE/gdb-batch&quot; &lt;&lt;&#x27;SH&#x27;
+#!/bin/sh
+exec &quot;$RVGDB&quot; -batch &quot;$@&quot; -x &quot;$ZTA_CAPTURE/capture.gdb&quot;
+SH
+  chmod +x &quot;$ZTA_CAPTURE/gdb-batch&quot;
+  cat &gt; &quot;$ZTA_CAPTURE/capture.gdb&quot; &lt;&lt;&#x27;GDB&#x27;
+continue
+vector-add-check
+python
+import gdb, json, os
+from pathlib import Path
+raw = gdb.execute(&quot;zta profile pending 127 --json&quot;, to_string=True)
+r = json.loads(raw)
+if r.get(&quot;schema&quot;) != &quot;zta.pending.v1&quot; or &quot;error&quot; in r:
+    raise gdb.GdbError(str(r.get(&quot;error&quot;, &quot;unexpected schema&quot;)))
+out = Path(os.environ[&quot;ZTA_CAPTURE&quot;])
+(out / &quot;pending.json&quot;).write_text(json.dumps(r, indent=2) + &quot;\n&quot;)
+s = r[&quot;summary&quot;]
+if r[&quot;window&quot;][&quot;wrapped&quot;] or not r[&quot;first_writes&quot;]:
+    raise gdb.GdbError(&quot;Need a complete first-write capture&quot;)
+if not s[&quot;measured&quot;] or s[&quot;missing&quot;] or s[&quot;measured&quot;] != s[&quot;count&quot;]:
+    raise gdb.GdbError(&quot;Incomplete first writes. Inspect pending.json.&quot;)
+print(&quot;MEASURED&quot;, s[&quot;measured&quot;], &quot;MAX&quot;, s[&quot;max_cycles&quot;])
+end
+detach
+GDB
+  rm -f &quot;$ZTA_CAPTURE/pending.json&quot;
+  timeout --signal=INT --kill-after=30s 600s make sim TEST_KERNEL=simple TAP=manual GDB=&quot;$ZTA_CAPTURE/gdb-batch&quot; \
+    &gt; &quot;$ZTA_CAPTURE/session.log&quot; 2&gt;&amp;1 || { tail -40 &quot;$ZTA_CAPTURE/session.log&quot;; exit 1; }
+  grep -F &#x27;PASS simple, 20480 INT16 sums checked&#x27; &quot;$ZTA_CAPTURE/session.log&quot;
+  test -s &quot;$ZTA_CAPTURE/pending.json&quot;
+  python3 - &quot;$ZTA_CAPTURE/pending.json&quot; &lt;&lt;&#x27;PY&#x27;
+import json, sys
+r = json.load(open(sys.argv[1]))
+print(r[&quot;window&quot;], r[&quot;summary&quot;], r[&quot;warnings&quot;])
+for g in r[&quot;groups&quot;][:5]:
+    print(g[&quot;source&quot;], g[&quot;hart&quot;], g[&quot;src&quot;], g[&quot;dst&quot;],
+          g[&quot;measured&quot;], g[&quot;missing&quot;], g[&quot;total_cycles&quot;])
+PY
+)</code></pre>
+<p>Inspect <code>build/agent/simple/session.log</code> for the simulator, debugger and numerical results. <code>pending.json</code> contains just the parsed report. The script removes its previous report first, checks the schema and error field, requires a successful comparison and rejects missing first writes for this <strong>specific</strong> benchmark. A short or wrapped capture in another test can legitimately contain unknowns. Report those gaps separately. Do not treat them as numerical failures.</p>
+<p>For a new module, prefer a local <code>test/verify.gdb</code> if the extra check should always run. If a test needs a completion hook inside the module, set its temporary breakpoint before continuing. A breakpoint at <code>kernel_passed</code> is useful when the complete runner comparison is required. A module without a custom setup has no <code>vector-add-check</code>. Reuse <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/tools/verilator/verify.gdb">the default verifier’s PC check</a> and substitute only your test-specific assertions.</p>
+<h3 id="83-interpret-ztapendingv1">8.3 Interpret zta.pending.v1</h3>
+<p><code>zta profile pending 127 --json</code> emits one JSON object. Capture the command result with <code>gdb.execute(..., to_string=True)</code> inside GDB because stdout from Make and the simulator contains other text. Validate the schema before reading fields. A valid JSON reply can still contain <code>error</code>. A malformed command can produce a GDB error instead.</p>
+<table>
+<tr><th>Field</th><th>Interpretation</th></tr>
+<tr><td><code>schema</code>, <code>error</code></td><td>Expect <code>zta.pending.v1</code>. If <code>error</code> is present, fail the measurement and retain its message.</td></tr>
+<tr><td><code>window</code></td><td><code>records</code> selected, <code>available</code> retained, <code>timed</code> timed samples, <code>cycles</code> observed span, <code>hz</code>, <code>clock_source</code>, <code>timer_bits</code>, <code>wrapped</code>, <code>recording</code> and <code>compact</code>.</td></tr>
+<tr><td><code>first_writes</code>, <code>read_lead_cycles</code>, <code>warnings</code></td><td>Hardware support, read-start estimation parameter and reasons to qualify the result.</td></tr>
+<tr><td><code>summary</code></td><td><code>count</code> issue records, <code>measured</code> known waits, <code>missing</code> unknown waits, <code>min_cycles</code>, <code>max_cycles</code>, <code>avg_cycles</code> and <code>total_cycles</code> over known values. Empty statistics can be null.</td></tr>
+<tr><td><code>groups[]</code></td><td>Same statistics per <code>log_id</code>, <code>hart</code>, <code>src</code> and <code>dst</code> with a <code>source</code> label when resolved. Sorted by decreasing known total with unknown totals last.</td></tr>
+<tr><td><code>transfers[]</code></td><td>Individual issues with the same identifying fields and <code>issue_cycle</code>, <code>first_write_cycle</code>, <code>pending_cycles</code>, <code>estimated_first_read_cycle</code>, <code>estimated_read_pending_cycles</code>, <code>read_bus_bits</code>, <code>read_data_bits</code>, <code>write_bus_bits</code> and <code>write_data_bits</code>.</td></tr>
+</table>
+<p>For a measured transfer, <code>pending_cycles = first_write_cycle - issue_cycle</code>. Null means unavailable. Use <code>measured + missing = count</code> as a consistency check. Compare groups by source, route and HART with a matching workload. Avoid joining unrelated builds on numeric ID alone.</p>
+<p>In one unmodified <code>simple</code> run the snapshot held 82 records, including 31 transfers with 31 measured first writes. The ten vector blocks issue two input reads and one output write each. The additional transfer loads the PCORE program. These counts describe that build. A change to the schedule can legitimately change them.</p>
+<p>Here is one entry from <code>transfers</code> in that run.</p>
+<pre data-lang="json"><code>{
+  &quot;log_id&quot;: 7169,
+  &quot;hart&quot;: 0,
+  &quot;source&quot;: &quot;vector_add.m:22&quot;,
+  &quot;src&quot;: &quot;DDR&quot;,
+  &quot;dst&quot;: &quot;PCORE&quot;,
+  &quot;issue_cycle&quot;: 1176,
+  &quot;first_write_cycle&quot;: 1220,
+  &quot;pending_cycles&quot;: 44,
+  &quot;estimated_first_read_cycle&quot;: 1216,
+  &quot;estimated_read_pending_cycles&quot;: 40,
+  &quot;read_bus_bits&quot;: 128,
+  &quot;read_data_bits&quot;: 16,
+  &quot;write_bus_bits&quot;: 128,
+  &quot;write_data_bits&quot;: 16
+}</code></pre>
+<p>At <code>vector_add.m:22</code>, HART 0 waited <code>1220 − 1176 = 44</code> clocks for the first write into PCORE memory. The estimated read wait was 40 clocks. Use 44 for comparisons of measured pending time. Neither value tells you the duration of the entire transfer.</p>
+<h3 id="84-optional-structured-inspection">8.4 Optional structured inspection</h3>
+<p>The GDB-side <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/tools/vscode/zta_panel.py">panel adapter</a> can also run without VS Code. It is an internal interface tied to the checkout. Prefer the versioned pending report for automated timing comparisons. In an active <code>make sim</code> session with <code>zta.py</code> already loaded, run <code>source ../vscode/zta_panel.py</code> once. From the project root the path is <code>tools/vscode/zta_panel.py</code>.</p>
+<p>The reply line begins with <code>ZTA_UI </code> followed by JSON. Ignore preceding notices, parse the suffix, then check for both top-level and per-row errors. The adapter accepts restricted names, field selectors and constant array indices. Do not pass function calls.</p>
+<table>
+<tr><th>Command</th><th>Reply and limits</th></tr>
+<tr><td><code>zta-ui idle</code></td><td>A boolean after a short check for idle hardware. Retry within a bounded interval if false.</td></tr>
+<tr><td><code>zta-ui snapshot</code></td><td>One decoded activity snapshot with rows, items, usage, warnings, capture flags and timing. Some fields are empty in compact capture.</td></tr>
+<tr><td><code>zta-ui objects</code></td><td>Qualified symbols with base, thread count, lane count and dimensions. May also include the hardware core count, test name and current site.</td></tr>
+<tr><td><code>zta-ui symbols</code></td><td>Compact list of symbol names, kinds, dimensions and lane widths.</td></tr>
+<tr><td><code>zta-ui grid VM CORE THREAD NAME FIRST COUNT</code></td><td>Flat raw element page for a fully qualified name. Zero-based first element. Up to 64 PCORE values or 8 XREGISTER lanes, one for an integer or pointer.</td></tr>
+<tr><td><code>zta-ui probe VM CORE THREAD EXPR [TYPE]</code></td><td>Selects the coordinates and returns the text of <code>zta print</code> as JSON. The selection persists.</td></tr>
+<tr><td><code>zta-ui host [EXPR ...]</code></td><td>Frame arguments and locals, up to 64 names, plus up to 16 explicit watches.</td></tr>
+<tr><td><code>zta-ui members EXPR FIRST</code></td><td>Expand an aggregate starting at a zero-based member or index. Up to 32 entries per page.</td></tr>
+<tr><td><code>zta-ui memory ddr EXPR SIZE</code></td><td>Read 1–256 bytes from a DDR address or host expression. Use <code>&amp;</code> for a variable’s storage. Stay within populated memory on the actual target.</td></tr>
+<tr><td><code>zta-ui memory scratch EXPR SIZE</code></td><td>Read 1–256 bytes from a scratch offset, CPU scratch address or known field. Check the returned byte count near a boundary.</td></tr>
+</table>
+<p>For example, use these at <code>vector_add_done</code> after sourcing the adapter.</p>
+<pre data-lang="gdb"><code>zta-ui idle
+zta-ui grid 0 0 0 vector_add.m!vadd::z 0 8
+zta-ui host data.z[16384] &amp;data.z[0]
+zta-ui members data 0
+zta-ui memory ddr &amp;data.z[16384] 16
+zta-ui memory scratch 0 8
+zta-ui probe 0 0 0 vadd::x[0] x16</code></pre>
+<h2 id="9-freeze-the-hw-simulator-with-signal-tap">9. Freeze the HW simulator with Signal Tap</h2>
+<h3 id="91-gdb-commands-before-a-hold">9.1 GDB commands before a hold</h3>
+<p>An ordinary GDB stop gives source-level control of the CPU. Signal Tap freezes both simulated clocks, including the accelerator and DDR model. The <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/tools/verilator/tap_gdb.py">tap GDB commands</a> load during <code>make sim</code> and Verilator <code>make debug</code>. They are absent on PC Sim and FPGA.</p>
+<table>
+<tr><th>Command</th><th>Effect</th></tr>
+<tr><td><code>zta signals [FILTER]</code></td><td>List compiled probe names and widths, optionally filtered by substring.</td></tr>
+<tr><td><code>zta signal NAME [NAME ...]</code></td><td>Sample probes at the present GDB stop, for example <code>zta signal cpu.pc pcore.busy</code>.</td></tr>
+<tr><td><code>zta trigger EXPR</code></td><td>Arm a one-shot condition. Use <code>continue</code> to run. For example, <code>zta trigger rising pcore.busy</code>.</td></tr>
+<tr><td><code>zta triggers</code></td><td>List remaining triggers and any pending cycle limit.</td></tr>
+<tr><td><code>zta trigger clear</code></td><td>Cancel armed conditions.</td></tr>
+<tr><td><code>zta cycle [N]</code></td><td>Resume immediately and request a freeze after N run cycles, default 1, maximum 1,000,000. An earlier trigger or breakpoint can intervene.</td></tr>
+</table>
+<p>Examples include <code>falling vm0.pcore.busy</code>, <code>change dp.fifo.count</code>, <code>axi.rvalid &amp;&amp; !axi.rready</code> and <code>axi.read &amp;&amp; axi.write</code>. Use <code>rising</code> or <code>falling</code> for one-bit signals. Comparisons accept unsigned decimal and hex constants. AND binds more tightly than OR. There are no parentheses. Up to six triggers can be armed. Always quote a shell trigger expression.</p>
+<h3 id="92-inspect-a-hold-from-another-process">9.2 Inspect a hold from another process</h3>
+<p>For a single automated regression, run <code>make -C tools/verilator test-tap</code>. It exercises freezes, steps and triggers and compares the replayed AXI trace with an uninterrupted baseline. To investigate an individual event, start the following in <strong>terminal A</strong>.</p>
+<pre data-lang="bash"><code>make sim TEST_KERNEL=simple TRIGGER=&#x27;rising pcore.busy&#x27;</code></pre>
+<p>Wait for <code>Signal Tap frozen</code>. GDB is still waiting for the run request to finish. Open <strong>terminal B</strong> on the same worker, as the same user, in the same checkout.</p>
+<pre data-lang="bash"><code>python3 tools/verilator/tap.py --kernel simple --json --timeout 60 wait
+python3 tools/verilator/tap.py --kernel simple --json history 4 cpu.pc pcore.busy
+python3 tools/verilator/tap.py --kernel simple --json cycle 1
+python3 tools/verilator/tap.py --kernel simple --json release</code></pre>
+<p>Find the transition from 0 to 1 in the last two samples. The step advances one main clock unless another condition intervenes. <code>release</code> clears triggers and resumes execution. In terminal A wait for the comparison, then use <code>detach</code> and <code>quit</code>. If using <code>TAP=manual</code>, start execution yourself, and run the check yourself at the intended stop.</p>
+<table>
+<tr><th>Tap client command</th><th>Use while frozen</th></tr>
+<tr><td><code>status</code>, <code>history N NAME ...</code></td><td>Query once or read up to 16,384 samples, oldest first, including the triggering sample.</td></tr>
+<tr><td><code>signals</code>, <code>signal NAME ...</code>, <code>registers</code></td><td>Inspect compiled aliases, current values or CPU registers.</td></tr>
+<tr><td><code>memory ADDRESS [WORDS]</code></td><td>Read aligned physical memory. Dirty CPU cache lines can differ from backing memory.</td></tr>
+<tr><td><code>pcore VM CORE ROW</code>, <code>xreg VM CORE ROW</code>, <code>imu VM CORE THREAD</code></td><td>Read physical rows or integer and pointer registers. Row numbers here differ from the GDB symbol and element syntax.</td></tr>
+<tr><td><code>trigger EXPR</code>, <code>triggers</code>, <code>clear</code></td><td>Add, list or remove conditions.</td></tr>
+<tr><td><code>cycle N</code>, <code>continue</code>, <code>release</code></td><td>Step and hold, resume with remaining triggers, or clear triggers and resume.</td></tr>
+<tr><td><code>quit</code></td><td>Leave the tap client while the simulation remains frozen. Reconnect to release it.</td></tr>
+</table>
+<p>An unattended controller should release a held simulation in a cleanup handler. The client’s <code>--timeout</code> limits discovery only. A frozen simulation has no automatic release. Use <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/tools/verilator/test_tap.py">test_tap.py</a> as the controller example. Discover aliases before compiling with <code>make -C tools/verilator list-signals FILTER=axi</code>. For new aliases edit <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/tools/verilator/tap.probes">tap.probes</a> and rebuild. Generated internal RTL names can change. See <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/tools/verilator/SIGNAL_TAP.md">Signal Tap</a> for probe paths and sampling semantics.</p>
+<h2 id="10-diagnose-failures-and-finish-a-change">10. Diagnose failures and finish a change</h2>
+<h3 id="101-diagnose-a-failed-test">10.1 Diagnose a failed test</h3>
+<p>When the default verifier fails, it prints the test name and three error values before batch GDB exits. A failed numeric check, a timed-out simulation and a transport failure need different fixes. Save the full log and rerun the same inputs, commit, toolchain and DDR profile.</p>
+<p>For a module using the default scripts, such as <code>delta</code>, start <code>make sim TEST_KERNEL=delta</code>. At <code>main</code>, the setup has already armed <code>kernel_failed</code>. Set a second stop for success.</p>
+<pre data-lang="gdb"><code>info breakpoints
+tbreak *kernel_passed
+continue
+bt
+info registers pc sp
+p kernel_current
+p kernel_passes
+p kernel_error_index
+p kernel_expected
+p kernel_actual
+zta status
+zta log 30</code></pre>
+<p>Check the stopped function first. Interpret error variables only at <code>kernel_failed</code>. At <code>kernel_passed</code>, <code>kernel_passes</code> counts complete sweeps. For a custom verifier that fails before the firmware comparison, inspect the failing hook and its specific error. A host checker can reject a schedule even when the computed numbers are correct.</p>
+<table>
+<tr><th><code>kernel_error_index</code></th><th>Next step</th></tr>
+<tr><td>Zero or greater</td><td>First mismatch index supplied by this test. Read the source to translate flat offsets to row, channel, tile and lane. Check <code>kernel_expected</code> and <code>kernel_actual</code>.</td></tr>
+<tr><td>−1</td><td>Initialization failed. Compare HAL return values and target capabilities.</td></tr>
+<tr><td>−2</td><td>A <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/tests/test.h">legacy assertion</a> called <code>TEST_FAIL()</code>. <code>kernel_expected</code> contains the source line. Use the backtrace to identify the file.</td></tr>
+<tr><td>−3</td><td>A <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/base/newlib.c">runtime exit</a> occurred. <code>kernel_actual</code> contains the exit code.</td></tr>
+</table>
+<p>For the compact resize fixture, indices 0–4095 cover the horizontal image and 4096–6143 cover the vertical image. Subtract 4096 for the second image. Divide by 64 for the row and take the remainder for the column. Debug the horizontal pass first because it feeds the vertical pass.</p>
+<h3 id="102-recover-without-losing-evidence">10.2 Recover without losing evidence</h3>
+<table>
+<tr><th>Symptom</th><th>Check and action</th></tr>
+<tr><td>Wrong binary or missing test</td><td>Run <code>make config</code> with identical options. Check the entry point, selected flags and ELF. Inspect <code>test/test.cpp</code> and the generated <code>test_modules.h</code>.</td></tr>
+<tr><td>Host GDB reports <code>ptrace: Operation not permitted</code></td><td>The worker restricts native process tracing. Use native test exit codes and output assertions, or a worker approved for local debugging. The Verilator debugger uses a separate loopback connection.</td></tr>
+<tr><td><code>Undefined command: zta</code></td><td>Check <code>show architecture</code> and <code>pwd</code>. Use RV32 GDB with Python and the matching script. PC Sim uses native GDB.</td></tr>
+<tr><td>Missing source or macro</td><td>Verify the executable, <code>.m.c</code>, <code>.m.h</code> and original <code>.m</code> came from the same build. Point <code>zta break</code> to a real <code>&gt;</code> line. Inspect <code>info line</code>, <code>info breakpoints</code> and <code>disassemble /s</code>.</td></tr>
+<tr><td><code>&lt;optimized out&gt;</code></td><td>Select the right frame, inspect caller inputs or named buffers, or use a known scratch type and offset. RV32 remains optimized.</td></tr>
+<tr><td><code>Accelerator busy</code> or changing data</td><td>Stop after the caller waits and flushes the cache. Check that the right HART still owns the data. If progress stops, capture status and the last trace before reset.</td></tr>
+<tr><td><code>Trace history empty</code>, no tags or no pending results</td><td>Check <code>zta status</code>, <code>LOG_ENABLED</code> in <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/HW/src/config.vhd">hardware</a> and <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/base/config.h">software</a>, the matching ELF map and first-write capability. Resume recording before the next workload if needed.</td></tr>
+<tr><td>Timeout or silent GDB</td><td>Check whether the build started a simulator and printed <code>GDB ready</code>. Check for a Signal Tap hold, an unexpected breakpoint, an infinite runner or a stalled queue. Large RTL jobs can be slow.</td></tr>
+<tr><td>Simulator refuses a memory or breakpoint request</td><td>Check alignment, allocated buffer bounds and remaining breakpoint slots. Use a scratch read for scratch data. Avoid arbitrary MMIO reads because some registers have side effects.</td></tr>
+<tr><td>FPGA port or adapter failure</td><td>Verify the loaded design and ownership of the USB adapter, the selected server and its log. Only reset an authorized lab board.</td></tr>
+</table>
+<h3 id="103-regression-checks-by-change">10.3 Regression checks by change</h3>
+<p>Run the checks relevant to the changed files. These commands are independent. Save a log and exit status for each.</p>
+<table>
+<tr><th>Area</th><th>Command and scope</th></tr>
+<tr><td>Host HAL</td><td>Use <a href="#22-pc-sim-and-headless-tests">the two CTest checks</a>.</td></tr>
+<tr><td>Kernel</td><td><code>VERIFY_TIMEOUT=600 make verify TEST_KERNEL=simple</code> or the affected name and a suitable deadline. Verify all output elements, then build the same module for FPGA.</td></tr>
+<tr><td>GDB command decoder</td><td><code>&quot;$(make -s zta-gdb TARGET=verilator)&quot; -nx -batch -x tools/gdb/test_zta.py</code> replays debugger tests without a board.</td></tr>
+<tr><td>RTL tracing</td><td><code>sh tools/gdb/tests/run.sh</code> checks the trace logic with GHDL.</td></tr>
+<tr><td>RTL inspection</td><td><code>sh tools/gdb/tests/inspect.sh</code> checks PCORE, scratch and register readback.</td></tr>
+<tr><td>DDR model and SoC</td><td><code>make -C tools/verilator test</code> checks the memory model and CPU smoke cases.</td></tr>
+<tr><td>GDB transport</td><td><code>make -C tools/verilator test-gdb</code> runs the RV32 smoke ELF.</td></tr>
+<tr><td>Peripherals and runtime</td><td><code>make -C tools/verilator test-devices</code> and <code>make -C tools/verilator test-hal</code>.</td></tr>
+<tr><td>Signal Tap</td><td><code>make -C tools/verilator test-tap</code> compares frozen and uninterrupted execution.</td></tr>
+</table>
+<p>The HW simulator builds from the same ZTACHIP RTL sources as the FPGA. An agent can change supported logic, rebuild the model and rerun kernel tests in the cloud. The simulator includes adapters, timing models and floating-point approximations. Functional simulation cannot establish post-route timing, power, physical DDR behavior or peripheral operation.</p>
+<h3 id="104-report-the-result">10.4 Report the result</h3>
+<p>A reviewable result includes the Git revision and diff, target and mode, tool versions, input data or seed, error criterion, exact commands, exit codes, comparison counts and any first mismatch. Record whether the measurement used full or compact capture, the DDR profile, clock, window, missing samples and warnings. Distinguish an FPGA firmware build from a physical board run.</p>
+<pre data-lang="bash"><code>git diff --check
+git diff --stat
+git status --short</code></pre>
+<p>Review untracked files as well as diffs. Keep human-authored sources, fixtures and regression tests. Leave generated C, headers, PCORE images, ELFs, local wrappers and trace files out of the change unless explicitly requested. If a board or an input is unavailable, state exactly which checks remain.</p></div></div>
+<script>
+function navToggle() { document.body.classList.toggle('nav-hidden'); }
+// on a phone the panel starts hidden, so the document is what you see first
+if (window.matchMedia('(max-width:820px)').matches) {
+    document.body.classList.add('nav-hidden');
+}
+// choosing a section on a phone closes the panel again
+document.addEventListener('click', function (e) {
+    var link = e.target.closest && e.target.closest('.side a');
+    if (link && window.matchMedia('(max-width:820px)').matches) {
+        document.body.classList.add('nav-hidden');
+    }
+});
+</script>
+
+<script>
+(function () {
+    var heads = [].slice.call(document.querySelectorAll(
+                    '.main h2[id], .main h3[id], .main h4[id]')),
+        prev = document.getElementById('secprev'),
+        next = document.getElementById('secnext'),
+        OFF = 12,      // gap left above a heading once it has been jumped to
+        CUR = 40;      // a heading this near the top counts as the one being read
+    if (!heads.length || !prev || !next) { return; }
+
+    function top(el) {
+        return el.getBoundingClientRect().top + window.pageYOffset;
+    }
+    // index of the section being read, or -1 while above the first heading
+    function here() {
+        // With the sidebar hidden the toolbar sits above the reading column.
+        OFF = document.body.classList.contains('nav-hidden') ? 56 : 12;
+        CUR = OFF + 28;
+        var y = window.pageYOffset + CUR, at = -1;
+        for (var i = 0; i < heads.length; i++) {
+            if (top(heads[i]) <= y) { at = i; }
+        }
+        return at;
+    }
+    function label(el) {
+        return el.textContent.replace(/\s+/g, ' ').trim();
+    }
+    function go(y, hash) {
+        window.scrollTo(0, y);
+        if (hash) {
+            try { history.replaceState(null, '', hash); } catch (e) { /* file:// */ }
+        }
+        mark();
+    }
+    function step(dir) {
+        var i = here(), j;
+        if (i < 0) {                       // above the first heading
+            if (dir > 0) { go(top(heads[0]) - OFF, '#' + heads[0].id); }
+            return;
+        }
+        // part-way down a section, Previous returns to that section's heading
+        if (dir < 0 && window.pageYOffset + OFF - top(heads[i]) > CUR - OFF) {
+            go(top(heads[i]) - OFF, '#' + heads[i].id);
+            return;
+        }
+        j = i + dir;
+        if (j < 0) { go(0, ''); return; }   // back past the first: page top
+        if (j >= heads.length) { return; }
+        go(top(heads[j]) - OFF, '#' + heads[j].id);
+    }
+    // dim an arrow when there is nowhere to go, and name the target section
+    function mark() {
+        var i = here();
+        prev.classList.toggle('off', window.pageYOffset < 8);
+        next.classList.toggle('off', i >= heads.length - 1);
+        prev.title = i > 0 ? 'Previous section: ' + label(heads[i - 1])
+                           : 'Back to the top';
+        next.title = i < heads.length - 1
+                     ? 'Next section: ' + label(heads[i + 1]) : 'Next section';
+    }
+    window.secStep = step;
+    var pending = false;
+    window.addEventListener('scroll', function () {
+        if (pending) { return; }
+        pending = true;
+        window.requestAnimationFrame(function () { pending = false; mark(); });
+    });
+    mark();
+})();
+</script>
+<script>// Label a snippet with the environment that accepts its contents.
+(() => {
+    const labels = { tcl: 'Vivado Tcl Console', gdb: 'GDB', python: 'MicroPython', json: 'JSON output' };
+    if (document.querySelector('.agent-links')) labels.bash = 'Bash';
+    document.querySelectorAll('pre[data-lang]').forEach(pre => {
+        const snippet = document.createElement('div');
+        const bar = document.createElement('div');
+        const copy = document.createElement('button');
+        snippet.className = 'snippet';
+        bar.textContent = labels[pre.dataset.lang] || 'Ubuntu Terminal';
+        copy.textContent = 'Copy';
+        copy.setAttribute('aria-live', 'polite');
+        let reset;
+        copy.onclick = async () => {
+            const code = pre.querySelector('code');
+            try {
+                await navigator.clipboard.writeText(code.textContent);
+                copy.textContent = 'Copied';
+            } catch {
+                const range = document.createRange();
+                range.selectNodeContents(code);
+                getSelection().removeAllRanges();
+                getSelection().addRange(range);
+                copy.textContent = 'Press Ctrl+C';
+            }
+            clearTimeout(reset);
+            reset = setTimeout(() => { copy.textContent = 'Copy'; }, 2400);
+        };
+        pre.before(snippet);
+        bar.append(copy);
+        snippet.append(bar, pre);
+    });
+})();
+</script>
+</body>
+</html>
