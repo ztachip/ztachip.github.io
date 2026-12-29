@@ -116,7 +116,9 @@ body.nav-hidden .side { display:none; }
   .side { position:fixed; inset:0; width:100% !important; max-width:none;
           height:100vh; resize:none; padding:60px 20px 30px 20px;
           font-size:16px; z-index:30; }
-  .main { padding:52px 18px 0 18px; max-width:none; }
+  .main { padding:52px 18px 0 18px; max-width:none; overflow-wrap:anywhere; }
+  /* Keep wide model and API tables scrollable without moving the page. */
+  .main table { display:block; max-width:100%; overflow-x:auto; overflow-wrap:normal; }
   .page { padding:52px 18px 0 18px; }
   /* the arrows would act on the document behind the contents overlay */
   body:not(.nav-hidden) .navbar .gap,
@@ -645,7 +647,7 @@ source create_project.tcl</code></pre>
 <img src="media/Documentation_images_arty_run.png" width="320" data-focus="38 37" alt="In Execution, Run Without Debugging is the second button, with a solid green triangle.">
 </div>
 <div class="check">
-<p><strong>Check the VGA monitor.</strong> The board may briefly show <code>Download models. Please wait...</code> and report <code>Could not load model file</code> in <strong>ZTA Serial</strong>. With Ethernet disconnected, it skips the chatbot and opens the four camera views. Wave a hand in front of the camera. The lower-right view should respond to the motion.</p>
+<p><strong>Check the VGA monitor.</strong> The default bare-metal demo starts with <strong>VLM Chatbot</strong>. Without its two external models, the screen shows which file failed. Press and release a user button (<code>BTN0</code> through <code>BTN3</code>) to open the four camera views. YOLOv10n is built into the program and runs without Ethernet. Wave a hand in front of the camera to check the lower-right motion view.</p>
 </div>
 <div class="result">
 <div class="photo">
@@ -653,14 +655,14 @@ source create_project.tcl</code></pre>
 <span>Four views on the Arty’s VGA output.</span>
 </div>
 <div>
-<p><strong>Top left</strong> — Object detection. Recognized objects get boxes and labels.</p>
+<p><strong>Top left</strong> — YOLOv10n draws boxes and labels here. The heading at the upper right starts at <code>YOLOv10n -- ms</code>. After the first detection pass it shows the elapsed time, even if the scene has no recognized objects.</p>
 <p><strong>Top right</strong> — Edge detection. Outlines appear in white.</p>
 <p><strong>Bottom left</strong> — Harris corners. Look for marks on sharp corners.</p>
 <p><strong>Bottom right</strong> — Optical flow. A still scene can look black.</p>
 </div>
 </div>
 <div class="action">
-<div><strong>3. Try the individual views</strong> Press and release any user button, <strong>BTN0</strong> through <strong>BTN3</strong>, to cycle through object detection, edges, corners and optical flow. Press again to return to all four views.</div>
+<div><strong>3. Try the individual views</strong> Press and release any user button to cycle through object detection, edges, corners, optical flow and VLM Chatbot. Press once more to return to all four views.</div>
 <img src="media/Documentation_images_arty_buttons.png" width="96" alt="Arty user buttons">
 </div>
 <div class="action">
@@ -709,7 +711,7 @@ source create_project.tcl</code></pre>
 <ul>
 <li>Click inside <strong>ZTA Serial</strong> at the <code>&gt;&gt;&gt;</code> prompt.</li>
 <li>Press <code>Ctrl+E</code> to enter paste mode. Wait for <code>===</code>.</li>
-<li>Press <code>Ctrl+V</code> to paste the script. Wait until the last line, <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/advanced_example.py#L67">zta.DeleteAll()</a>, appears.</li>
+<li>Press <code>Ctrl+V</code> to paste the script. Wait until the last line, <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/advanced_example.py#L68">zta.DeleteAll()</a>, appears.</li>
 <li>Press <code>Ctrl+D</code> to run the script. To cancel before running, press <code>Ctrl+C</code> instead.</li>
 </ul>
 <div class="photo instruction">
@@ -771,11 +773,16 @@ sha256sum -c &lt;&lt;&#x27;ZUF&#x27;
 e1f83c78d6ea15be695d6ca4af1de8f10d7f127a1ae6fbb40b96df185c5b1d44  TEXT_ZTA.ZUF
 4db3efdb5718723a9892661557a77899a36d8268f767b2c13586032523cda66c  VISION_ZTA_Z.ZUF
 ZUF</code></pre>
+<p><strong>Add the model IDs once.</strong> The two release files with the hashes above predate the <code>SmolVLM2</code> model and component fields. Run the following from the checkout that built the firmware. The converter verifies every original record and leaves the downloads unchanged. Use a fresh output directory if you repeat this step.</p>
+<pre data-lang="bash"><code>cd ~/ztachip
+mkdir -p ~/Downloads/ztachip-models
+python3 SW/apps/llm/models/upgrade_zuf.py ~/Downloads/TEXT_ZTA.ZUF ~/Downloads/ztachip-models/TEXT_ZTA.ZUF
+python3 SW/apps/llm/models/upgrade_zuf.py ~/Downloads/VISION_ZTA_Z.ZUF ~/Downloads/ztachip-models/VISION_ZTA_Z.ZUF</code></pre>
 </div>
 <div class="method">
 <h5 id="build-zuf-files-from-hugging-face">Build ZUF files from Hugging Face</h5>
 <p>The <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/llm/models/generate_zuf.py">ZUF generator</a> downloads a fixed revision of SmolVLM2-256M from Hugging Face and converts it into the two FPGA model files. The first download is about 1 GB.</p>
-<p><strong>1. Set up Python.</strong> In Ubuntu Terminal, use 64-bit Python 3.11 or later. Ubuntu 24.04 includes Python 3.12, the version used to test the generator. Install the <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/llm/models/requirements.txt">required packages</a> in a virtual environment.</p>
+<p><strong>1. Set up Python.</strong> In Ubuntu Terminal, use 64-bit Python 3.10 or later. Ubuntu 24.04 includes Python 3.12, the version used to test the generator. Install the <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/llm/models/requirements.txt">required packages</a> in a virtual environment.</p>
 <pre data-lang="bash"><code>sudo apt install python3-venv
 cd ~/ztachip/SW/apps/llm/models
 python3 -m venv .venv
@@ -785,10 +792,10 @@ python -m pip install -r requirements.txt</code></pre>
 <pre data-lang="bash"><code>python generate_zuf.py --target zta --out-dir generated \
   --embedding INT8 --fp16-subnormals off --verify-known</code></pre>
 <p><code>--target zta</code> packs the weights for the FPGA. The demo uses INT8 text embeddings. The generator sets FLOAT16 subnormals to zero because the FPGA’s floating-point unit does not support them.</p>
-<p><strong>3. Check the result.</strong> With <code>--verify-known</code>, the generator compares both files against the reference SHA-256 hashes. Wait for <code>Completed. Report: generated/build_report.json</code>. If verification fails, check the report before continuing.</p>
-<p><strong>4. Copy the two files to <code>~/Downloads</code>.</strong> Leave the report in <code>generated</code>.</p>
-<pre data-lang="bash"><code>mkdir -p ~/Downloads
-cp -i generated/TEXT_ZTA.ZUF generated/VISION_ZTA_Z.ZUF ~/Downloads/
+<p><strong>3. Check the result.</strong> With <code>--verify-known</code>, the generator checks the model IDs and compares the original payloads with the reference hashes. The generated files already include the IDs. Wait for <code>Completed. Report: generated/build_report.json</code>. If verification fails, check the report before continuing.</p>
+<p><strong>4. Copy the two files to <code>~/Downloads/ztachip-models</code>.</strong> Leave the report in <code>generated</code>.</p>
+<pre data-lang="bash"><code>mkdir -p ~/Downloads/ztachip-models
+cp -i generated/TEXT_ZTA.ZUF generated/VISION_ZTA_Z.ZUF ~/Downloads/ztachip-models/
 deactivate</code></pre>
 <p>For Windows instructions or an existing local checkpoint, see the <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/llm/models/README.md">model generator guide</a>.</p>
 </div>
@@ -799,13 +806,13 @@ deactivate</code></pre>
 <p>VS Code sends the program over <strong>USB</strong>. The Arty then uses <strong>Ethernet</strong> to request the model files from your computer. TFTP is the file transfer service that answers those requests. Keep both cables connected.</p>
 <a id="2-put-both-files-in-the-servers-root-folder"></a>
 <a id="721-prepare-the-tftp-server"></a>
-<p><strong>1. Prepare the TFTP folder.</strong> Choose one computer to serve the files. For the Ubuntu server, run this block in Ubuntu Terminal. If you use a Windows host or an existing TFTP server instead, skip the block and copy both files directly into that server’s TFTP root.</p>
+<p><strong>1. Prepare the TFTP folder.</strong> Choose one computer to serve the files. For the Ubuntu server, run this block in Ubuntu Terminal. If you use a Windows host or an existing TFTP server instead, skip the block and copy both files from <code>~/Downloads/ztachip-models</code> into that server’s TFTP root.</p>
 <pre data-lang="bash"><code>sudo apt install dnsmasq-base
 sudo install -d -m 755 /srv/tftp/ztachip
-cd ~/Downloads
+cd ~/Downloads/ztachip-models
 sudo install -m 644 TEXT_ZTA.ZUF VISION_ZTA_Z.ZUF /srv/tftp/ztachip/
 ls -l /srv/tftp/ztachip</code></pre>
-<p>On Ubuntu, check that <code>ls -l</code> lists both files. If <code>install</code> reports a missing file, check <code>~/Downloads</code> for a suffix such as <code>(1)</code>. Correct the name and run the copy command again.</p>
+<p>Check that <code>ls -l</code> lists both files. The named versions of the reference pair are 121,099,585 bytes for text and 105,502,417 bytes for vision. If <code>install</code> reports a missing file, check the filenames in <code>~/Downloads/ztachip-models</code>.</p>
 <a id="1-set-the-computers-ethernet-address"></a>
 <p><strong>2. Set the computer’s Ethernet address</strong></p>
 <p>Connect the Arty directly to a dedicated wired port on your computer. In Ubuntu, open <strong>Settings → Network</strong> and click the gear beside <strong>Wired</strong>. Open <strong>IPv4</strong>. Select <strong>Manual</strong>, enter the computer address below and use netmask <code>255.255.255.0</code> (prefix <code>/24</code>). Leave the gateway blank, apply and reconnect the wired interface.</p>
@@ -846,6 +853,7 @@ sudo dnsmasq --keep-in-foreground --conf-file=/dev/null --port=0 \
 <img src="media/Documentation_images_arty_run.png" width="320" data-focus="38 37" alt="In Execution, Run Without Debugging is the second button, with a solid green triangle.">
 </div>
 <p>Watch <strong>ZTA Serial</strong> for <code>Loading model file VISION_ZTA_Z.ZUF</code> and <code>Loading model file TEXT_ZTA.ZUF</code>. The transfer counters show progress. Wait for the blinking cursor on the VGA monitor.</p>
+<p>If the monitor names a failed file, check <strong>ZTA Serial</strong>. For a missing header, check the Ethernet link, server and filename. For <code>Missing or invalid ZUF identity</code>, install the upgraded files from the previous step. Type <code>R</code> in <strong>ZTA Serial</strong> to retry or press a board button to continue to the four camera views.</p>
 <div class="action">
 <div><strong>3. Ask a text question</strong> Click in <strong>ZTA Serial</strong> and type <code>What is a robot?</code>. Press <code>Enter</code> and read the answer on the monitor.</div>
 <img src="media/Documentation_images_arty_chat-serial.png" width="456" data-focus="65 18" alt="ZTA Serial selected in the bottom panel. The connected serial port appears just below the tabs.">
@@ -869,7 +877,7 @@ sudo dnsmasq --keep-in-foreground --conf-file=/dev/null --port=0 \
 <img src="media/Documentation_images_arty_paste.png" width="456" data-focus="88 44" alt="Paste &amp; Run at the upper right of ZTA Serial.">
 </div>
 <p><strong>3. Capture an image.</strong> When the cursor blinks on the VGA monitor, point the camera at an object. Type <code>$IMAGE</code> in <strong>ZTA Serial</strong> and press <code>Enter</code>.</p>
-<p><strong>4. Ask about the picture.</strong> This script requests an initial description automatically. Wait for the description to finish and the cursor to return, then enter <code>What color is the largest object?</code> and press <code>Enter</code>.</p>
+<p><strong>4. Ask about the picture.</strong> Wait for <code>PROCESSING IMAGE. PLEASE WAIT...</code> to clear. MicroPython describes the image automatically. When the cursor returns, enter <code>What color is the largest object?</code> and press <code>Enter</code>.</p>
 <p><strong>5. Try a new scene.</strong> Follow-up questions use the last picture, even if the camera moves. Enter <code>$IMAGE</code> again to capture a new one.</p>
 <p>Click <strong>Stop Running</strong> when finished. If you started the Ubuntu TFTP server, press <code>Ctrl+C</code> in its terminal.</p>
 </section>
@@ -898,9 +906,10 @@ sudo dnsmasq --keep-in-foreground --conf-file=/dev/null --port=0 \
 <img src="media/Documentation_images_arty_pc-run.png" width="320" data-focus="40 78" alt="The solid green triangle for Run Without Debugging highlighted under Execution.">
 </div>
 <div class="note">
-<p><strong>If ZTA Serial says <code>Could not load model file</code></strong>, the program skips the optional chatbot and starts the camera demo. If the chatbot opens instead, click inside the simulator and press <code>F1</code> once to reach the camera demo.</p>
+<p><strong>Open the camera demo.</strong> Click inside the simulator and press <code>F1</code> once at the VLM prompt or model error screen. YOLOv10n uses the bundled <code>SW/fs/Y10N.ZUF</code>.</p>
+<p><strong>To run the chatbot</strong>, <a target="_blank" rel="noopener noreferrer" href="visionai_programmer_guide.html#43-create-smolvlm2-models">generate the PC models</a> with <code>--target sim_pc</code>. PC Sim looks for <code>TEXT_SIM_PC.ZUF</code> and <code>VISION_SIM_PC.ZUF</code> in <code>SW/apps/llm/models/generated_pc</code> by default. For another directory, set <code>ZTA_MODELS</code> to its absolute path before starting PC Sim. Press <code>R</code> at the model error screen to retry.</p>
 </div>
-<p><strong>3. Check the four views.</strong> Look for two cats with detection boxes at the top left, white edges at the top right and red corner markers at the bottom left. The motion view at the bottom right stays black while the picture is still.</p>
+<p><strong>3. Check the four views.</strong> The upper-right YOLOv10n heading shows a time after the first pass. Look for a labeled box on the cat image at the top left, white edges at the top right and red corner markers at the bottom left. The motion view at the bottom right stays black while the picture is still.</p>
 <div class="photo instruction">
 <img src="media/Documentation_images_arty_pc-camera.png" width="640" data-focus="25 25" alt="PC Sim shows two cats on a pink couch. The four views show labeled cats, white outlines, red corner points and a black motion view.">
 </div>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ztachip Vision-AI Stack Programmer Guide</title>
+<title>ztachip Vision-AI Programmer’s Guide</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%2222%22%20y%3D%222%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%2242%22%20y%3D%222%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%222%22%20y%3D%2222%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%232fd3c0%22/%3E%3Crect%20x%3D%2242%22%20y%3D%2222%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%222%22%20y%3D%2242%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2242%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%2242%22%20y%3D%2242%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3C/svg%3E">
 <style>
 :root { color-scheme: light; }
@@ -116,7 +116,9 @@ body.nav-hidden .side { display:none; }
   .side { position:fixed; inset:0; width:100% !important; max-width:none;
           height:100vh; resize:none; padding:60px 20px 30px 20px;
           font-size:16px; z-index:30; }
-  .main { padding:52px 18px 0 18px; max-width:none; }
+  .main { padding:52px 18px 0 18px; max-width:none; overflow-wrap:anywhere; }
+  /* Keep wide model and API tables scrollable without moving the page. */
+  .main table { display:block; max-width:100%; overflow-x:auto; overflow-wrap:normal; }
   .page { padding:52px 18px 0 18px; }
   /* the arrows would act on the document behind the contents overlay */
   body:not(.nav-hidden) .navbar .gap,
@@ -129,7 +131,7 @@ body.nav-hidden .side { display:none; }
 </head>
 <body>
 <div class="layout"><div class="side">
-<div class="plate">ztachip Vision-AI Stack Programmer Guide</div>
+<div class="plate">ztachip Vision-AI Programmer’s Guide</div>
 <b>Contents</b>
 <ul>
 <li><a href="#1-introduction">1. INTRODUCTION</a></li>
@@ -196,21 +198,28 @@ body.nav-hidden .side { display:none; }
 </ul>
 <li><a href="#39-graphabort">3.9 Graph::Abort</a></li>
 </ul>
-<li><a href="#4-ai-stack">4. AI STACK</a></li>
+<li><a href="#4-ai-models-and-deployment">4. AI models and deployment</a></li>
 <ul>
-<li><a href="#41-tflitenn">4.1 TfliteNn</a></li>
+<li><a href="#41-choose-the-model-files">4.1 Choose the model files</a></li>
+<li><a href="#42-create-a-yolov10n-model">4.2 Create a YOLOv10n model</a></li>
+<li><a href="#43-create-smolvlm2-models">4.3 Create SmolVLM2 models</a></li>
+<li><a href="#44-upgrade-existing-models">4.4 Upgrade existing models</a></li>
+<li><a href="#45-install-and-verify-models">4.5 Install and verify models</a></li>
+<li><a href="#46-run-yolov10n-from-c">4.6 Run YOLOv10n from C++</a></li>
+<li><a href="#47-add-a-model-family">4.7 Add a model family</a></li>
+<li><a href="#48-tflitenn">4.8 TfliteNn</a></li>
 <ul>
-<li><a href="#411-ztastatus-createconst-char-fnametensor-_input-int-numoutput">4.1.1 ZtaStatus Create</a></li>
-<li><a href="#412-ztastatus-loadconst-char-fnametensor-_input-int-numoutput">4.1.2 ZtaStatus Load</a></li>
-<li><a href="#413-ztastatus-unload">4.1.3 ZtaStatus Unload</a></li>
+<li><a href="#481-ztastatus-createconst-char-fnametensor-_input-int-numoutput">4.8.1 ZtaStatus Create</a></li>
+<li><a href="#482-ztastatus-loadconst-char-fnametensor-_input-int-numoutput">4.8.2 ZtaStatus Load</a></li>
+<li><a href="#483-ztastatus-unload">4.8.3 ZtaStatus Unload</a></li>
 </ul>
 </ul>
 </ul>
-</div><div class="main"><div class="navbar"><button class="navbtn navtoggle" onclick="navToggle()" title="Show or hide the contents" aria-label="Contents"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="2" rx="1"/><rect x="1" y="5" width="14" height="2" rx="1"/><rect x="1" y="9" width="14" height="2" rx="1"/><rect x="1" y="13" width="14" height="2" rx="1"/></svg></button><a class="navbtn" href="index.html" title="Home" aria-label="Home"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2 0.7 7.6h1.9V14.6h4V10.4h2.8v4.2h4V7.6h1.9z"/></svg></a><span class="gap"></span><button class="navbtn" id="secprev" onclick="secStep(-1)" title="Previous section" aria-label="Previous section"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.4 14.1 9.5 12.7 10.9 8 6.2 3.3 10.9 1.9 9.5z"/></svg></button><button class="navbtn" id="secnext" onclick="secStep(1)" title="Next section" aria-label="Next section"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12.6 1.9 6.5 3.3 5.1 8 9.8 12.7 5.1 14.1 6.5z"/></svg></button></div><section class="sec on"><h1 id="ztachip-vision-ai-stack-programmer-guide">ztachip Vision-AI Stack Programmer Guide</h1>
+</div><div class="main"><div class="navbar"><button class="navbtn navtoggle" onclick="navToggle()" title="Show or hide the contents" aria-label="Contents"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="2" rx="1"/><rect x="1" y="5" width="14" height="2" rx="1"/><rect x="1" y="9" width="14" height="2" rx="1"/><rect x="1" y="13" width="14" height="2" rx="1"/></svg></button><a class="navbtn" href="index.html" title="Home" aria-label="Home"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2 0.7 7.6h1.9V14.6h4V10.4h2.8v4.2h4V7.6h1.9z"/></svg></a><span class="gap"></span><button class="navbtn" id="secprev" onclick="secStep(-1)" title="Previous section" aria-label="Previous section"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.4 14.1 9.5 12.7 10.9 8 6.2 3.3 10.9 1.9 9.5z"/></svg></button><button class="navbtn" id="secnext" onclick="secStep(1)" title="Next section" aria-label="Next section"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12.6 1.9 6.5 3.3 5.1 8 9.8 12.7 5.1 14.1 6.5z"/></svg></button></div><section class="sec on"><h1 id="ztachip-vision-ai-programmers-guide">ztachip Vision-AI Programmer’s Guide</h1>
+<p><a href="#42-create-a-yolov10n-model">Create a YOLOv10n model</a> · <a href="#43-create-smolvlm2-models">Create SmolVLM2 models</a> · <a href="#44-upgrade-existing-models">Upgrade older files</a> · <a href="#45-install-and-verify-models">Install and verify</a></p>
 <h2 id="1-introduction">1. INTRODUCTION</h2>
-<p>ztachip provides many pre-built acceleration functions for vision and AI applications.</p>
-<p>To support these acceleration functions, a graph-based framework is introduced. Different vision and AI functions are connected into a graph of execution nodes.</p>
-<p>Users can use this graph framework to integrate their own custom acceleration functions with ztachip vision-ai stack.</p>
+<p>Build a graph from camera, image processing and inference nodes. A tensor carries each result to the next node. The same graph can run against reference kernels in the PC simulator and accelerated kernels on the board.</p>
+<p>If you already have model files, start with <a href="#45-install-and-verify-models">installation and verification</a>. If you use MicroPython, follow the same model instructions here, then use the <a href="MicropythonUserGuide.html#128-graphnodeobjectdetectioninput">Python API examples</a>.</p>
 </section>
 <section class="sec"><h2 id="2-graph-framework">2. GRAPH FRAMEWORK</h2>
 <p>Graph is a ztachip framework used to connect different processing nodes together. It is a particularly popular framework used by many other AI and vision frameworks such as OpenCV, TensorFLow, OpenVX, etc.</p>
@@ -711,7 +720,8 @@ while(graph[0].IsRunning() || graph[1].IsRunning()) {
 <p>Parameters are like 2.6.1</p>
 </section>
 <section class="sec"><h3 id="37-graphnodevisionencoder">3.7 GraphNodeVisionEncoder</h3>
-<p><a href="https://github.com/ztachip/ztachip/blob/master/SW/apps/llm/vision_encoder.h">GraphNodeVisionEncoder</a> runs the SmolVLM vision transformer and projector. It splits the image into patches of 16 × 16 pixels and combines each 4 × 4 group of processed patches into one 576-value vector. These vectors are the image tokens consumed by <a href="#38-graphnodellm">GraphNodeLLM</a>.</p>
+<p><a href="#43-create-smolvlm2-models">Create the SmolVLM2 vision file</a> before calling <code>Open</code>.</p>
+<p><a href="https://github.com/ztachip/ztachip/blob/master/SW/apps/llm/vision_encoder.h">GraphNodeVisionEncoder</a> runs the SmolVLM2 vision transformer and projector. It splits the image into patches of 16 × 16 pixels and combines each 4 × 4 group of processed patches into one 576-value vector. These vectors are the image tokens consumed by <a href="#38-graphnodellm">GraphNodeLLM</a>.</p>
 <table>
 <tr><th>Planar RGB input (INT8)</th><th>Image tokens (FP32)</th></tr>
 <tr><td><code>[3, 512, 512]</code> (default)</td><td><code>[64, 576]</code></td></tr>
@@ -723,17 +733,18 @@ TENSOR tokens;
 GraphNodeVisionEncoder encoder;
 Graph vision;
 encoder.Create(&amp;image, &amp;tokens, 512, 512);
-encoder.Open(&quot;VISION_ZTA_Z.ZUF&quot;);
+if (encoder.Open(&quot;VISION_ZTA_Z.ZUF&quot;) != ZtaStatusOk) return ZtaStatusFail;
 vision.Add(&amp;encoder);
 vision.Verify();</code></pre>
 <p>The caller owns both tensors. <code>Verify()</code> allocates the output buffer if needed. Read it only after the graph completes successfully. <code>encoder.Clear()</code> rewinds execution and keeps the workspace. <code>encoder.Reset()</code> frees the workspace and preserves the output and model weights. <code>encoder.Close()</code> also unloads the weights.</p>
 </section>
 <section class="sec"><h3 id="38-graphnodellm">3.8 GraphNodeLLM</h3>
+<p><a href="#43-create-smolvlm2-models">Create the SmolVLM2 text file</a> for the selected platform.</p>
 <p><a href="https://github.com/ztachip/ztachip/blob/master/SW/apps/llm/llm.h">GraphNodeLLM</a> loads the language model and tokenizer, processes prompts and generates a reply one token at a time. It can answer text questions alone or use the image tokens from the encoder.</p>
 <pre><code>GraphNodeLLM llm;
 Graph chat;
 llm.Create();
-llm.Open(&quot;TEXT_ZTA.ZUF&quot;);
+if (llm.Open(&quot;TEXT_ZTA.ZUF&quot;) != ZtaStatusOk) return ZtaStatusFail;
 llm.SetSamplingPolicyGreedy(40);
 chat.Add(&amp;llm);
 chat.Verify();</code></pre>
@@ -773,28 +784,110 @@ vision.Abort();
 encoder.Reset();
 llm.SystemPrompt(systemPrompt);</code></pre>
 <p>Discard incomplete image output. Call <code>Prepare()</code> before the next run. The graph still contains its nodes.</p>
+<a id="4-ai-stack"></a>
 </section>
-<section class="sec"><h2 id="4-ai-stack">4. AI STACK</h2>
-<p>ztachip provides acceleration functions for the execution of Google&#x27;s TensorFlowLite model.</p>
-<p>AI stack is implemented as graph node.</p>
-<p>The following Neural Network Layers are supported</p>
-<ul>
-<li>Convolution</li>
-<li>ConvolutionDepthWise</li>
-<li>FCN</li>
-<li>Add</li>
-<li>Concatenation</li>
-<li>Logistics</li>
-<li>ObjectDetection</li>
-<li>PoolAverage</li>
-<li>Reshape</li>
-<li>Relu</li>
-</ul>
+<section class="sec"><h2 id="4-ai-models-and-deployment">4. AI models and deployment</h2>
+<h3 id="41-choose-the-model-files">4.1 Choose the model files</h3>
+<p>The stock detector already includes the 320 × 320 YOLOv10n model. To use it, skip to <a href="#45-install-and-verify-models">Install and verify</a>. Build other models once on the host. The same files work in C++ and MicroPython. Run the commands from the repository root (<code>cd ~/ztachip</code> in the Ubuntu VM) with Python 3.12. If you already have older weights, see <a href="#44-upgrade-existing-models">Upgrade existing models</a>.</p>
+<table>
+<tr><th>Task</th><th>Build instructions</th><th>PC simulator</th><th>Gen1 FPGA</th></tr>
+<tr><td>Object detection</td><td><a href="#42-create-a-yolov10n-model">YOLOv10n</a></td><td><code>SW/fs/Y10N.ZUF</code></td><td><code>Y10N.ZUF</code> embedded in the ELF</td></tr>
+<tr><td>Text generation</td><td><a href="#43-create-smolvlm2-models">SmolVLM2 text</a></td><td><code>TEXT_SIM_PC.ZUF</code></td><td><code>TEXT_ZTA.ZUF</code></td></tr>
+<tr><td>Image encoding</td><td><a href="#43-create-smolvlm2-models">SmolVLM2 vision</a></td><td><code>VISION_SIM_PC.ZUF</code></td><td><code>VISION_ZTA_Z.ZUF</code></td></tr>
+<tr><td>Existing TensorFlow Lite classification</td><td><a href="#48-tflitenn">TfliteNn</a></td><td>Original <code>.tflite</code> file</td><td>Original <code>.tflite</code> file</td></tr>
+</table>
+<p>The visual chatbot uses both SmolVLM2 files for its platform. Text-only inference uses the text file. Object detection needs only the YOLO file. TensorFlow Lite models load directly without a ZUF conversion.</p>
 </section>
-<section class="sec"><h3 id="41-tflitenn">4.1 TfliteNn</h3>
-<p>This is a graph node that would execute a TensorFlowLite model.</p>
-<p>It executes an AI model using the original TensorFlowLite trained model binary that we can be downloaded from Google website. No model retraining is required.</p>
-<h4 id="411-ztastatus-createconst-char-fnametensor-_input-int-numoutput">4.1.1 ZtaStatus Create(const char <em>fname,TENSOR </em>_input, int numOutput,...)</h4>
+<section class="sec"><h3 id="42-create-a-yolov10n-model">4.2 Create a YOLOv10n model</h3>
+<p><strong>Prepare the converter and weights.</strong> The <a href="https://github.com/ztachip/ztachip/blob/master/SW/apps/yolo/models/convert.py">converter</a> checks the exact ONNX export below. Use the pinned revision so the graph and detection heads match.</p>
+<pre><code>python3.12 -m venv .venv-yolo
+.venv-yolo/bin/python -m pip install -r SW/apps/yolo/models/requirements.txt
+REV=57657320425ee34056408a57ad9d29c4d4815bd8
+curl -fL &quot;https://huggingface.co/onnx-community/yolov10n/resolve/$REV/onnx/model.onnx&quot; -o y10n.onnx</code></pre>
+<p><strong>Choose calibration images.</strong> Place representative PNG, JPEG or BMP images in <code>calibration/</code>. The converter uses the first 64 images in sorted path order, or all images if fewer are available. To reproduce the sample setup instead, download COCO128 and use <code>coco128/images/train2017</code> as the image directory.</p>
+<pre><code>curl -fL https://github.com/ultralytics/assets/releases/download/v0.0.0/coco128.zip -o coco128.zip
+unzip -q coco128.zip</code></pre>
+<p><strong>Build and check the model.</strong> The example uses COCO128. Set <code>IMAGES=calibration</code> for your own images. Start with <code>SIZE=320</code> on Gen1. Change it to <code>256</code> or <code>640</code> and rerun this block to build another size.</p>
+<pre><code>IMAGES=coco128/images/train2017
+SIZE=320
+OUT=&quot;models/$SIZE/Y10N.ZUF&quot;
+mkdir -p &quot;models/$SIZE&quot;
+.venv-yolo/bin/python SW/apps/yolo/models/convert.py y10n.onnx &quot;$IMAGES&quot; --size &quot;$SIZE&quot; --count 64 -o &quot;$OUT&quot;
+.venv-yolo/bin/python SW/apps/yolo/models/check_quant.py &quot;$OUT&quot;
+python3 tools/zuf/zuf.py &quot;$OUT&quot; --expect YOLOv10 detection</code></pre>
+<p>Use <code>models/320/Y10N.ZUF</code> for either PC or FPGA at 320 × 320. Each file holds one resolution. Follow <a href="#45-install-and-verify-models">the installation steps</a> to switch models. The three sizes use the same nano architecture. See the <a href="https://github.com/ztachip/ztachip/blob/master/SW/apps/yolo/models/README.md">YOLO model tools</a> for evaluation on separate images.</p>
+</section>
+<section class="sec"><h3 id="43-create-smolvlm2-models">4.3 Create SmolVLM2 models</h3>
+<p><strong>Prepare the generator.</strong> The <a href="https://github.com/ztachip/ztachip/blob/master/SW/apps/llm/models/generate_zuf.py">SmolVLM2 generator</a> downloads the pinned <code>HuggingFaceTB/SmolVLM2-256M-Video-Instruct</code> checkpoint on first use. For a local copy, add <code>--checkpoint /path/to/checkpoint</code> to the generation command. The directory must contain the checkpoint’s safetensors and JSON files.</p>
+<pre><code>python3.12 -m venv .venv-smol
+.venv-smol/bin/python -m pip install -r SW/apps/llm/models/requirements.txt</code></pre>
+<p>Run the block for your platform. <strong>Each command builds both components</strong> from one checkpoint. The text file includes the tokenizer. The vision file includes the projector. Use a fresh output directory for each build.</p>
+<p><strong>Gen1 FPGA</strong> uses weights packed for PCORE.</p>
+<pre><code>.venv-smol/bin/python SW/apps/llm/models/generate_zuf.py --target zta --out-dir models/board --verify-known
+python3 tools/zuf/zuf.py models/board/TEXT_ZTA.ZUF --expect SmolVLM2 text
+python3 tools/zuf/zuf.py models/board/VISION_ZTA_Z.ZUF --expect SmolVLM2 vision</code></pre>
+<p><strong>PC simulation</strong> uses row-major weights. Generate the PC pair separately even if you already have the FPGA files.</p>
+<pre><code>.venv-smol/bin/python SW/apps/llm/models/generate_zuf.py --target sim_pc --out-dir models/pc --verify-known
+python3 tools/zuf/zuf.py models/pc/TEXT_SIM_PC.ZUF --expect SmolVLM2 text
+python3 tools/zuf/zuf.py models/pc/VISION_SIM_PC.ZUF --expect SmolVLM2 vision</code></pre>
+<p>The commands use the default INT8 token embeddings and disable FP16 subnormals. <code>--verify-known</code> checks the exported records against the saved hashes for that target. Look for <code>&quot;requested_comparisons_passed&quot;: true</code> in <code>build_report.json</code> in the output directory. Keep this report on the host. See the <a href="https://github.com/ztachip/ztachip/blob/master/SW/apps/llm/models/README.md">SmolVLM2 options</a> for other configurations.</p>
+</section>
+<section class="sec"><h3 id="44-upgrade-existing-models">4.4 Upgrade existing models</h3>
+<p>Keep a copy of the original ELF and weights together. The following commands take the released packed <code>Y10N.ZTA</code> version 3 and the earlier layout-marked SmolVLM2-256M files from <code>old/</code>. Run the commands for the models you own. These migration tools use the Python standard library and write new files.</p>
+<pre><code>mkdir -p models/upgrade
+python3 SW/apps/yolo/models/yolo_format.py old/Y10N.ZTA models/upgrade/Y10N.ZUF
+python3 SW/apps/llm/models/upgrade_zuf.py old/TEXT_ZTA.ZUF models/upgrade/TEXT_ZTA.ZUF
+python3 SW/apps/llm/models/upgrade_zuf.py old/VISION_ZTA_Z.ZUF models/upgrade/VISION_ZTA_Z.ZUF</code></pre>
+<p>For row-major files, run <code>upgrade_zuf.py</code> once per <code>*_SIM_PC.ZUF</code> input and keep the corresponding PC names. The tool verifies each original payload. It preserves the layout. If the original schema or layout is unsupported, regenerate from the checkpoint. Never add a model label by hand.</p>
+</section>
+<section class="sec"><h3 id="45-install-and-verify-models">4.5 Install and verify models</h3>
+<p>The <a href="https://github.com/ztachip/ztachip/blob/master/tools/zuf/zuf.py">inspector</a> commands above check <code>model.name</code> and <code>model.component</code>. Add <code>--list</code> to inspect the records. The <a href="https://github.com/ztachip/ztachip/blob/master/SW/base/zuf.cpp">runtime</a> checks the identity when opening a file. Each application also checks its required layout and schema. Renaming a file leaves its layout unchanged.</p>
+<p><strong>YOLOv10n on FPGA.</strong> The bare-metal and MicroPython builds embed <code>SW/fs/Y10N.ZUF</code>. The detector reads the weights in place through newlib. To open the camera demo immediately and skip the chatbot at startup, run</p>
+<pre><code>make rebuild TARGET=fpga MODE=bare-metal DEBUG=no EXTRA_CFLAGS=-DZTA_YOLO_FIRST
+make run TARGET=fpga MODE=bare-metal DEBUG=no EXTRA_CFLAGS=-DZTA_YOLO_FIRST</code></pre>
+<p>UART prints <code>Loading embedded model file Y10N.ZUF</code>. The detector works without a TFTP server. To use a different resolution, replace <code>SW/fs/Y10N.ZUF</code> with your converted file, rebuild the selected application and load the new ELF. The standalone kernel test uses its own fixtures.</p>
+<p><strong>PC simulator.</strong> The demo reads <code>SW/fs/Y10N.ZUF</code> by default. To try another resolution, set <code>ZTA_MODELS</code> to an absolute directory containing your alternate <code>Y10N.ZUF</code>. Start the detector with</p>
+<pre><code>ZTA_YOLO_FIRST=1 make run TARGET=pc-sim MODE=bare-metal</code></pre>
+<p><strong>SmolVLM2.</strong> On FPGA, put the required text and vision files in the TFTP root at <code>10.10.10.10</code>. On PC use <code>ZTA_MODELS=&quot;$PWD/models/pc&quot;</code>. The PC HAL translates the board’s SmolVLM2 filenames to the PC filenames.</p>
+<p>The default bare-metal demo starts with VLM Chatbot. If a model fails to load, the display names the file. For the original <code>VLM_SUPPORT</code> release, <a href="#44-upgrade-existing-models">upgrade both files</a> before serving them. Press <code>R</code> over UART or in the simulator window to retry. A board button or <code>F1</code> opens the four camera views. The upper-right heading shows <code>YOLOv10n -- ms</code> until the first pass completes. Detection boxes appear in the upper-left tile.</p>
+<table>
+<tr><th>Symptom</th><th>Action</th></tr>
+<tr><td>Cannot read the header</td><td>For YOLO check <code>SW/fs/Y10N.ZUF</code> and rebuild the FPGA application. For SmolVLM2 check the PC model directory or the board’s TFTP service.</td></tr>
+<tr><td>Missing or invalid identity</td><td>Upgrade or regenerate the old file.</td></tr>
+<tr><td>Expected one model or component, got another</td><td>Inspect the file at that path and replace it with the right component.</td></tr>
+<tr><td>Identity passes but the node rejects the file</td><td>Check the target layout, YOLO variant and schema. Restore a complete file if the copy was interrupted.</td></tr>
+<tr><td>Graph verification fails</td><td>For YOLO use planar UINT8 RGB and resize to the side reported by the loaded detector.</td></tr>
+</table>
+</section>
+<section class="sec"><h3 id="46-run-yolov10n-from-c">4.6 Run YOLOv10n from C++</h3>
+<p>The <a href="https://github.com/ztachip/ztachip/blob/master/SW/src/vision_ai.cpp">camera demo</a> uses <a href="https://github.com/ztachip/ztachip/blob/master/SW/apps/yolo/yolo.h">GraphNodeYolo</a> in both full-screen and four-panel views. Create the detector first to read its resolution. Add the resize node first in execution order. In this example <code>rgb</code> is a planar RGB UINT8 tensor populated by <a href="#32-graphnodecolorandreshape">GraphNodeColorAndReshape</a>. Keep the graph, nodes and tensors alive across frames.</p>
+<pre><code>TENSOR input;
+GraphNodeResize resize;
+GraphNodeYolo detector;
+Graph graph;
+if (detector.Create(&amp;input) != ZtaStatusOk) return ZtaStatusFail;
+int side = detector.Size();
+if (resize.Create(&amp;rgb, &amp;input, side, side) != ZtaStatusOk) return ZtaStatusFail;
+graph.Add(&amp;resize);
+graph.Add(&amp;detector);
+if (graph.Verify() != ZtaStatusOk) return ZtaStatusFail;
+
+// Repeat this part after each new frame.
+if (graph.Prepare() != ZtaStatusOk) return ZtaStatusFail;
+if (graph.RunUntilCompletion() != ZtaStatusOk) return ZtaStatusFail;
+for (int i = 0; i &lt; detector.Count(); ++i) {
+    const auto &amp;box = detector.Result(i);
+    printf(&quot;%s %.3f\n&quot;, detector.Label(box.id), box.score);
+}</code></pre>
+<p>Read up to four COCO detections after the graph completes. Each box contains normalized <code>x1, y1, x2, y2</code> coordinates and a score. Multiply x by the display width and y by its height, then clip to valid pixels. The one-to-one head already selects detections without a separate NMS stage. For time-sliced display updates, use the scheduler in the camera demo. See <a href="MicropythonUserGuide.html#128-graphnodeobjectdetectioninput">MicroPython detection</a> for the Python tuple format.</p>
+</section>
+<section class="sec"><h3 id="47-add-a-model-family">4.7 Add a model family</h3>
+<p>1. Define an exact family name, component and schema. Specify shapes, quantization, byte order, alignment and which layouts the PC and board accept. 2. Put calibration and model-specific conversion under <code>SW/apps/&lt;app&gt;/models/</code>. Use <a href="https://github.com/ztachip/ztachip/blob/master/tools/zuf/README.md">zuf.py</a> to write the shared container. Keep model-specific operators out of the file reader. 3. In the graph node call <code>ZUF::Open</code> with the expected identity. Check every required key, type, count and byte range before giving pointers to the accelerator. Keep the file open until the last job is complete. 4. Compare the PC reference with the source model on the same inputs. Test a wrong family and component. Verify accelerated kernels in Verilator, then measure the full camera graph on the target.</p>
+<a id="41-tflitenn"></a>
+</section>
+<section class="sec"><h3 id="48-tflitenn">4.8 TfliteNn</h3>
+<p>Use this node for existing TensorFlow Lite graphs such as image classification. The supported operators include convolution, depthwise convolution, fully connected, add, concatenation, logistic, object detection, average pooling, reshape and ReLU. The current object detection demos use <a href="#42-create-a-yolov10n-model">YOLOv10n</a>.</p>
+<h4 id="481-ztastatus-createconst-char-fnametensor-_input-int-numoutput">4.8.1 ZtaStatus Create(const char <em>fname,TENSOR </em>_input, int numOutput,...)</h4>
 <p>Load a TensorFlowLite model and prepare for inferencing.</p>
 <p>Input</p>
 <table>
@@ -808,9 +901,9 @@ llm.SystemPrompt(systemPrompt);</code></pre>
 <li>ZtaStatusOk if successful</li>
 <li>ZtaStatusFail otherwise.</li>
 </ul>
-<h4 id="412-ztastatus-loadconst-char-fnametensor-_input-int-numoutput">4.1.2 ZtaStatus Load(const char <em>fname,TENSOR </em>_input, int numOutput,...)</h4>
+<h4 id="482-ztastatus-loadconst-char-fnametensor-_input-int-numoutput">4.8.2 ZtaStatus Load(const char <em>fname,TENSOR </em>_input, int numOutput,...)</h4>
 <p>Same as 2.7.1</p>
-<h4 id="413-ztastatus-unload">4.1.3 ZtaStatus Unload()</h4>
+<h4 id="483-ztastatus-unload">4.8.3 ZtaStatus Unload()</h4>
 <p>Unload and close the current TensorFlowLite model.</p></section><nav class="pagerbar"><button class="pbtn" id="pgprev" onclick="secStep(-1)"><span class="arrow">&#9664;</span><span class="lbl" id="pgprevlbl">Previous</span></button><span class="pgcount" id="pgcount"></span><button class="pbtn" id="pgnext" onclick="secStep(1)"><span class="lbl" id="pgnextlbl">Next</span><span class="arrow">&#9654;</span></button></nav></div></div>
 <script>
 function navToggle() { document.body.classList.toggle('nav-hidden'); }
