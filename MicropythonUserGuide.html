@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ztachip MicroPython User Guide</title>
+<title>ZTACHIP MicroPython User Guide</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%2222%22%20y%3D%222%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%2242%22%20y%3D%222%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%222%22%20y%3D%2222%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%232fd3c0%22/%3E%3Crect%20x%3D%2242%22%20y%3D%2222%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%222%22%20y%3D%2242%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2242%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3Crect%20x%3D%2242%22%20y%3D%2242%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23454f5f%22/%3E%3C/svg%3E">
 <style>
 :root { color-scheme: light; }
@@ -131,7 +131,7 @@ body.nav-hidden .side { display:none; }
 </head>
 <body>
 <div class="layout"><div class="side">
-<div class="plate">ztachip MicroPython User Guide</div>
+<div class="plate">ZTACHIP MicroPython User Guide</div>
 <b>Contents</b>
 <ul>
 <li><a href="#1-introduction">1. Introduction</a></li>
@@ -144,7 +144,7 @@ body.nav-hidden .side { display:none; }
 <li><a href="#123-graphnodegaussianinputoutput">1.2.3 GraphNodeGaussian</a></li>
 <li><a href="#124-graphnodeharrisinput">1.2.4 GraphNodeHarris</a></li>
 <li><a href="#125-graphnodeopticalflowinputoutput">1.2.5 GraphNodeOpticalFlow</a></li>
-<li><a href="#126-graphnoderesizewidthheight">1.2.6 GraphNodeResize</a></li>
+<li><a href="#126-graphnoderesizeinput-output-width-height">1.2.6 GraphNodeResize</a></li>
 <li><a href="#127-graphnodeimageclassifierinput">1.2.7 GraphNodeImageClassifier</a></li>
 <li><a href="#128-graphnodeobjectdetectioninput">1.2.8 GraphNodeObjectDetection</a></li>
 <li><a href="#129-graphnodellm">1.2.9 GraphNodeLLM</a></li>
@@ -162,7 +162,7 @@ body.nav-hidden .side { display:none; }
 <ul>
 <li><a href="#31-ztacanvasdrawtexttextrowcol">3.1 zta.CanvasDrawText</a></li>
 <li><a href="#32-ztacanvasdrawpointrc">3.2 zta.CanvasDrawPoint</a></li>
-<li><a href="#33-ztacanvasdrawrectangletop_left_rowtop_lef_colbot_right_rowbot_right_col">3.3 zta.CanvasDrawRectangle</a></li>
+<li><a href="#33-ztacanvasdrawrectangletop_left-bottom_right">3.3 zta.CanvasDrawRectangle</a></li>
 <li><a href="#34-ztadisplayflushcanvas">3.4 zta.DisplayFlushCanvas</a></li>
 </ul>
 <li><a href="#4-camera-function">4. Camera function</a></li>
@@ -173,106 +173,60 @@ body.nav-hidden .side { display:none; }
 <ul>
 <li><a href="#51-setledledval">5.1 SetLed</a></li>
 <li><a href="#52-buttonstate">5.2 ButtonState</a></li>
-<li><a href="#53-getelapsestimemsec">5.3 GetElapsesTimeMsec</a></li>
+<li><a href="#53-getelapsedtimemsec">5.3 GetElapsedTimeMsec</a></li>
 <li><a href="#54-deleteall">5.4 DeleteAll</a></li>
 </ul>
 </ul>
-</div><div class="main"><div class="navbar"><button class="navbtn navtoggle" onclick="navToggle()" title="Show or hide the contents" aria-label="Contents"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="2" rx="1"/><rect x="1" y="5" width="14" height="2" rx="1"/><rect x="1" y="9" width="14" height="2" rx="1"/><rect x="1" y="13" width="14" height="2" rx="1"/></svg></button><a class="navbtn" href="index.html" title="Home" aria-label="Home"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2 0.7 7.6h1.9V14.6h4V10.4h2.8v4.2h4V7.6h1.9z"/></svg></a><span class="gap"></span><button class="navbtn" id="secprev" onclick="secStep(-1)" title="Previous section" aria-label="Previous section"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.4 14.1 9.5 12.7 10.9 8 6.2 3.3 10.9 1.9 9.5z"/></svg></button><button class="navbtn" id="secnext" onclick="secStep(1)" title="Next section" aria-label="Next section"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12.6 1.9 6.5 3.3 5.1 8 9.8 12.7 5.1 14.1 6.5z"/></svg></button></div><section class="sec on"><h1 id="ztachip-micropython-user-guide">ztachip MicroPython User Guide</h1>
+</div><div class="main"><div class="navbar"><button class="navbtn navtoggle" onclick="navToggle()" title="Show or hide the contents" aria-label="Contents"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="2" rx="1"/><rect x="1" y="5" width="14" height="2" rx="1"/><rect x="1" y="9" width="14" height="2" rx="1"/><rect x="1" y="13" width="14" height="2" rx="1"/></svg></button><a class="navbtn" href="index.html" title="Home" aria-label="Home"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2 0.7 7.6h1.9V14.6h4V10.4h2.8v4.2h4V7.6h1.9z"/></svg></a><span class="gap"></span><button class="navbtn" id="secprev" onclick="secStep(-1)" title="Previous section" aria-label="Previous section"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.4 14.1 9.5 12.7 10.9 8 6.2 3.3 10.9 1.9 9.5z"/></svg></button><button class="navbtn" id="secnext" onclick="secStep(1)" title="Next section" aria-label="Next section"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12.6 1.9 6.5 3.3 5.1 8 9.8 12.7 5.1 14.1 6.5z"/></svg></button></div><section class="sec on"><h1 id="ztachip-micropython-user-guide">ZTACHIP MicroPython User Guide</h1>
 <h2 id="1-introduction">1. Introduction</h2>
-<p>ztachip provides a Python interface to construct a graph of execution and then to schedule for the execution of the Graph.</p>
-<p>Graph performs many vision and AI tasks. The execution of the Graph is running with full ztachip acceleration mode so there is not much loss of performance when applications are running as python programs.</p>
-<p>A Graph object is composed of GraphNode objects and Tensor objects:</p>
-<ul>
-<li>Tensors are data objects used to pass data between GraphNodes</li>
-<li>GraphNode is the processing node of a Graph. It performs on the input Tensors and produces output on the output Tensors.</li>
-</ul>
-<p>ztachip python programming begins with the import of module zta</p>
+<p>Import <code>zta</code>, connect processing nodes with tensors and pass the nodes to <code>zta.Graph</code> in execution order. The board runs the accelerated kernels. PC Sim runs the same graph with reference kernels.</p>
 <pre><code>import zta</code></pre>
-<p>Many examples on how to use the Python API are provided <a href="https://github.com/ztachip/ztachip/blob/master/micropython/examples">here</a></p>
+<p>For a working example, try <a href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/object_detect.py">object detection</a>, <a href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/advanced_example.py">Multitask</a> or the <a href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/chatbot.py">visual chatbot</a>. Follow the <a href="visionai_programmer_guide.html#41-choose-the-model-files">VisionAI model instructions</a> before running them. Missing or incompatible models raise <code>ValueError</code> and show recovery steps on the console and display.</p>
 </section>
 <section class="sec"><h3 id="11-tensor-objects">1.1 Tensor objects</h3>
-<p>There are 3 types of tensors to be created by the functions below</p>
-<ul>
-<li>TensorCamera(): Tensor that is mapped to image capture from Camera</li>
-<li>TensorDisplay(): Tensor that is mapped to the display canvas. Display canvas are working copy for the next display output.</li>
-<li>Tensor(): temporary tensor used to carry intermediate results between GraphNodes.</li>
-</ul>
+<table>
+<tr><th>Constructor</th><th>Use</th></tr>
+<tr><td><code>zta.TensorCamera()</code></td><td>Read the latest captured frame.</td></tr>
+<tr><td><code>zta.TensorDisplay()</code></td><td>Write to the display canvas.</td></tr>
+<tr><td><code>zta.Tensor()</code></td><td>Pass a result from one node to the next.</td></tr>
+</table>
 </section>
 <section class="sec"><h3 id="12-graphnode-objects">1.2 GraphNode objects</h3>
 <a id="121-graphnodecopyandtransforminputoutputcolorformatrowcol"></a>
 <h4 id="121-graphnodecopyandtransform">1.2.1 GraphNodeCopyAndTransform</h4>
 <p><code>zta.GraphNodeCopyAndTransform(input, output, color, format, dtype)</code> copies and converts a tensor. Append either <code>row, col</code> for display placement or eight region arguments as in the <a href="#1210-graphnodevisionencoder">vision encoder example</a>.</p>
-<p>Parameters:</p>
 <table>
-<tr><th>Name</th><th>Description</th></tr>
-<tr><td>input</td><td>input tensor to this GraphNode</td></tr>
-<tr><td>output</td><td>output tensor from this GraphNode</td></tr>
-<tr><td>color</td><td>color of the resulted output tensor<br>zta.MONO1: Single channel monochrome<br>zta.MONO3: 3-channel monochrome where R,G,B channels have same value.<br>zta.COLOR: 3-channel RGB color.</td></tr>
-<tr><td>format</td><td>Format of the resulted output tensor<br>zta.PLANAR: channels are separated as RRR....GGG....BBB....<br>zta.INTERLEAVED: channels are separated as RGBRGBRGB....</td></tr>
-<tr><td>dtype</td><td>Output element type, for example <code>zta.UINT8</code> or <code>zta.INT8</code>.</td></tr>
-<tr><td>row, col</td><td>Display position, defaulting to (0, 0).</td></tr>
-<tr><td>clip_x, clip_y, clip_w, clip_h</td><td>Source rectangle in pixels.</td></tr>
-<tr><td>dst_x, dst_y, dst_w, dst_h</td><td>Destination origin and output dimensions in pixels.</td></tr>
+<tr><th>Argument</th><th>Meaning</th></tr>
+<tr><td><code>input</code>, <code>output</code></td><td>Source and destination tensors.</td></tr>
+<tr><td><code>color</code></td><td><code>zta.MONO1</code> for one grayscale channel, <code>zta.MONO3</code> for three identical channels or <code>zta.COLOR</code> for RGB.</td></tr>
+<tr><td><code>format</code></td><td><code>zta.PLANAR</code> groups pixels by channel. <code>zta.INTERLEAVED</code> groups channels by pixel.</td></tr>
+<tr><td><code>dtype</code></td><td>Output type, such as <code>zta.UINT8</code> or <code>zta.INT8</code>.</td></tr>
+<tr><td><code>row, col</code></td><td>Display origin. Defaults to <code>(0, 0)</code>.</td></tr>
+<tr><td><code>clip_x, clip_y, clip_w, clip_h</code></td><td>Source rectangle in pixels.</td></tr>
+<tr><td><code>dst_x, dst_y, dst_w, dst_h</code></td><td>Destination origin and canvas size.</td></tr>
 </table>
 <h4 id="122-graphnodecannyinputoutput">1.2.2 GraphNodeCanny(input,output)</h4>
-<p>This graphNode performs Canny edge detection algorithm.</p>
-<p>Edge detection threshold is set by GraphNodeCanny.SetThreshold(loThreshold,hiThreshold)</p>
-<p>Parameters:</p>
-<table>
-<tr><th>Name</th><th>Description</th></tr>
-<tr><td>input</td><td>Input tensor. This node expects input to be color=zta.MONO1 and format=zta.PLANAR.</td></tr>
-<tr><td>output</td><td>Output tensor. It has color=zta.MONO1 and format=zta.PLANAR</td></tr>
-</table>
+<p><a href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/edge_detection.py">Detect edges</a> in a planar grayscale image. The output is also planar grayscale. Call <code>node.SetThreshold(low, high)</code> to adjust sensitivity.</p>
 <h4 id="123-graphnodegaussianinputoutput">1.2.3 GraphNodeGaussian(input,output)</h4>
-<p>This graphNode performs Gaussian blurring algorithm.</p>
-<p>Gaussian sigma is set by GraphNodeGaussian.SetSigma(sigma)</p>
-<p>Parameters:</p>
-<table>
-<tr><th>Name</th><th>Description</th></tr>
-<tr><td>input</td><td>Input tensor. This node expects input to be color=zta.COLOR and format=zta.PLANAR.</td></tr>
-<tr><td>output</td><td>Output tensor. Output has color=zta.COLOR and format=zta.PLANAR</td></tr>
-</table>
+<p><a href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/blurring.py">Blur an image</a> with a Gaussian filter. Use planar input and output. Call <code>node.SetSigma(sigma)</code> to adjust the blur.</p>
 <h4 id="124-graphnodeharrisinput">1.2.4 GraphNodeHarris(input)</h4>
-<p>This graphNode performs Harris-Corner point-of-interest detection algo.</p>
-<p>The resulted point-of-interests are then retrieved by calling GetPOI() which returns a list of POI coordinates [col,row]....</p>
-<p>Parameters:</p>
-<table>
-<tr><th>Name</th><th>Description</th></tr>
-<tr><td>input</td><td>Input tensor. This node expects input to be color=zta.MONO1 and format=zta.PLANAR.</td></tr>
-</table>
+<p><a href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/point_of_interest.py">Find corners</a> in a planar grayscale image. After the graph finishes, <code>node.GetPOI()</code> returns up to 32 <code>(column, row)</code> pairs. Draw each point with <code>zta.CanvasDrawPoint(row, column)</code>.</p>
 <h4 id="125-graphnodeopticalflowinputoutput">1.2.5 GraphNodeOpticalFlow(input,output)</h4>
-<p>This GraphNode performs motion detection using OpticalFlow algo.</p>
-<p>Parameters:</p>
-<table>
-<tr><th>Name</th><th>Description</th></tr>
-<tr><td>input</td><td>Input tensor. This node expects input to have color=zta.COLOR and format=zta.PLANAR</td></tr>
-<tr><td>output</td><td>Motion is produced as color-coded pixel. Output has color=zta.COLOR and format=zta.PLANAR</td></tr>
-</table>
-<h4 id="126-graphnoderesizewidthheight">1.2.6 GraphNodeResize(width,height)</h4>
-<p>This GraphNode performs image resize. Currently only image reduction is supported.</p>
-<p>Parameters:</p>
-<table>
-<tr><th>Name</th><th>Description</th></tr>
-<tr><td>input</td><td>Input tensor. This node expects input to have color=zta.COLOR and format=zta.PLANAR</td></tr>
-<tr><td>output</td><td>Output tensor has color=zta.COLOR and format=zta.PLANAR</td></tr>
-</table>
+<p><a href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/motion_detect.py">Estimate motion</a> between consecutive planar grayscale frames. The output is a planar RGB image showing motion in color.</p>
+<a id="126-graphnoderesizewidthheight"></a>
+<h4 id="126-graphnoderesizeinput-output-width-height">1.2.6 GraphNodeResize(input, output, width, height)</h4>
+<p>Resize a planar <code>zta.UINT8</code> image. Pass the destination width and height in pixels. For YOLOv10n, use <code>detector.GetInputSize()</code> for both.</p>
 <h4 id="127-graphnodeimageclassifierinput">1.2.7 GraphNodeImageClassifier(input)</h4>
-<p>This GraphNode performs Mobinet image classification from TensorFlowLite.</p>
-<p>Top 5 classification results are returned by calling GraphNodeImageClassifier.GetTop5 which returns a list of 5 tuples [probability,name]...</p>
-<p>Parameters:</p>
-<table>
-<tr><th>Name</th><th>Description</th></tr>
-<tr><td>input</td><td>Input tensor. This node expects input to have color=zta.COLOR and format=zta.PLANAR and image size=224x224</td></tr>
-</table>
+<p><a href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/image_classification.py">Classify a 224 × 224 planar RGB image</a> with MobileNetV2. After the graph finishes, <code>node.GetTop5()</code> returns five <code>(score, label)</code> pairs.</p>
 <h4 id="128-graphnodeobjectdetectioninput">1.2.8 GraphNodeObjectDetection(input)</h4>
-<p>Use <code>zta.GraphNodeObjectDetection(input)</code> for YOLOv10n. The MicroPython firmware includes the 320 × 320 detector. See the Vision-AI guide to <a href="visionai_programmer_guide.html#42-create-a-yolov10n-model">build a different resolution</a> and <a href="visionai_programmer_guide.html#45-install-and-verify-models">install the model</a>.</p>
+<p><a href="visionai_programmer_guide.html#311-graphnodeyolo">YOLOv10n</a> accepts planar RGB input. The optional second argument defaults to <code>&quot;YOLOV10&quot;</code>. Read the model size before creating the resize node.</p>
 <pre><code>import zta
 
 camera = zta.TensorCamera()
 rgb = zta.Tensor()
 image = zta.Tensor()
 copy = zta.GraphNodeCopyAndTransform(camera, rgb, zta.COLOR, zta.PLANAR, zta.UINT8)
-detector = zta.GraphNodeObjectDetection(image)
+detector = zta.GraphNodeObjectDetection(image, &quot;YOLOV10&quot;)
 side = detector.GetInputSize()
 resize = zta.GraphNodeResize(rgb, image, side, side)
 graph = zta.Graph(copy, resize, detector)
@@ -282,14 +236,15 @@ graph.Run()
 for left, top, right, bottom, percent, label in detector.GetObjects():
     print(label, percent, left, top, right, bottom)
 zta.DeleteAll()</code></pre>
-<p><code>GetInputSize()</code> reads the square side from the loaded model. Use it in place of a hard-coded resize. <code>GetObjects()</code> returns a list of up to four tuples after the graph finishes. The coordinates use full-display pixels and the confidence is an integer percentage. Drawing functions accept row first, so pass <code>(top, left)</code> and <code>(bottom, right)</code>. For a half-size tile divide both coordinates by two. A missing or mismatched model raises <code>ValueError</code>. See <a href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/object_detect.py">object_detect.py</a> and the <a href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/advanced_example.py">four-panel example</a>.</p>
+<p><code>GetObjects()</code> returns up to four detections. The coordinates use full-display pixels. Confidence is an integer percentage. To draw a box, call <code>zta.CanvasDrawRectangle((top, left), (bottom, right))</code>. Halve both coordinates for a half-size tile.</p>
+<p>For live video, run a separate display graph while inference works on the previous frame. <a href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/object_detect.py">object_detect.py</a> uses <code>RunWithTimeout(1)</code> between captures. <a href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/advanced_example.py">Multitask</a> gives inference 15 ms at a time.</p>
 <h4 id="129-graphnodellm">1.2.9 GraphNodeLLM</h4>
-<p>Follow the <a href="visionai_programmer_guide.html#43-create-smolvlm2-models">SmolVLM2 conversion instructions</a> and the <a href="visionai_programmer_guide.html#41-choose-the-model-files">installation table</a>. For the shared prompt and memory rules see <a href="visionai_programmer_guide.html#38-graphnodellm">GraphNodeLLM</a>.</p>
-<p><code>zta.GraphNodeLLM(modelFile, systemPrompt, temperature, top_p, min_p, top_k, maxTokenResponse)</code> loads the text model and queues the system prompt. Pass all seven arguments in order. A temperature of zero selects greedy decoding and ignores the three sampling filters. This example limits each reply to 40 tokens.</p>
+<p>Pass <code>&quot;SMOLVLM2&quot;</code> to both the language and vision nodes. They share the same model file. See <a href="visionai_programmer_guide.html#38-graphnodellm">GraphNodeLLM</a> for prompt and memory management.</p>
+<p><code>zta.GraphNodeLLM(modelId, systemPrompt, temperature, top_p, min_p, top_k, maxTokenResponse)</code> loads the text model and queues the system prompt. Pass all seven arguments in order. A temperature of zero selects greedy decoding and ignores the three sampling filters. This example limits each reply to 40 tokens.</p>
 <pre><code>import zta
 
 system = &quot;You are a helpful assistant&quot;
-llm = zta.GraphNodeLLM(&quot;TEXT_ZTA.ZUF&quot;, system, 0.0, 0.0, 0.0, 0, 40)
+llm = zta.GraphNodeLLM(&quot;SMOLVLM2&quot;, system, 0.0, 0.0, 0.0, 0, 40)
 chat = zta.Graph(llm)
 
 def ask(question):
@@ -304,13 +259,13 @@ def ask(question):
 <p>Call <code>ask(&quot;What is a neural network?&quot;)</code> for text chat. Prompts run in submission order when the graph executes. Only a user prompt requests an answer.</p>
 <p><code>Response()</code> returns and removes the generated text. Read it after each slice. Use <code>Clear()</code> between questions about the same image and <code>Reset()</code> before processing a new image.</p>
 <h4 id="1210-graphnodevisionencoder">1.2.10 GraphNodeVisionEncoder</h4>
-<p>Use <code>zta.GraphNodeVisionEncoder(modelFile, image, tokens)</code> with the <a href="visionai_programmer_guide.html#37-graphnodevisionencoder">vision component and input format</a>. The example below uses the <code>llm</code>, <code>system</code> and <code>ask</code> objects from the preceding section.</p>
+<p>Use <code>zta.GraphNodeVisionEncoder(modelId, image, tokens)</code> with the <a href="visionai_programmer_guide.html#37-graphnodevisionencoder">vision component and input format</a>. The example below uses the <code>llm</code>, <code>system</code> and <code>ask</code> objects from the preceding section.</p>
 <pre><code>camera = zta.TensorCamera()
 image = zta.Tensor()
 tokens = zta.Tensor()
 copy = zta.GraphNodeCopyAndTransform(camera, image, zta.COLOR, zta.PLANAR,
                                      zta.INT8, 64, -16, 512, 512, 0, 0, 512, 512)
-encoder = zta.GraphNodeVisionEncoder(&quot;VISION_ZTA_Z.ZUF&quot;, image, tokens)
+encoder = zta.GraphNodeVisionEncoder(&quot;SMOLVLM2&quot;, image, tokens)
 vision = zta.Graph(copy, encoder)
 
 # Run once per new image, using llm and ask() from the previous section.
@@ -332,7 +287,7 @@ ask(&quot;What colors do you see?&quot;)</code></pre>
 <p>Run the graph to completion before returning.</p>
 </section>
 <section class="sec"><h3 id="22-graphrunwithtimeouttimeout_in_ms">2.2 Graph.RunWithTimeout(timeout_in_ms)</h3>
-<p>Start or resume the graph for one time slice. The timeout is a cooperative budget in milliseconds. A running operation may take longer.</p>
+<p>Start or resume the graph. A positive timeout lets multiple steps share one budget in milliseconds, including waits for accelerator jobs. Execution stops when the graph completes or the budget expires between steps. One step may overrun. Use <code>0</code> to attempt just one step. A negative timeout raises <code>ValueError</code>. Check <code>IsBusy()</code> before reading the results.</p>
 </section>
 <section class="sec"><h3 id="23-graphisbusy">2.3 Graph.IsBusy()</h3>
 <p>Return <code>True</code> while execution is incomplete. Call <code>RunWithTimeout()</code> again to continue, as in <a href="#129-graphnodellm">ask()</a>.</p>
@@ -345,62 +300,38 @@ ask(&quot;What colors do you see?&quot;)</code></pre>
 </ul>
 </section>
 <section class="sec"><h2 id="3-drawing-functions">3. Drawing functions</h2>
-<p>Drawing is done on a canvas work area defined by TensorDisplay and not directly to the display.</p>
+<p>Draw on the <code>TensorDisplay</code> canvas, then call <code>zta.DisplayFlushCanvas()</code> once per frame. Drawing coordinates take the row first.</p>
 </section>
 <section class="sec"><h3 id="31-ztacanvasdrawtexttextrowcol">3.1 zta.CanvasDrawText(text,row,col)</h3>
-<p>Draw a string at location [row,col].</p>
-<p>Parameters:</p>
-<table>
-<tr><th>Name</th><th>Description</th></tr>
-<tr><td>text</td><td>String to be displayed.</td></tr>
-<tr><td>row</td><td>Row where the string is displayed.</td></tr>
-<tr><td>col</td><td>Column where the string is displayed.</td></tr>
-</table>
+<p>Draw <code>text</code> starting at <code>(row, col)</code>.</p>
 </section>
 <section class="sec"><h3 id="32-ztacanvasdrawpointrc">3.2 zta.CanvasDrawPoint(r,c)</h3>
-<p>Draw a point at location [row,col].</p>
-<p>Parameters:</p>
-<table>
-<tr><th>Name</th><th>Description</th></tr>
-<tr><td>r</td><td>Row where the point is drawn.</td></tr>
-<tr><td>c</td><td>Column where the point is drawn.</td></tr>
-</table>
+<p>Mark a point at row <code>r</code> and column <code>c</code>.</p>
+<a id="33-ztacanvasdrawrectangletop_left_rowtop_lef_colbot_right_rowbot_right_col"></a>
 </section>
-<section class="sec"><h3 id="33-ztacanvasdrawrectangletop_left_rowtop_lef_colbot_right_rowbot_right_col">3.3 zta.CanvasDrawRectangle([top_left_row,top_lef_col],[bot_right_row,bot_right_col])</h3>
-<p>Draw a rectangle by specifying the topleft and botright corners.</p>
-<p>Parameters:</p>
-<table>
-<tr><th>Name</th><th>Description</th></tr>
-<tr><td>top_left_row</td><td>Row of the top-left corner of the rectangle.</td></tr>
-<tr><td>top_lef_col</td><td>Column of the top-left corner of the rectangle.</td></tr>
-<tr><td>bot_right_row</td><td>Row of the bottom-right corner of the rectangle.</td></tr>
-<tr><td>bot_right_col</td><td>Column of the bottom-right corner of the rectangle.</td></tr>
-</table>
+<section class="sec"><h3 id="33-ztacanvasdrawrectangletop_left-bottom_right">3.3 zta.CanvasDrawRectangle(top_left, bottom_right)</h3>
+<p>Pass two tuples, <code>(top, left)</code> and <code>(bottom, right)</code>, in pixels.</p>
 </section>
 <section class="sec"><h3 id="34-ztadisplayflushcanvas">3.4 zta.DisplayFlushCanvas()</h3>
-<p>Flush the canvas to the display screen.</p>
+<p>Show the completed canvas on the display.</p>
 </section>
 <section class="sec"><h2 id="4-camera-function">4. Camera function</h2>
 <h3 id="41-cameracapture">4.1 CameraCapture()</h3>
-<p>Return True is a new camera capture becomes available, False otherwise.</p>
+<p><code>zta.CameraCapture()</code> returns <code>True</code> when a new frame is available and <code>False</code> otherwise.</p>
 </section>
 <section class="sec"><h2 id="5-miscellaneous-functions">5. Miscellaneous functions</h2>
 <h3 id="51-setledledval">5.1 SetLed(ledVal)</h3>
-<p>Set LED.</p>
-<p>Parameters:</p>
-<table>
-<tr><th>Name</th><th>Description</th></tr>
-<tr><td>ledVal</td><td>Bit mask selecting which LEDs are on. Bit 0 is the first LED, bit 1 the second, and so on.</td></tr>
-</table>
+<p><code>zta.SetLed(ledVal)</code> accepts a bit mask. Bit 0 controls the first LED, bit 1 the second and so on.</p>
 </section>
 <section class="sec"><h3 id="52-buttonstate">5.2 ButtonState()</h3>
-<p>Return button state (True is pressed, False otherwise).</p>
+<p><code>zta.ButtonState()</code> returns zero when no button is pressed. In PC Sim, press <code>F1</code> to simulate a button press.</p>
+<a id="53-getelapsestimemsec"></a>
 </section>
-<section class="sec"><h3 id="53-getelapsestimemsec">5.3 GetElapsesTimeMsec()</h3>
-<p>Return time in msec from previous call to this function.</p>
+<section class="sec"><h3 id="53-getelapsedtimemsec">5.3 GetElapsedTimeMsec()</h3>
+<p>Call <code>zta.GetElapsedTimeMsec()</code> once before the operation and again after it. The second call returns the elapsed milliseconds.</p>
 </section>
 <section class="sec"><h3 id="54-deleteall">5.4 DeleteAll()</h3>
-<p>To release all previously allocated Graph, GraphNode and Tensor objects. Call before exiting Python program.</p></section><nav class="pagerbar"><button class="pbtn" id="pgprev" onclick="secStep(-1)"><span class="arrow">&#9664;</span><span class="lbl" id="pgprevlbl">Previous</span></button><span class="pgcount" id="pgcount"></span><button class="pbtn" id="pgnext" onclick="secStep(1)"><span class="lbl" id="pgnextlbl">Next</span><span class="arrow">&#9654;</span></button></nav></div></div>
+<p>Call <code>zta.DeleteAll()</code> when the script finishes to release its graphs, nodes and tensors.</p></section><nav class="pagerbar"><button class="pbtn" id="pgprev" onclick="secStep(-1)"><span class="arrow">&#9664;</span><span class="lbl" id="pgprevlbl">Previous</span></button><span class="pgcount" id="pgcount"></span><button class="pbtn" id="pgnext" onclick="secStep(1)"><span class="lbl" id="pgnextlbl">Next</span><span class="arrow">&#9654;</span></button></nav></div></div>
 <script>
 function navToggle() { document.body.classList.toggle('nav-hidden'); }
 // on a phone the panel starts hidden, so the document is what you see first

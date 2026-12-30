@@ -344,7 +344,6 @@ html:has(dialog[open]) { overflow:hidden; }
 <b>Contents</b>
 <ul>
 <li><a href="#physical-ai-at-the-edge">Physical AI at the edge</a></li>
-<li><a href="#before-you-start">Before you start</a></li>
 <li><a href="#1-install-or-update-ztachip">1. Install or update ZTACHIP</a></li>
 <li><a href="#2-hardware-setup-for-the-demo">2. Hardware setup for the demo</a></li>
 <li><a href="#3-build-and-program-the-fpga">3. Build and program the FPGA</a></li>
@@ -354,11 +353,6 @@ html:has(dialog[open]) { overflow:hidden; }
 <li><a href="#51-bare-metal-camera-demo">5.1 Bare metal camera demo</a></li>
 <li><a href="#52-micropython-camera-demo">5.2 MicroPython camera demo</a></li>
 <li><a href="#53-bare-metal-visual-chatbot">5.3 Bare metal visual chatbot</a></li>
-<ul>
-<li><a href="#531-get-the-zuf-files">5.3.1 Get the ZUF files</a></li>
-<li><a href="#532-start-the-tftp-server">5.3.2 Start the TFTP server</a></li>
-<li><a href="#533-use-the-chatbot">5.3.3 Use the chatbot</a></li>
-</ul>
 <li><a href="#54-visual-chatbot-integrated-with-micropython">5.4 Visual chatbot integrated with MicroPython</a></li>
 <li><a href="#55-simulate-ztachip-on-pc">5.5 Simulate ZTACHIP on PC</a></li>
 <li><a href="#56-debug-kernel-functions-with-the-hw-simulator">5.6 Debug kernel functions with the HW simulator</a></li>
@@ -406,25 +400,14 @@ html:has(dialog[open]) { overflow:hidden; }
 <div><strong>ASIC</strong> Once the design is stable, you can have it fabricated as a custom chip. At high volumes, this can lower the cost per device.</div>
 </div>
 <div class="alternatives">
-<a href="#before-you-start">Let’s get started</a>
-</div>
-</section>
-<section class="sec"><h2 id="before-you-start">Before you start</h2>
-<a id="1-what-you-need"></a>
-<a id="what-you-need"></a>
-<a id="setup"></a>
-<p>Use <strong>Ubuntu Desktop 24.04 LTS (x86-64)</strong> with internet access. Reserve at least <strong>6 GB</strong> for the toolchain, plus space for Ubuntu packages, builds and models. Allow extra space for Vivado if you build the FPGA image.</p>
-<p>On Windows, run Ubuntu in <a target="_blank" rel="noopener noreferrer" href="https://www.virtualbox.org/">Oracle VirtualBox</a>. Install VS Code and the ZTACHIP tools inside Ubuntu. Keep the project in your Ubuntu home folder, outside the VM’s shared folders.</p>
-<ul>
-<li><strong>First install</strong> sets up the tools on a new computer or VM. Choose it even if you already cloned the project but haven’t installed the toolchain.</li>
-<li><strong>Upgrade only</strong> updates an existing checkout and VS Code extension. It reuses the installed toolchain.</li>
-</ul>
-<div class="alternatives">
-<a href="#1-install-or-update-ztachip">First install</a>
-<a href="#upgrade-only">Upgrade only</a>
+<a href="#1-install-or-update-ztachip">Let’s get started</a>
 </div>
 </section>
 <section class="sec"><h2 id="1-install-or-update-ztachip">1. Install or update ZTACHIP</h2>
+<a id="before-you-start"></a>
+<a id="1-what-you-need"></a>
+<a id="what-you-need"></a>
+<a id="setup"></a>
 <a id="1-install-the-tools"></a>
 <a id="2-install-the-tools"></a>
 <a id="install-the-tools"></a>
@@ -432,51 +415,52 @@ html:has(dialog[open]) { overflow:hidden; }
 <a id="1-software-build-procedure"></a>
 <a id="33-download-and-build-openocd"></a>
 <div class="method">
-<a id="1-install-visual-studio-code-first"></a>
-<h5 id="first-install">First install</h5>
-<p><strong>1. Install VS Code and Git.</strong> Press <code>Ctrl+Alt+T</code> to open Ubuntu Terminal. Use your regular account and run each block in order. Stop if a command fails.</p>
-<pre data-lang="bash"><code>sudo apt update
-sudo apt install git curl usbutils</code></pre>
-<p>If you need VS Code, download the <a target="_blank" rel="noopener noreferrer" href="https://code.visualstudio.com/download">Linux x64 .deb</a>, rename it to <code>code.deb</code> in your Downloads folder and install it with the following command.</p>
-<pre data-lang="bash"><code>sudo apt install &quot;$HOME/Downloads/code.deb&quot;</code></pre>
-<p><strong>2. Get the project.</strong> Skip this block if you already cloned ZTACHIP into <code>~/ztachip</code>.</p>
-<pre data-lang="bash"><code>git clone https://github.com/ztachip/ztachip.git ~/ztachip</code></pre>
-<a id="2-install-ztachip-and-enable-usb-access"></a>
-<p><strong>3. Install the toolchain once per machine or VM.</strong> The <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/install-toolchain.sh">installer</a> downloads the RISC-V tools and builds OpenOCD. If asked to install missing Ubuntu packages, type <code>y</code>. Wait for <code>ZTACHIP toolchain ready</code>.</p>
-<div class="note">
-<p><strong>Skip this command if the toolchain is already installed.</strong> A successful reinstall replaces everything in <code>/opt/ztachip</code> without a separate deletion prompt.</p>
+<p><strong>Which type of installation do you need?</strong></p>
+<p><a href="#first-install">First install</a> sets up ZTACHIP on a new computer or VM. Choose this if you have the source but haven’t installed the toolchain.</p>
+<p><a href="#upgrade-only">Update</a> keeps your existing toolchain and refreshes the model converters and VS Code extensions.</p>
+<p>Both choices start with a fresh copy from GitHub. Push your work and save any local files you need outside <code>~/ztachip</code> first.</p>
+<div class="alternatives">
+<a href="#first-install">First install</a>
+<a href="#upgrade-only">Update</a>
 </div>
-<pre data-lang="bash"><code>cd ~/ztachip &amp;&amp; sudo ./install-toolchain.sh</code></pre>
-<p><strong>4. Enable Arty USB access.</strong> Run the <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/tools/openocd/setup-usb.sh">USB setup script</a> once per Ubuntu system. It grants the active desktop user access to the Digilent adapter. If the Arty is already connected, reconnect it or reattach it to the VM afterward.</p>
-<pre data-lang="bash"><code>cd ~/ztachip &amp;&amp; sudo ./tools/openocd/setup-usb.sh</code></pre>
 </div>
 <div class="method">
-<h5 id="upgrade-only">Upgrade only</h5>
-<p><strong>1. Check your working tree.</strong> Stop builds, running applications and debug sessions. In Ubuntu Terminal, run the following as your regular user.</p>
-<pre data-lang="bash"><code>cd ~/ztachip &amp;&amp; git status --short --branch</code></pre>
-<p>In a standard clone, the first line starts with <code>## master...origin/master</code>. If files appear below it, review and set aside your changes before pulling. If you use <code>git stash</code>, reapply your changes after verifying the update.</p>
-<p><strong>2. Update the project.</strong> A normal update needs neither <code>sudo</code> nor a new toolchain installation.</p>
-<pre data-lang="bash"><code>cd ~/ztachip &amp;&amp; git pull --ff-only</code></pre>
-<p>Continue if Git updates the files or reports <code>Already up to date.</code> If Git refuses to fast-forward, stop and resolve the branch differences first.</p>
-<p><strong>Check whether the FPGA design changed.</strong> If the pull changes the hardware design for your board, follow Section 3 to rebuild and program it. Pulling the code does not update the board’s flash.</p>
+<a id="1-install-visual-studio-code-first"></a>
+<h5 id="first-install">First install</h5>
+<p>Use x86-64 Ubuntu Desktop with Git, <a target="_blank" rel="noopener noreferrer" href="https://code.visualstudio.com/download">VS Code</a> and internet access. Open Ubuntu Terminal as your regular user.</p>
+<div class="note">
+<p><strong>Save your work first.</strong> This replaces <code>/opt/ztachip</code> and removes any existing <code>~/ztachip</code>. Push your commits and save local edits and generated models elsewhere before confirming removal.</p>
 </div>
-<div class="check">
-<p><strong>Verify the installed tools.</strong> Run this check without <code>sudo</code>. No board is required.</p>
-<pre data-lang="bash"><code>cd ~/ztachip &amp;&amp; ./install-toolchain.sh --check</code></pre>
-<p>Look for the GCC/G++ and GDB versions, <code>OpenOCD with VexRiscv and FTDI OK</code> and an <code>Active toolchain:</code> path. This checks the installed tools without updating them. If it fails, resolve the error before continuing.</p>
-</div>
-<a id="3-install-the-ztachip-extension-and-open-the-project"></a>
-<p><strong>Install or update the VS Code extensions.</strong> Use your regular account without <code>sudo</code>. You can skip the first command if Microsoft C/C++ is already installed. Run the second command on first setup and whenever the bundled ZTACHIP extension changes.</p>
-<pre data-lang="bash"><code>code --install-extension ms-vscode.cpptools
-cd ~/ztachip &amp;&amp; code --install-extension ./tools/vscode/ztachip.vsix --force</code></pre>
-<p><strong>Check both extensions.</strong> The output should include <code>ms-vscode.cpptools</code> and <code>ztachip.ztachip</code>, each followed by its version.</p>
-<pre data-lang="bash"><code>code --list-extensions --show-versions</code></pre>
-<div class="route">
-<p><strong>Is your hardware ready?</strong> Choose <strong>Yes, open ZTACHIP</strong> if the Arty A7-100T boots the matching design from flash and the camera and VGA monitor are connected. Otherwise, choose <strong>No, set up hardware</strong>.</p>
-</div>
+<pre data-lang="bash"><code>cd ~ &amp;&amp;
+( [ ! -d ztachip ] || rm -rI -- ztachip ) &amp;&amp;
+[ ! -e ztachip ] &amp;&amp;
+git clone https://github.com/ztachip/ztachip.git &amp;&amp;
+cd ztachip &amp;&amp;
+sudo ./install-toolchain.sh</code></pre>
+<p>The installer sets up the toolchain, model converters and VS Code extensions. <a href="#1-install-or-update-ztachip">Change installation type</a>.</p>
 <div class="alternatives">
-<a href="#2-hardware-setup-for-the-demo">No, set up hardware</a>
-<a href="#4-open-the-ztachip-panel">Yes, open ZTACHIP</a>
+<a href="#2-hardware-setup-for-the-demo">Set up FPGA</a>
+<a href="#4-open-the-ztachip-panel">PC Sim or ready board</a>
+</div>
+</div>
+<div class="method">
+<a id="upgrade-only"></a>
+<h5 id="update">Update</h5>
+<p>Close the project in VS Code. Open Ubuntu Terminal as your regular user. The update keeps <code>/opt/ztachip</code>.</p>
+<div class="note">
+<p><strong>Save your work first.</strong> This removes <code>~/ztachip</code>. Push your commits and save local edits and generated models elsewhere before confirming removal.</p>
+</div>
+<pre data-lang="bash"><code>cd ~ &amp;&amp;
+( [ ! -d ztachip ] || rm -rI -- ztachip ) &amp;&amp;
+[ ! -e ztachip ] &amp;&amp;
+git clone https://github.com/ztachip/ztachip.git &amp;&amp;
+cd ztachip &amp;&amp;
+./install-toolchain.sh --update</code></pre>
+<p>Open the new checkout in VS Code. Rebuild the FPGA image only if the design for your board changed. <a href="#1-install-or-update-ztachip">Change installation type</a>.</p>
+<div class="alternatives">
+<a href="#4-open-the-ztachip-panel">Open ZTACHIP</a>
+<a href="#3-build-and-program-the-fpga">Rebuild FPGA</a>
+</div>
 </div>
 </section>
 <section class="sec"><h2 id="2-hardware-setup-for-the-demo">2. Hardware setup for the demo</h2>
@@ -485,6 +469,8 @@ cd ~/ztachip &amp;&amp; code --install-extension ./tools/vscode/ztachip.vsix --f
 <a id="connect-the-board"></a>
 <a id="2-connect-and-program-the-arty"></a>
 <a id="31-preparing-the-hardware"></a>
+<a id="2-install-ztachip-and-enable-usb-access"></a>
+<p>If Ubuntu cannot access the board over USB, follow the <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/tools/toolchain/README.md#connect-the-default-board">USB access instructions</a>.</p>
 <p><strong>Gather the parts.</strong> Check that the camera’s pin order matches the wiring photo before you buy it.</p>
 <table>
 <tr><th>Part</th><th>What you need</th></tr>
@@ -603,13 +589,13 @@ source create_project.tcl</code></pre>
 </section>
 <section class="sec"><h2 id="4-open-the-ztachip-panel">4. Open the ZTACHIP panel</h2>
 <a id="3-open-the-ztachip-panel"></a>
+<a id="3-install-the-ztachip-extension-and-open-the-project"></a>
 <p>The ZTACHIP extension adds a project panel to the left side of VS Code. Use it to build, run and debug applications.</p>
 <div class="photo instruction">
 <img src="media/Documentation_images_arty_vscode-project.png" width="960" data-focus="14 28" alt="Full VS Code window with the ZTACHIP Project panel on the left and the source editor on the right.">
 </div>
 <p><strong>1. Open the project folder</strong> from Ubuntu Terminal as your regular user. If VS Code asks about workspace trust, review the folder and confirm you trust it before proceeding.</p>
 <pre data-lang="bash"><code>code ~/ztachip</code></pre>
-<p>If the project was already open when you installed or updated the extension, press <code>Ctrl+Shift+P</code> and run <strong>Developer: Reload Window</strong>.</p>
 <div class="action">
 <div><strong>2. Click the Z chip.</strong> In the Activity Bar at the far left, click the icon outlined in yellow below. The <strong>ZTACHIP</strong> panel opens.</div>
 <img src="media/Documentation_images_arty_open-panel.png" data-focus="20 79" width="151" alt="The ZTACHIP chip icon outlined in yellow below the four-square Extensions icon in the Activity Bar.">
@@ -621,8 +607,23 @@ source create_project.tcl</code></pre>
 </section>
 <section class="sec"><h2 id="5-tutorials">5. Tutorials</h2>
 <a id="3-running-the-demos"></a>
-<p>You’ll run a camera application in C++ and MicroPython, then add a visual chatbot that answers questions about an image.</p>
-<p>The last two tutorials move to your PC. You’ll simulate the application, then trace a single kernel through the hardware simulator and check its results.</p>
+<a id="prepare-the-models"></a>
+<a id="model-tab"></a>
+<a id="531-get-the-zuf-files"></a>
+<a id="71-get-the-zuf-files"></a>
+<a id="71-download-the-zuf-files"></a>
+<a id="download-the-zuf-files"></a>
+<a id="4-set-up-vlm-and-llm-files-with-tftp"></a>
+<a id="35-demo-preparation"></a>
+<a id="build-zuf-files-from-hugging-face"></a>
+<a id="532-start-the-tftp-server"></a>
+<a id="72-start-the-tftp-server"></a>
+<a id="start-the-tftp-server"></a>
+<p><strong>1. Set up a TFTP server at <code>10.10.10.10</code>.</strong></p>
+<div class="action">
+<div><strong>2. Generate all models.</strong> Open <strong>ZTA Control → Model</strong>. Select <strong>All models</strong>, check <strong>Copy to TFTP</strong>, choose your server folder and click <strong>Generate</strong>.</div>
+<img src="media/Documentation_images_arty_model.png" width="320" data-focus="45 80" alt="ZTA Control on the Model tab with All models selected, Copy to TFTP checked, a server folder and the Generate button.">
+</div>
 </section>
 <section class="sec"><h3 id="51-bare-metal-camera-demo">Tutorial 1 - Bare metal camera demo</h3>
 <a id="tutorial-1-bare-metal-camera-demo"></a>
@@ -632,12 +633,11 @@ source create_project.tcl</code></pre>
 <a id="36-upload-the-software-image-with-gdb"></a>
 <a id="361-bare-metal-mode"></a>
 <a id="37-start-the-image-transfer"></a>
-<p>Run the built-in C++ application on your Arty. Leave Ethernet unplugged for this first run.</p>
 <a id="check-the-connection"></a>
 <a id="3-check-the-connection"></a>
 <a id="32-open-the-serial-port"></a>
 <a id="34-launch-openocd"></a>
-<p><strong>Before launching</strong>, power the Arty and connect it by USB. Close any open Vivado hardware target and serial terminal using the board. In VirtualBox, attach <strong>Devices → USB → Digilent USB Device</strong> to Ubuntu.</p>
+<p><strong>Before launching</strong>, power the Arty and connect USB and Ethernet. Close any open Vivado hardware target and serial terminal using the board. In VirtualBox, attach <strong>Devices → USB → Digilent USB Device</strong> to Ubuntu.</p>
 <div class="action">
 <div><strong>1. Choose Bare metal</strong> Set <strong>Program</strong> to <strong>Bare metal</strong> and <strong>Target</strong> to <strong>FPGA</strong>. Leave the <strong>JTAG</strong> settings at their defaults. The extension starts OpenOCD at launch. With one recognized Digilent board, it also selects the serial port automatically.</div>
 <img src="media/Documentation_images_arty_config.png" width="320" data-focus="62 55" alt="Under Project, choose Bare metal in Program and FPGA in Target.">
@@ -647,7 +647,7 @@ source create_project.tcl</code></pre>
 <img src="media/Documentation_images_arty_run.png" width="320" data-focus="38 37" alt="In Execution, Run Without Debugging is the second button, with a solid green triangle.">
 </div>
 <div class="check">
-<p><strong>Check the VGA monitor.</strong> The default bare-metal demo starts with <strong>VLM Chatbot</strong>. Without its two external models, the screen shows which file failed. Press and release a user button (<code>BTN0</code> through <code>BTN3</code>) to open the four camera views. YOLOv10n is built into the program and runs without Ethernet. Wave a hand in front of the camera to check the lower-right motion view.</p>
+<p><strong>Check the VGA monitor.</strong> When <strong>VLM Chatbot</strong> opens, press and release any user button (<code>BTN0</code> to <code>BTN3</code>) to switch to <strong>Multitask</strong>. Wave a hand in front of the camera to check the lower-right motion view.</p>
 </div>
 <div class="result">
 <div class="photo">
@@ -655,14 +655,14 @@ source create_project.tcl</code></pre>
 <span>Four views on the Arty’s VGA output.</span>
 </div>
 <div>
-<p><strong>Top left</strong> — YOLOv10n draws boxes and labels here. The heading at the upper right starts at <code>YOLOv10n -- ms</code>. After the first detection pass it shows the elapsed time, even if the scene has no recognized objects.</p>
+<p><strong>Top left</strong> — YOLOv10n draws boxes and labels. The full-screen detector also shows the last detection time in milliseconds.</p>
 <p><strong>Top right</strong> — Edge detection. Outlines appear in white.</p>
 <p><strong>Bottom left</strong> — Harris corners. Look for marks on sharp corners.</p>
 <p><strong>Bottom right</strong> — Optical flow. A still scene can look black.</p>
 </div>
 </div>
 <div class="action">
-<div><strong>3. Try the individual views</strong> Press and release any user button to cycle through object detection, edges, corners, optical flow and VLM Chatbot. Press once more to return to all four views.</div>
+<div><strong>3. Try the individual views</strong> Press and release any user button to cycle through object detection, edges, corners, optical flow and VLM Chatbot. Each visit to the chatbot tries to load its models again. If loading succeeds, press once more to return to Multitask.</div>
 <img src="media/Documentation_images_arty_buttons.png" width="96" alt="Arty user buttons">
 </div>
 <div class="action">
@@ -711,7 +711,7 @@ source create_project.tcl</code></pre>
 <ul>
 <li>Click inside <strong>ZTA Serial</strong> at the <code>&gt;&gt;&gt;</code> prompt.</li>
 <li>Press <code>Ctrl+E</code> to enter paste mode. Wait for <code>===</code>.</li>
-<li>Press <code>Ctrl+V</code> to paste the script. Wait until the last line, <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/advanced_example.py#L68">zta.DeleteAll()</a>, appears.</li>
+<li>Press <code>Ctrl+V</code> to paste the script. Wait until the last line, <code>zta.DeleteAll()</code>, appears.</li>
 <li>Press <code>Ctrl+D</code> to run the script. To cancel before running, press <code>Ctrl+C</code> instead.</li>
 </ul>
 <div class="photo instruction">
@@ -734,113 +734,8 @@ source create_project.tcl</code></pre>
 <a id="7-visual-chatbot"></a>
 <a id="visual-chatbot"></a>
 <a id="advanced-example"></a>
-<p>The visual chatbot uses <a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/HuggingFaceTB/SmolVLM2-256M-Video-Instruct">SmolVLM2-256M-Video-Instruct</a> to answer questions about a camera image. The Arty runs the model locally. You’ll need an Ethernet cable and a dedicated wired port on your computer to load the model.</p>
-<p><strong>ZUF is ZTACHIP’s model file format.</strong> It stores model settings and trained weights in a layout the accelerator can use. The chatbot needs two files.</p>
-<table>
-<tr><th>File</th><th>Purpose</th></tr>
-<tr><td><code>VISION_ZTA_Z.ZUF</code></td><td>The vision encoder and projector turn the camera image into input for the language model.</td></tr>
-<tr><td><code>TEXT_ZTA.ZUF</code></td><td>The language model and tokenizer process your question and generate the answer.</td></tr>
-</table>
-<p>Choose <strong>Download ZUF</strong> for the ready-made files from GitHub or <strong>Build ZUF</strong> to convert the original model from Hugging Face.</p>
-<div class="alternatives">
-<a href="#531-get-the-zuf-files">Download ZUF</a>
-<a href="#build-zuf-files-from-hugging-face">Build ZUF</a>
-</div>
-</section>
-<section class="sec"><h4 id="531-get-the-zuf-files">Tutorial 3 - Get the ZUF files</h4>
-<a id="71-get-the-zuf-files"></a>
-<a id="71-download-the-zuf-files"></a>
-<a id="download-the-zuf-files"></a>
-<a id="4-set-up-vlm-and-llm-files-with-tftp"></a>
-<a id="35-demo-preparation"></a>
-<div class="method">
-<h5 id="download-the-prebuilt-files">Download the prebuilt files</h5>
-<p>Save both files from the <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/releases/tag/VLM_SUPPORT">GitHub release</a> in <code>~/Downloads</code> on Ubuntu. Use the two download links or the terminal commands below. Keep the original filenames.</p>
-<div class="downloads">
-<a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/releases/download/VLM_SUPPORT/TEXT_ZTA.ZUF"><strong>TEXT_ZTA.ZUF</strong><span>Language model (LLM) and tokenizer</span><small>121,099,489 bytes</small></a>
-<a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/releases/download/VLM_SUPPORT/VISION_ZTA_Z.ZUF"><strong>VISION_ZTA_Z.ZUF</strong><span>Vision encoder and projector for the VLM</span><small>105,502,337 bytes</small></a>
-</div>
-<p>If you prefer the terminal, these commands download the same two files.</p>
-<pre data-lang="bash"><code>mkdir -p ~/Downloads
-cd ~/Downloads
-release=https://github.com/ztachip/ztachip/releases/download/VLM_SUPPORT
-curl -fLO &quot;$release/TEXT_ZTA.ZUF&quot;
-curl -fLO &quot;$release/VISION_ZTA_Z.ZUF&quot;</code></pre>
-<h5 id="verify-the-downloaded-files">Verify the downloaded files</h5>
-<p>Run this check on Ubuntu. Both filenames should report <code>OK</code>. If either fails, download that file again before starting TFTP.</p>
-<pre data-lang="bash"><code>cd ~/Downloads
-sha256sum -c &lt;&lt;&#x27;ZUF&#x27;
-e1f83c78d6ea15be695d6ca4af1de8f10d7f127a1ae6fbb40b96df185c5b1d44  TEXT_ZTA.ZUF
-4db3efdb5718723a9892661557a77899a36d8268f767b2c13586032523cda66c  VISION_ZTA_Z.ZUF
-ZUF</code></pre>
-<p><strong>Add the model IDs once.</strong> The two release files with the hashes above predate the <code>SmolVLM2</code> model and component fields. Run the following from the checkout that built the firmware. The converter verifies every original record and leaves the downloads unchanged. Use a fresh output directory if you repeat this step.</p>
-<pre data-lang="bash"><code>cd ~/ztachip
-mkdir -p ~/Downloads/ztachip-models
-python3 SW/apps/llm/models/upgrade_zuf.py ~/Downloads/TEXT_ZTA.ZUF ~/Downloads/ztachip-models/TEXT_ZTA.ZUF
-python3 SW/apps/llm/models/upgrade_zuf.py ~/Downloads/VISION_ZTA_Z.ZUF ~/Downloads/ztachip-models/VISION_ZTA_Z.ZUF</code></pre>
-</div>
-<div class="method">
-<h5 id="build-zuf-files-from-hugging-face">Build ZUF files from Hugging Face</h5>
-<p>The <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/llm/models/generate_zuf.py">ZUF generator</a> downloads a fixed revision of SmolVLM2-256M from Hugging Face and converts it into the two FPGA model files. The first download is about 1 GB.</p>
-<p><strong>1. Set up Python.</strong> In Ubuntu Terminal, use 64-bit Python 3.10 or later. Ubuntu 24.04 includes Python 3.12, the version used to test the generator. Install the <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/llm/models/requirements.txt">required packages</a> in a virtual environment.</p>
-<pre data-lang="bash"><code>sudo apt install python3-venv
-cd ~/ztachip/SW/apps/llm/models
-python3 -m venv .venv
-. .venv/bin/activate
-python -m pip install -r requirements.txt</code></pre>
-<p><strong>2. Generate and verify the files.</strong> Stay in the same terminal. For a repeat build, replace <code>generated</code> with a fresh folder name throughout the remaining steps.</p>
-<pre data-lang="bash"><code>python generate_zuf.py --target zta --out-dir generated \
-  --embedding INT8 --fp16-subnormals off --verify-known</code></pre>
-<p><code>--target zta</code> packs the weights for the FPGA. The demo uses INT8 text embeddings. The generator sets FLOAT16 subnormals to zero because the FPGA’s floating-point unit does not support them.</p>
-<p><strong>3. Check the result.</strong> With <code>--verify-known</code>, the generator checks the model IDs and compares the original payloads with the reference hashes. The generated files already include the IDs. Wait for <code>Completed. Report: generated/build_report.json</code>. If verification fails, check the report before continuing.</p>
-<p><strong>4. Copy the two files to <code>~/Downloads/ztachip-models</code>.</strong> Leave the report in <code>generated</code>.</p>
-<pre data-lang="bash"><code>mkdir -p ~/Downloads/ztachip-models
-cp -i generated/TEXT_ZTA.ZUF generated/VISION_ZTA_Z.ZUF ~/Downloads/ztachip-models/
-deactivate</code></pre>
-<p>For Windows instructions or an existing local checkpoint, see the <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/llm/models/README.md">model generator guide</a>.</p>
-</div>
-</section>
-<section class="sec"><h4 id="532-start-the-tftp-server">Tutorial 3 - Start the TFTP server</h4>
-<a id="72-start-the-tftp-server"></a>
-<a id="start-the-tftp-server"></a>
-<p>VS Code sends the program over <strong>USB</strong>. The Arty then uses <strong>Ethernet</strong> to request the model files from your computer. TFTP is the file transfer service that answers those requests. Keep both cables connected.</p>
-<a id="2-put-both-files-in-the-servers-root-folder"></a>
-<a id="721-prepare-the-tftp-server"></a>
-<p><strong>1. Prepare the TFTP folder.</strong> Choose one computer to serve the files. For the Ubuntu server, run this block in Ubuntu Terminal. If you use a Windows host or an existing TFTP server instead, skip the block and copy both files from <code>~/Downloads/ztachip-models</code> into that server’s TFTP root.</p>
-<pre data-lang="bash"><code>sudo apt install dnsmasq-base
-sudo install -d -m 755 /srv/tftp/ztachip
-cd ~/Downloads/ztachip-models
-sudo install -m 644 TEXT_ZTA.ZUF VISION_ZTA_Z.ZUF /srv/tftp/ztachip/
-ls -l /srv/tftp/ztachip</code></pre>
-<p>Check that <code>ls -l</code> lists both files. The named versions of the reference pair are 121,099,585 bytes for text and 105,502,417 bytes for vision. If <code>install</code> reports a missing file, check the filenames in <code>~/Downloads/ztachip-models</code>.</p>
-<a id="1-set-the-computers-ethernet-address"></a>
-<p><strong>2. Set the computer’s Ethernet address</strong></p>
-<p>Connect the Arty directly to a dedicated wired port on your computer. In Ubuntu, open <strong>Settings → Network</strong> and click the gear beside <strong>Wired</strong>. Open <strong>IPv4</strong>. Select <strong>Manual</strong>, enter the computer address below and use netmask <code>255.255.255.0</code> (prefix <code>/24</code>). Leave the gateway blank, apply and reconnect the wired interface.</p>
-<table>
-<tr><th>Device</th><th>IPv4 address</th></tr>
-<tr><td>TFTP computer</td><td><code>10.10.10.10</code></td></tr>
-<tr><td>Arty A7 (set by firmware)</td><td><code>10.10.10.99</code></td></tr>
-</table>
-<p><strong>In VirtualBox</strong>, configure the address on the computer running the server.</p>
-<ul>
-<li><strong>Ubuntu guest</strong> — bridge a network adapter to the physical Ethernet port. Assign <code>10.10.10.10</code> inside Ubuntu and continue below.</li>
-<li><strong>Windows host</strong> — assign <code>10.10.10.10</code> to the Windows Ethernet port. Bind your TFTP server to that address and place both files directly in its download folder. Keep the Digilent USB device attached to Ubuntu for VS Code.</li>
-</ul>
-<p>Allow TFTP on the private link and use a server that supports large file transfers with block number rollover.</p>
-<a id="3-start-the-server-before-running-the-chatbot"></a>
-<p><strong>3. Start the Ubuntu TFTP server</strong></p>
-<p>If you are using the Ubuntu server, find the line containing <code>10.10.10.10/24</code> in the output of this command. The first column gives the interface name.</p>
-<pre data-lang="bash"><code>ip -br -4 address</code></pre>
-<p>Replace <code>enp3s0</code> in the first line with that interface name. Run this block each time you need to start the server.</p>
-<pre data-lang="bash"><code>IFACE=enp3s0
-sudo dnsmasq --keep-in-foreground --conf-file=/dev/null --port=0 \
-  --log-facility=- --bind-interfaces --interface=&quot;$IFACE&quot; \
-  --enable-tftp=&quot;$IFACE&quot; --tftp-root=/srv/tftp/ztachip</code></pre>
-<div class="check">
-<p><strong>Keep the TFTP server running through Tutorial 4.</strong> If you started it in Ubuntu Terminal, leave that window open. Expect requests from <code>10.10.10.99</code> when the chatbot starts.</p>
-</div>
-</section>
-<section class="sec"><h4 id="533-use-the-chatbot">Tutorial 3 - Use the chatbot</h4>
+<p>The visual chatbot uses <a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/HuggingFaceTB/SmolVLM2-256M-Video-Instruct">SmolVLM2-256M-Video-Instruct</a> to answer questions about a camera image. The Arty runs the model locally.</p>
+<a id="533-use-the-chatbot"></a>
 <a id="73-use-the-chatbot"></a>
 <a id="use-the-chatbot"></a>
 <a id="38-run-the-program"></a>
@@ -849,11 +744,10 @@ sudo dnsmasq --keep-in-foreground --conf-file=/dev/null --port=0 \
 <img src="media/Documentation_images_arty_config.png" width="320" data-focus="62 55" alt="Under Project, choose Bare metal in Program and FPGA in Target.">
 </div>
 <div class="action">
-<div><strong>2. Click Run Without Debugging</strong> The chatbot starts first. This time, the board should find both files on the server.</div>
+<div><strong>2. Click Run Without Debugging</strong> The chatbot starts first. The board requests <code>SMOLVLM2.ZUF</code>.</div>
 <img src="media/Documentation_images_arty_run.png" width="320" data-focus="38 37" alt="In Execution, Run Without Debugging is the second button, with a solid green triangle.">
 </div>
-<p>Watch <strong>ZTA Serial</strong> for <code>Loading model file VISION_ZTA_Z.ZUF</code> and <code>Loading model file TEXT_ZTA.ZUF</code>. The transfer counters show progress. Wait for the blinking cursor on the VGA monitor.</p>
-<p>If the monitor names a failed file, check <strong>ZTA Serial</strong>. For a missing header, check the Ethernet link, server and filename. For <code>Missing or invalid ZUF identity</code>, install the upgraded files from the previous step. Type <code>R</code> in <strong>ZTA Serial</strong> to retry or press a board button to continue to the four camera views.</p>
+<p>Watch the transfer in <strong>ZTA Serial</strong>. Wait for the blinking cursor on the VGA monitor.</p>
 <div class="action">
 <div><strong>3. Ask a text question</strong> Click in <strong>ZTA Serial</strong> and type <code>What is a robot?</code>. Press <code>Enter</code> and read the answer on the monitor.</div>
 <img src="media/Documentation_images_arty_chat-serial.png" width="456" data-focus="65 18" alt="ZTA Serial selected in the bottom panel. The connected serial port appears just below the tabs.">
@@ -865,7 +759,7 @@ sudo dnsmasq --keep-in-foreground --conf-file=/dev/null --port=0 \
 <div class="note">
 <p><strong>Wait for the cursor before typing.</strong> Any keystroke during image processing or answer generation cancels the operation. Follow-up questions reuse the captured image. Enter <code>$IMAGE</code> again to take a new picture.</p>
 </div>
-<p>When you finish, click <strong>Stop Running</strong> in VS Code. Leave Ethernet connected and the TFTP server running.</p>
+<p>When you finish, click <strong>Stop Running</strong> in VS Code.</p>
 </section>
 <section class="sec"><h3 id="54-visual-chatbot-integrated-with-micropython">Tutorial 4 - Visual chatbot integrated with MicroPython</h3>
 <a id="54-micropython-visual-chatbot"></a>
@@ -879,7 +773,7 @@ sudo dnsmasq --keep-in-foreground --conf-file=/dev/null --port=0 \
 <p><strong>3. Capture an image.</strong> When the cursor blinks on the VGA monitor, point the camera at an object. Type <code>$IMAGE</code> in <strong>ZTA Serial</strong> and press <code>Enter</code>.</p>
 <p><strong>4. Ask about the picture.</strong> Wait for <code>PROCESSING IMAGE. PLEASE WAIT...</code> to clear. MicroPython describes the image automatically. When the cursor returns, enter <code>What color is the largest object?</code> and press <code>Enter</code>.</p>
 <p><strong>5. Try a new scene.</strong> Follow-up questions use the last picture, even if the camera moves. Enter <code>$IMAGE</code> again to capture a new one.</p>
-<p>Click <strong>Stop Running</strong> when finished. If you started the Ubuntu TFTP server, press <code>Ctrl+C</code> in its terminal.</p>
+<p>Click <strong>Stop Running</strong> when finished.</p>
 </section>
 <section class="sec"><h3 id="55-simulate-ztachip-on-pc">Tutorial 5 - Simulate ZTACHIP on PC</h3>
 <a id="tutorial-5-pc-sim-camera-demo"></a>
@@ -906,10 +800,9 @@ sudo dnsmasq --keep-in-foreground --conf-file=/dev/null --port=0 \
 <img src="media/Documentation_images_arty_pc-run.png" width="320" data-focus="40 78" alt="The solid green triangle for Run Without Debugging highlighted under Execution.">
 </div>
 <div class="note">
-<p><strong>Open the camera demo.</strong> Click inside the simulator and press <code>F1</code> once at the VLM prompt or model error screen. YOLOv10n uses the bundled <code>SW/fs/Y10N.ZUF</code>.</p>
-<p><strong>To run the chatbot</strong>, <a target="_blank" rel="noopener noreferrer" href="visionai_programmer_guide.html#43-create-smolvlm2-models">generate the PC models</a> with <code>--target sim_pc</code>. PC Sim looks for <code>TEXT_SIM_PC.ZUF</code> and <code>VISION_SIM_PC.ZUF</code> in <code>SW/apps/llm/models/generated_pc</code> by default. For another directory, set <code>ZTA_MODELS</code> to its absolute path before starting PC Sim. Press <code>R</code> at the model error screen to retry.</p>
+<p><strong>Open the camera demo.</strong> Click inside the simulator and press <code>F1</code> at the chatbot prompt to switch to <strong>Multitask</strong>. PC Sim uses the <a target="_blank" rel="noopener noreferrer" href="visionai_programmer_guide.html#41-choose-the-model-files">local model files</a>.</p>
 </div>
-<p><strong>3. Check the four views.</strong> The upper-right YOLOv10n heading shows a time after the first pass. Look for a labeled box on the cat image at the top left, white edges at the top right and red corner markers at the bottom left. The motion view at the bottom right stays black while the picture is still.</p>
+<p><strong>3. Check the four views.</strong> The upper-right heading reads <strong>Multitask</strong>. Look for a labeled box on the cat image at the top left, white edges at the top right and red corner markers at the bottom left. The motion view at the bottom right stays black while the picture is still.</p>
 <div class="photo instruction">
 <img src="media/Documentation_images_arty_pc-camera.png" width="640" data-focus="25 25" alt="PC Sim shows two cats on a pink couch. The four views show labeled cats, white outlines, red corner points and a black motion view.">
 </div>
@@ -1235,8 +1128,6 @@ document.addEventListener('click', function (e) {
         '51-bare-metal-camera-demo': 'Bare metal camera',
         '52-micropython-camera-demo': 'MicroPython camera',
         '53-bare-metal-visual-chatbot': 'Visual chatbot',
-        '532-start-the-tftp-server': 'TFTP setup',
-        '533-use-the-chatbot': 'Run the chatbot',
         '54-visual-chatbot-integrated-with-micropython': 'MicroPython chat',
         '55-simulate-ztachip-on-pc': 'PC Sim',
         '56-debug-kernel-functions-with-the-hw-simulator': 'HW simulator',
@@ -1250,12 +1141,13 @@ document.addEventListener('click', function (e) {
         const current = document.querySelector('.sec.on');
         const target = document.getElementById(location.hash.slice(1));
         const methods = current.querySelectorAll('.method');
-        if (methods.length) {
-            const selected = target?.closest('.method') || methods[0];
-            for (const method of methods) method.hidden = method !== selected;
-            if (selected.contains(target)) window.scrollTo(0, 0);
-        }
-        const options = current.querySelectorAll('.alternatives a');
+        // The installation question and each answer share one chapter.
+        // Use the active answer's links so Update can go straight to VS Code.
+        const selected = target?.closest('.method') || methods[0];
+        for (const method of methods) method.hidden = method !== selected;
+        if (selected) window.scrollTo(0, 0);
+        const options = (selected || current).querySelectorAll('.alternatives a');
+        next.onclick = options.length ? () => options[0].click() : () => window.secStep(1);
         back.querySelector('.lbl').textContent = 'Back';
         if (history.state?.guide) back.classList.remove('off');
         back.disabled = back.classList.contains('off');
@@ -1287,7 +1179,9 @@ document.addEventListener('click', function (e) {
     document.addEventListener('click', event => {
         if (event.target.closest('a[href^="#"]')) refresh();
     });
-    // The shared pager updates this count on direct links, arrows and Back.
+    // Back can switch between the question and an answer without changing
+    // the page number, so refresh even if the pager text stays the same.
+    window.addEventListener('hashchange', refresh);
     new MutationObserver(refresh).observe(count, {childList:true});
     refresh();
 })();
