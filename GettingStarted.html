@@ -418,7 +418,7 @@ html:has(dialog[open]) { overflow:hidden; }
 <p><strong>Which type of installation do you need?</strong></p>
 <p><a href="#first-install">First install</a> sets up ZTACHIP on a new computer or VM. Choose this if you have the source but haven’t installed the toolchain.</p>
 <p><a href="#upgrade-only">Update</a> keeps your existing toolchain and refreshes the model converters and VS Code extensions.</p>
-<p>Both choices start with a fresh copy from GitHub. Push your work and save any local files you need outside <code>~/ztachip</code> first.</p>
+<p>Both options start with a fresh copy from GitHub. Save your work outside <code>~/ztachip</code> before you begin.</p>
 <div class="alternatives">
 <a href="#first-install">First install</a>
 <a href="#upgrade-only">Update</a>
@@ -427,13 +427,11 @@ html:has(dialog[open]) { overflow:hidden; }
 <div class="method">
 <a id="1-install-visual-studio-code-first"></a>
 <h5 id="first-install">First install</h5>
-<p>Use x86-64 Ubuntu Desktop with Git, <a target="_blank" rel="noopener noreferrer" href="https://code.visualstudio.com/download">VS Code</a> and internet access. Open Ubuntu Terminal as your regular user.</p>
+<p>Use x86-64 Ubuntu Desktop with Git, <a target="_blank" rel="noopener noreferrer" href="https://code.visualstudio.com/download">VS Code</a> and internet access. Open Ubuntu Terminal as your regular user and run <code>cd ~</code> to start in your home directory.</p>
 <div class="note">
-<p><strong>Save your work first.</strong> This replaces <code>/opt/ztachip</code> and removes any existing <code>~/ztachip</code>. Push your commits and save local edits and generated models elsewhere before confirming removal.</p>
+<p><strong>Back up your work first.</strong> The <code>rm</code> command deletes <code>~/ztachip</code> without confirmation. Push your commits and save local edits and generated models elsewhere. The installer also replaces <code>/opt/ztachip</code>.</p>
 </div>
-<pre data-lang="bash"><code>cd ~ &amp;&amp;
-( [ ! -d ztachip ] || rm -rI -- ztachip ) &amp;&amp;
-[ ! -e ztachip ] &amp;&amp;
+<pre data-lang="bash"><code>rm -r -f ztachip &amp;&amp;
 git clone https://github.com/ztachip/ztachip.git &amp;&amp;
 cd ztachip &amp;&amp;
 sudo ./install-toolchain.sh</code></pre>
@@ -446,13 +444,11 @@ sudo ./install-toolchain.sh</code></pre>
 <div class="method">
 <a id="upgrade-only"></a>
 <h5 id="update">Update</h5>
-<p>Close the project in VS Code. Open Ubuntu Terminal as your regular user. The update keeps <code>/opt/ztachip</code>.</p>
+<p>Close the project in VS Code. Open Ubuntu Terminal as your regular user and run <code>cd ~</code> to start in your home directory. The update keeps <code>/opt/ztachip</code>.</p>
 <div class="note">
-<p><strong>Save your work first.</strong> This removes <code>~/ztachip</code>. Push your commits and save local edits and generated models elsewhere before confirming removal.</p>
+<p><strong>Back up your work first.</strong> The <code>rm</code> command deletes <code>~/ztachip</code> without confirmation. Push your commits and save local edits and generated models elsewhere.</p>
 </div>
-<pre data-lang="bash"><code>cd ~ &amp;&amp;
-( [ ! -d ztachip ] || rm -rI -- ztachip ) &amp;&amp;
-[ ! -e ztachip ] &amp;&amp;
+<pre data-lang="bash"><code>rm -r -f ztachip &amp;&amp;
 git clone https://github.com/ztachip/ztachip.git &amp;&amp;
 cd ztachip &amp;&amp;
 ./install-toolchain.sh --update</code></pre>
@@ -619,10 +615,14 @@ source create_project.tcl</code></pre>
 <a id="532-start-the-tftp-server"></a>
 <a id="72-start-the-tftp-server"></a>
 <a id="start-the-tftp-server"></a>
-<p><strong>1. Set up a TFTP server at <code>10.10.10.10</code>.</strong></p>
+<p><strong>1. For FPGA demos, set up a TFTP server at <code>10.10.10.10</code>.</strong></p>
+<p>TFTP (Trivial File Transfer Protocol) lets the board download model files from your computer. Install <a target="_blank" rel="noopener noreferrer" href="https://developer.toradex.com/software/development-resources/how-to-setup-networking-for-embedded-linux-application-development/#tftp-server">tftpd-hpa on Linux (Ubuntu)</a> or <a target="_blank" rel="noopener noreferrer" href="https://pjo2.github.io/tftpd64/">Tftpd64 on Windows</a>. PC Sim reads model files locally, so it doesn’t need a server.</p>
 <div class="action">
-<div><strong>2. Generate all models.</strong> Open <strong>ZTA Control → Model</strong>. Select <strong>All models</strong>, check <strong>Copy to TFTP</strong>, choose your server folder and click <strong>Generate</strong>.</div>
+<div><strong>2. Generate all models.</strong> Open <strong>ZTA Control → Model</strong> and select <strong>All models</strong>. For FPGA, check <strong>Copy to TFTP</strong> and choose the folder your TFTP server shares. Click <strong>Generate</strong> and wait for the success message in <strong>Terminal</strong>.</div>
 <img src="media/Documentation_images_arty_model.png" width="320" data-focus="45 80" alt="ZTA Control on the Model tab with All models selected, Copy to TFTP checked, a server folder and the Generate button.">
+</div>
+<div class="check">
+<p><strong>Model not listed?</strong> <a href="#port-a-model-with-ai">Ask an AI agent to port it</a> or explore the <a target="_blank" rel="noopener noreferrer" href="GettingStarted.html#6-from-idea-to-product">human–AI workflow in Section 6</a>.</p>
 </div>
 </section>
 <section class="sec"><h3 id="51-bare-metal-camera-demo">Tutorial 1 - Bare metal camera demo</h3>
@@ -637,6 +637,8 @@ source create_project.tcl</code></pre>
 <a id="3-check-the-connection"></a>
 <a id="32-open-the-serial-port"></a>
 <a id="34-launch-openocd"></a>
+<p><strong>Why does the demo need TFTP?</strong> VS Code loads the application over USB. The board uses TFTP (Trivial File Transfer Protocol) to download model files over Ethernet from <code>10.10.10.10</code>. For example, when you switch to <strong>Multitask</strong>, the board requests <code>YOLOV10.ZUF</code> for object detection. Keep the server running while you try the demos.</p>
+<p><strong>TFTP server guides</strong> · <a target="_blank" rel="noopener noreferrer" href="https://developer.toradex.com/software/development-resources/how-to-setup-networking-for-embedded-linux-application-development/#tftp-server">Linux (Ubuntu)</a> · <a target="_blank" rel="noopener noreferrer" href="https://pjo2.github.io/tftpd64/">Windows download</a> · <a target="_blank" rel="noopener noreferrer" href="https://github.com/PJO2/tftpd64/wiki/Tftpd64-Setup">Windows setup</a></p>
 <p><strong>Before launching</strong>, power the Arty and connect USB and Ethernet. Close any open Vivado hardware target and serial terminal using the board. In VirtualBox, attach <strong>Devices → USB → Digilent USB Device</strong> to Ubuntu.</p>
 <div class="action">
 <div><strong>1. Choose Bare metal</strong> Set <strong>Program</strong> to <strong>Bare metal</strong> and <strong>Target</strong> to <strong>FPGA</strong>. Leave the <strong>JTAG</strong> settings at their defaults. The extension starts OpenOCD at launch. With one recognized Digilent board, it also selects the serial port automatically.</div>
@@ -727,6 +729,13 @@ source create_project.tcl</code></pre>
 <div class="action">
 <div><strong>7. End the session</strong> Click <strong>Stop Running</strong> before switching back to Bare metal.</div>
 <img src="media/Documentation_images_arty_stop.png" width="320" data-focus="33 77" alt="While the status is Running, Stop Running is the red square button directly above Restart Program.">
+</div>
+<a id="port-a-model-with-ai"></a>
+<div class="check">
+<p><strong>Don’t see your model in ZTA Control → Model?</strong></p>
+<p>An AI coding agent can port your model to ZTACHIP and write efficient, hardware-accelerated kernels. Give it your model, a few sample inputs and the expected outputs. Try this prompt.</p>
+<p><em>“Review all available ZTACHIP documentation and the full codebase. Port my model to ZTACHIP. In PC Sim, check the predictions against the expected outputs. Use Verilator to identify and optimize the slowest kernels. Show me how each change affects accuracy and latency.”</em></p>
+<p><a target="_blank" rel="noopener noreferrer" href="GettingStarted.html#6-from-idea-to-product">Section 6 — From idea to product</a> shows how you and an AI agent can work together, from defining your goals to testing on the FPGA.</p>
 </div>
 </section>
 <section class="sec"><h3 id="53-bare-metal-visual-chatbot">Tutorial 3 - Bare metal visual chatbot</h3>
