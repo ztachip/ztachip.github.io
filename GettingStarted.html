@@ -621,6 +621,7 @@ source create_project.tcl</code></pre>
 <div><strong>2. Generate all models.</strong> Open <strong>ZTA Control → Model</strong> and select <strong>All models</strong>. For FPGA, check <strong>Copy to TFTP</strong> and choose the folder your TFTP server shares. Click <strong>Generate</strong> and wait for the success message in <strong>Terminal</strong>.</div>
 <img src="media/Documentation_images_arty_model.png" width="320" data-focus="45 80" alt="ZTA Control on the Model tab with All models selected, Copy to TFTP checked, a server folder and the Generate button.">
 </div>
+<p>For the classifier alone, select <strong>mobilenetv3</strong>. The board reads <code>MOBILENETV3.ZUF</code> over TFTP on entering the MobileNetV3 view after YOLO. See the <a target="_blank" rel="noopener noreferrer" href="visionai_programmer_guide.html#3142-build-the-camera-graph">VisionAI classifier example</a> and the <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/models/mobilenetv3/README.md">camera and model walkthrough</a>.</p>
 <a id="port-a-model-with-ai"></a>
 <div class="check">
 <p><strong>Don’t see your model in ZTA Control → Model?</strong></p>
@@ -668,7 +669,7 @@ source create_project.tcl</code></pre>
 </div>
 </div>
 <div class="action">
-<div><strong>3. Try the individual views</strong> Press and release any user button to cycle through object detection, edges, corners, optical flow and VLM Chatbot. Each visit to the chatbot tries to load its models again. If loading succeeds, press once more to return to Multitask.</div>
+<div><strong>3. Try the individual views</strong> Press and release any user button to cycle through object detection, image classification, edges, corners, optical flow and VLM Chatbot. The classifier shows five ImageNet predictions when <code>MOBILENETV3.ZUF</code> is available. Each visit to the chatbot tries to load its models again. If loading succeeds, press once more to return to Multitask.</div>
 <img src="media/Documentation_images_arty_buttons.png" width="96" alt="Arty user buttons">
 </div>
 <div class="action">
@@ -819,7 +820,7 @@ source create_project.tcl</code></pre>
 <tr><td><code>F2</code></td><td>Switches between <code>camera.bmp</code> and <code>camera2.bmp</code> in <code>SW/sim_pc</code>. The cat on the left moves six pixels.</td></tr>
 <tr><td><code>Esc</code></td><td>Closes the simulator and ends the run.</td></tr>
 </table>
-<p><strong>Try the motion detector.</strong> From the four views, press <code>F1</code> four times, pausing after each press. You’ll see object detection, edges, corners and finally the motion detection view. Now tap <code>F2</code>. A colored outline of the moving cat flashes briefly, then the screen goes black. Each tap of <code>F2</code> repeats the effect.</p>
+<p><strong>Try the motion detector.</strong> From the four views, press <code>F1</code> until you see motion detection. With both CNN models installed, five presses take you through detection, classification, edges, corners and motion. A missing model can cause a view to be skipped. Now tap <code>F2</code>. A colored outline of the moving cat flashes briefly, then the screen goes black. Each tap of <code>F2</code> repeats the effect.</p>
 <div class="photo instruction">
 <img src="media/Documentation_images_arty_pc-motion.png" width="480" data-focus="28 48" alt="Motion detection immediately after F2. Colored streaks trace the cat on the left while the stationary cat on the right stays black.">
 </div>
@@ -869,7 +870,7 @@ source create_project.tcl</code></pre>
 <div class="transfer-track" aria-hidden="true"><span></span><span></span></div>
 <div class="transfer-key"><span>Pending</span><span>Estimated activity</span></div>
 </div>
-<p><strong>Pending = 3,910 − 3,721 = 189 clocks</strong> (1.512 µs at 125 MHz). The <strong>solid bar</strong> estimates activity, including later stalls. <strong>Completion unknown</strong> means the trace cannot confirm when the transfer ended.</p>
+<p><strong>Pending = 3,910 − 3,721 = 189 clocks</strong> (1.890 µs at 100 MHz, or 1.512 µs at the 125 MHz used for this example). The <strong>solid bar</strong> estimates activity, including later stalls. <strong>Completion unknown</strong> means the trace cannot confirm when the transfer ended.</p>
 <p>Hover over the paired <strong>DDR read</strong>. Its first data is estimated four clocks earlier, at 3,906, giving <strong>185 pending clocks</strong>. The waits overlap, so don’t add them. HART 0 can use the bus while HART 1 waits.</p>
 <h5 id="read-the-rows-and-percentages">Read the rows and percentages</h5>
 <table>

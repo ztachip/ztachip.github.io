@@ -151,6 +151,7 @@ body.nav-hidden .side { display:none; }
 <li><a href="#31-interfaces">3.1 Interfaces</a></li>
 <li><a href="#32-subcomponents">3.2 Subcomponents</a></li>
 <li><a href="#33-functions">3.3 Functions</a></li>
+<li><a href="#34-mapped-fpu-writeback">3.4 Mapped FPU writeback</a></li>
 </ul>
 <li><a href="#4-ztachipcore">4. ztachip.core</a></li>
 <ul>
@@ -255,7 +256,8 @@ body.nav-hidden .side { display:none; }
 <section class="sec"><h3 id="32-subcomponents">3.2 Subcomponents</h3>
 <table>
 <tr><th>Name</th><th>Description</th></tr>
-<tr><td><a href="https://github.com/ztachip/ztachip/blob/master/HW/src/util/fifo.vhd">cmd_fifo</a></td><td>holds FPU instructions issued from RISCV. Each FPU instruction is associated with a HART context. There are 2 cmd_fifo for each of the HART context.</td></tr>
+<tr><td><a href="https://github.com/ztachip/ztachip/blob/master/HW/src/util/fifow.vhd">cmd_fifo</a></td><td>One command FIFO per HART. A single DP launch can release a group of FPU commands.</td></tr>
+<tr><td><a href="https://github.com/ztachip/ztachip/blob/master/HW/src/fpu/falu_vector.vhd">lane_map</a></td><td>One dedicated <a href="https://github.com/ztachip/ztachip/blob/master/HW/src/pcore/stream.vhd">stream processor</a> per FPU lane. Each stores a copy of the four maps shared by the HARTs.</td></tr>
 <tr><td><a href="https://github.com/ztachip/ztachip/blob/master/HW/src/util/fifo.vhd">B_fifo_i</a></td><td>used to store B parameters associated with B+C*X*Y opcode. FPU executions are pipelined with all data input being prefetched and pipelined.</td></tr>
 <tr><td><a href="https://github.com/ztachip/ztachip/blob/master/HW/src/util/fifo.vhd">X_fifo_i</a></td><td>used to store X parameters associated with B+C*X*Y opcode. FPU executions are pipelined with all data input being prefetched and pipelined.</td></tr>
 <tr><td><a href="https://github.com/ztachip/ztachip/blob/master/HW/src/util/fifo.vhd">Y_fifo_i</a></td><td>used to store Y parameters associated with B+C*X*Y opcode. FPU executions are pipelined with all data input being prefetched and pipelined.</td></tr>
@@ -276,6 +278,19 @@ body.nav-hidden .side { display:none; }
 <li>FPU results must be transferred to PCORE or DDR space from SRAM space by DP instructions</li>
 </ul>
 <p>For highest performance, FPU should be used under both HART context. There is 1 FPU hardware instance but it can operate under different HART context. One can use one HART context to transfer data between SRAM and DDR/PCORE while the other HART context is still busy executing FPU instructions. This way, all memory overhead are overlapped with FPU execution.</p>
+</section>
+<section class="sec"><h3 id="34-mapped-fpu-writeback">3.4 Mapped FPU writeback</h3>
+<p>Gen1 has two FPU lanes. Each lane uses its own instance of the same interpolator as the PCORE transfer path. The FPU instances have separate table RAM from the PCORE instances. The two FPU lanes read different input values each cycle and receive the same table writes.</p>
+<p>1. <strong>Program the curves.</strong> <a href="https://github.com/ztachip/ztachip/blob/master/SW/apps/main/kernels/main.m">ztaInitFpuStream</a>    copies the payload to SCRATCH. The <a href="https://github.com/ztachip/ztachip/blob/master/HW/src/fpu/fpu.vhd">FPU controller</a>    drains older results and registered SCRATCH writes before the first    <code>PROGRAM_SPU</code> write. The scalar X reader broadcasts one slope and    intercept pair per accepted word. The controller holds completion until    the final registered table write commits. 2. <strong>Carry the map ID with the result.</strong> A mapped MAC reuses the existing    three-bit result precision field. Its low bit selects mapped writeback    and its upper two bits carry the map ID. Normal two- and four-byte    precisions are even. The command FIFO needs no extra map field. 3. <strong>Keep the paths aligned.</strong> In <a href="https://github.com/ztachip/ztachip/blob/master/HW/src/fpu/falu_vector.vhd">falu_vector</a>    interpolation runs in parallel with the four-stage reduction and bypass    path. The delayed tag selects the result for that element, including    across stalls and changes of map. Each mapped element advances the store    address by one byte. The write mask protects adjacent bytes on short rows.</p>
+<p>The compiler encodes <a href="https://github.com/ztachip/ztachip/blob/master/SW/base/zta.h"><code>FPU_EXE_REMAP(id)</code></a> in the <code>REG_FPU_EXE</code> write for each MAC. The controller converts this encoding to the precision field as the command enters the FIFO.</p>
+<table>
+<tr><th>Write data bits</th><th>Meaning</th></tr>
+<tr><td>19</td><td>Enable mapped MAC writeback</td></tr>
+<tr><td>18–17</td><td>Map ID from 0 through 3</td></tr>
+<tr><td>16–1</td><td>Additional repetitions <code>R</code></td></tr>
+<tr><td>0</td><td>Last command in the group</td></tr>
+</table>
+<p><a href="ztachip_programmer_guide.html#2541-four-maps-in-one-batch">The four-command example</a> uses four FPU command slots and one DP instruction FIFO entry. The <a href="https://github.com/ztachip/ztachip/blob/master/SW/apps/cnn/test/fpu_maps.cpp">transition test</a> checks map changes, ordinary writes and reprogramming while older work is still in flight.</p>
 </section>
 <section class="sec"><h2 id="4-ztachipcore">4. ztachip.core</h2>
 <p><img src="media/Documentation_images_hw_core.png" alt="hw_core"></p>
