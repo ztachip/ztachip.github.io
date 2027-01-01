@@ -86,6 +86,8 @@ details > summary { cursor:pointer; }
 body:not(.nav-hidden) .navtoggle { background:#0c131b; border-color:#26313f;
         box-shadow:inset 0 2px 5px rgba(0,0,0,.7); transform:translateY(2px); }
 body.nav-hidden .side { display:none; }
+/* Keep fragment targets below the fixed controls when the menu is closed. */
+body.nav-hidden .main [id] { scroll-margin-top:54px; }
 /* step to the previous or next section; dimmed at the ends of the document */
 .navbar .gap { width:10px; }
 .navbtn.off { opacity:.38; cursor:default; box-shadow:none; }
@@ -161,7 +163,6 @@ body.nav-hidden .side { display:none; }
 body.nav-hidden .navbar { inset:0 0 auto; padding:10px; background:#fff;
     border-bottom:1px solid #d8dce0; }
 body.nav-hidden .main { padding-top:52px; margin:0 auto; }
-body.nav-hidden .main [id] { scroll-margin-top:54px; }
 @media(max-width:640px) {
     .main { font-size:16px; padding-inline:14px; }
     .main h1 { font-size:clamp(23px,7.3vw,31px); }
@@ -315,7 +316,7 @@ make list-kernels
 verilator --version
 tools/ghdl/ghdl/bin/ghdl --version</code></pre>
 <p>The tool check links RV32 C and C++, runs the Python-enabled GDB with the project commands, and checks OpenOCD driver support without connecting to a device. Look for <code>OpenOCD with VexRiscv and FTDI OK</code> and the active toolchain path. <code>make -s zta-gdb TARGET=fpga</code> prints the validated debugger path. Its target selection does not touch hardware.</p>
-<p>Use the <a target="_blank" rel="noopener noreferrer" href="GettingStarted.html#upgrade-only">update procedure</a> for a developer installation. In CI, record the revision selected by the job and keep the job checkout intact. Before an inference test, <a target="_blank" rel="noopener noreferrer" href="visionai_programmer_guide.html#41-choose-the-model-files">generate the required models</a>. Check for stale <code>RISCV_PATH</code>, <code>RISCV_NAME</code>, <code>CROSS</code> or <code>GDB</code> overrides before replacing an installation. See <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/tools/toolchain/README.md">toolchain setup</a> for other layouts.</p>
+<p>Use the <a target="_blank" rel="noopener noreferrer" href="GettingStarted.html#upgrade-only">update procedure</a> for a developer installation. In CI, record the revision selected by the job and keep the job checkout intact. For the camera tests, run <code>make -C SW/models build MODEL=mobilenetv3</code> and <code>make -C SW/models build MODEL=yolov10</code> first. Check for stale <code>RISCV_PATH</code>, <code>RISCV_NAME</code>, <code>CROSS</code> or <code>GDB</code> overrides before replacing an installation. See <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/tools/toolchain/README.md">toolchain setup</a> for other layouts.</p>
 <h2 id="2-build-run-and-debug">2. Build, run and debug</h2>
 <h3 id="21-select-the-entry-point">2.1 Select the entry point</h3>
 <p><code>TARGET</code> selects the machine. <code>MODE</code> selects the program. A <strong>kernel debug</strong> session uses <code>make debug</code> with <code>TEST_KERNEL</code>, or the shorter <code>make sim</code> on Verilator. There is no <code>kernel-debug</code> target.</p>
@@ -359,7 +360,7 @@ make config TARGET=fpga TEST_KERNEL=all</code></pre>
 <tr><td><code>make debug TARGET=pc-sim MODE=bare-metal DEBUG=yes</code></td><td>Start native GDB at <code>main</code>. Use <code>break Graph::Verify</code>, <code>continue</code>, <code>bt</code> and <code>info locals</code>.</td></tr>
 <tr><td><code>make build TARGET=pc-sim MODE=bare-metal DEBUG=yes</code></td><td>Compile without launching the demo. Useful before a custom native GDB script.</td></tr>
 </table>
-<p>The <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/hal/pc/hal.c">PC HAL</a> and <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/sim_pc/base/sim_pc.c">device implementation</a> use BMP frames, an SDL display and synchronous CPU reference kernels. The simulator looks in the <code>generated/</code> directories of <code>SW/models/mobilenetv3</code>, <code>SW/models/yolov10</code> and <code>SW/models/smolVLM2</code>. Set <code>ZTA_CAMERA</code> to an absolute BMP path to use a single input, or <code>ZTA_MODELS</code> to the directory of PC model files in the stock demo. See the <a target="_blank" rel="noopener noreferrer" href="visionai_programmer_guide.html#41-choose-the-model-files">model file table</a>. Host timings do not predict FPGA throughput. For headless CI, check outputs directly in a <a href="#31-change-the-application">finite program</a>.</p>
+<p>The <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/hal/pc/hal.c">PC HAL</a> and <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/sim_pc/base/sim_pc.c">device implementation</a> use BMP frames, an SDL display and synchronous CPU reference kernels. The simulator looks in the <code>generated/</code> directories of <code>SW/models/mobilenetv3</code>, <code>SW/models/yolov10</code> and <code>SW/models/smolVLM2</code>. Set <code>ZTA_CAMERA</code> to an absolute BMP path to use a single input, or <code>ZTA_MODELS</code> to the directory of PC model files in the stock demo. See <a target="_blank" rel="noopener noreferrer" href="GettingStarted.html#model-tab">model generation in VS Code</a>. Host timings do not predict FPGA throughput. For headless CI, check outputs directly in a <a href="#31-change-the-application">finite program</a>.</p>
 <p>For a finite classifier test use <code>make -C SW/models/mobilenetv3 check</code>. It compares the original ONNX, the rewritten FP32 graph and the C++ INT8 graph. With the RTL simulator installed, <code>make -C SW/models/mobilenetv3 replay</code> also checks all 1,000 logits on Gen1. Run <code>make -C SW/models/yolov10 check</code> and <code>make verify TEST_KERNEL=cnn DDR=&#x27;--profile gen1 --strict-axi&#x27;</code> after changing shared kernels. Read the <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/apps/cnn/OPTIMIZATION.md">scheduling notes</a> and the corresponding <code>.m</code> and <code>.p</code> comments together.</p>
 <h3 id="23-micropython">2.3 MicroPython</h3>
 <pre data-lang="bash"><code>make config TARGET=pc-sim MODE=micro-python
@@ -380,6 +381,14 @@ zta.SetLed(13)</code></pre>
     SDL_VIDEODRIVER=dummy timeout -k 5s 60s make run TARGET=pc-sim MODE=micro-python \
       &gt;build/agent/repl.log 2&gt;&amp;1
   tr -d &#x27;\r&#x27; &lt;build/agent/repl.log | grep -Fx &#x27;ZTA_READY 0&#x27;
+)</code></pre>
+<p>Run the <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/micropython/tests/cnn.py">two-model regression</a> after generating both default camera models. It compares all five classifier results and the detector box for one known frame, then repeats the graphs in reverse order with timed calls. From the repository root, use the PC interpreter built above.</p>
+<pre data-lang="bash"><code>(
+  set -euo pipefail
+  { printf &#x27;\005&#x27;; cat micropython/tests/cnn.py; printf &#x27;\004\004&#x27;; } |
+    ZTA_CAMERA=&quot;$PWD/SW/sim_pc/camera.bmp&quot; SDL_VIDEODRIVER=dummy \
+    timeout -k 5s 60s build/pc-sim/micro-python-release/sim_pc |
+    tr -d &#x27;\r&#x27; | grep -Fx &#x27;CNN PASS&#x27;
 )</code></pre>
 <p>For C-level debugging use <code>make debug TARGET=pc-sim MODE=micro-python DEBUG=yes</code> or <code>make debug TARGET=fpga MODE=micro-python</code>. Break in the <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/micropython/ztachip_port/zta.c">native bindings</a> or <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/src/mpy.cpp">C++ bridge</a>. Native GDB steps through the interpreter and compiled functions. Test Python behavior with explicit assertions and output markers.</p>
 <h3 id="24-standalone-kernel-tests">2.4 Standalone kernel tests</h3>

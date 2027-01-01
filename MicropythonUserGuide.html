@@ -86,6 +86,8 @@ details > summary { cursor:pointer; }
 body:not(.nav-hidden) .navtoggle { background:#0c131b; border-color:#26313f;
         box-shadow:inset 0 2px 5px rgba(0,0,0,.7); transform:translateY(2px); }
 body.nav-hidden .side { display:none; }
+/* Keep fragment targets below the fixed controls when the menu is closed. */
+body.nav-hidden .main [id] { scroll-margin-top:54px; }
 /* step to the previous or next section; dimmed at the ends of the document */
 .navbar .gap { width:10px; }
 .navbtn.off { opacity:.38; cursor:default; box-shadow:none; }
@@ -181,7 +183,7 @@ body.nav-hidden .side { display:none; }
 <h2 id="1-introduction">1. Introduction</h2>
 <p>Import <code>zta</code>, connect processing nodes with tensors and pass the nodes to <code>zta.Graph</code> in execution order. The board runs the accelerated kernels. PC Sim runs the same graph with reference kernels.</p>
 <pre><code>import zta</code></pre>
-<p>For a working example, try <a href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/object_detect.py">object detection</a>, <a href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/advanced_example.py">Multitask</a> or the <a href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/chatbot.py">visual chatbot</a>. Follow the <a href="visionai_programmer_guide.html#41-choose-the-model-files">VisionAI model instructions</a> before running them. Missing or incompatible models raise <code>ValueError</code> and show recovery steps on the console and display.</p>
+<p>Follow the <a href="GettingStarted.html#tutorial-2-micropython-camera-demo">Quick Start camera tutorial</a> to run a script from VS Code. Try <a href="#127-graphnodeimageclassifierinput">image classification</a> with MobileNetV3-Small or <a href="#128-graphnodeobjectdetectioninput">object detection</a> with YOLOv10n. The <a href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/advanced_example.py">Multitask</a> and <a href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/chatbot.py">visual chatbot</a> examples combine several nodes.</p>
 </section>
 <section class="sec"><h3 id="11-tensor-objects">1.1 Tensor objects</h3>
 <table>
@@ -215,29 +217,57 @@ body.nav-hidden .side { display:none; }
 <p><a href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/motion_detect.py">Estimate motion</a> between consecutive planar grayscale frames. The output is a planar RGB image showing motion in color.</p>
 <a id="126-graphnoderesizewidthheight"></a>
 <h4 id="126-graphnoderesizeinput-output-width-height">1.2.6 GraphNodeResize(input, output, width, height)</h4>
-<p>Resize a planar <code>zta.UINT8</code> image. Pass the destination width and height in pixels. For YOLOv10n, use <code>detector.GetInputSize()</code> for both.</p>
+<p>Resize a planar <code>zta.UINT8</code> image. Pass the destination width and height in pixels. Both camera models take square inputs. Call <code>GetInputSize()</code> on the classifier or detector to get the side length.</p>
 <h4 id="127-graphnodeimageclassifierinput">1.2.7 GraphNodeImageClassifier(input)</h4>
-<p><a href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/image_classification.py">Classify a 224 × 224 planar RGB image</a> with MobileNetV2. After the graph finishes, <code>node.GetTop5()</code> returns five <code>(score, label)</code> pairs.</p>
-<h4 id="128-graphnodeobjectdetectioninput">1.2.8 GraphNodeObjectDetection(input)</h4>
-<p><a href="visionai_programmer_guide.html#311-graphnodeyolo">YOLOv10n</a> accepts planar RGB input. The optional second argument defaults to <code>&quot;YOLOV10&quot;</code>. Read the model size before creating the resize node.</p>
+<p><code>zta.GraphNodeImageClassifier(image)</code> uses <strong>MobileNetV3-Small</strong> to classify an image. The optional second argument defaults to <code>&quot;MOBILENETV3&quot;</code>. The node takes a 224 × 224 planar RGB <code>zta.UINT8</code> tensor. The <a href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/image_classification.py">camera demo</a> displays the five most likely ImageNet classes.</p>
+<p><a href="GettingStarted.html#model-tab">Quick Start · Generate the model in VS Code</a></p>
+<p>This example takes a square crop from the center of a 640 × 480 frame, preserving the subject’s proportions. Create the classifier before the resize to read the model size. Add the resize before the classifier in the graph.</p>
 <pre><code>import zta
 
-camera = zta.TensorCamera()
-rgb = zta.Tensor()
-image = zta.Tensor()
-copy = zta.GraphNodeCopyAndTransform(camera, rgb, zta.COLOR, zta.PLANAR, zta.UINT8)
-detector = zta.GraphNodeObjectDetection(image, &quot;YOLOV10&quot;)
-side = detector.GetInputSize()
-resize = zta.GraphNodeResize(rgb, image, side, side)
-graph = zta.Graph(copy, resize, detector)
-while not zta.CameraCapture():
-    pass
-graph.Run()
-for left, top, right, bottom, percent, label in detector.GetObjects():
-    print(label, percent, left, top, right, bottom)
-zta.DeleteAll()</code></pre>
-<p><code>GetObjects()</code> returns up to four detections. The coordinates use full-display pixels. Confidence is an integer percentage. To draw a box, call <code>zta.CanvasDrawRectangle((top, left), (bottom, right))</code>. Halve both coordinates for a half-size tile.</p>
-<p>For live video, run a separate display graph while inference works on the previous frame. <a href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/object_detect.py">object_detect.py</a> uses <code>RunWithTimeout(1)</code> between captures. <a href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/advanced_example.py">Multitask</a> gives inference 15 ms at a time.</p>
+try:
+    camera = zta.TensorCamera()
+    square = zta.Tensor()
+    image = zta.Tensor()
+    classifier = zta.GraphNodeImageClassifier(image, &quot;MOBILENETV3&quot;)
+    side = classifier.GetInputSize()
+    crop = zta.GraphNodeCopyAndTransform(
+        camera, square, zta.COLOR, zta.PLANAR, zta.UINT8,
+        110, 30, 420, 420, 0, 0, 420, 420)
+    resize = zta.GraphNodeResize(square, image, side, side)
+    graph = zta.Graph(crop, resize, classifier)
+    while not zta.CameraCapture():
+        pass
+    graph.Run()
+    for score, label in classifier.GetTop5():
+        percent = (score * 100 + 128) &gt;&gt; 8
+        print(label, percent)
+finally:
+    zta.DeleteAll()</code></pre>
+<p><code>GetTop5()</code> returns five <code>(score, label)</code> pairs in descending probability order. Each score is an integer from 0 to 255. Divide by 256 for the approximate probability, or use the expression above for a rounded percentage. On the bundled <code>camera.bmp</code> frame, the first label is <code>tiger cat</code> at about 57%.</p>
+<h4 id="128-graphnodeobjectdetectioninput">1.2.8 GraphNodeObjectDetection(input)</h4>
+<p><code>zta.GraphNodeObjectDetection(image)</code> uses <strong>YOLOv10n</strong> to find and label objects. The optional second argument defaults to <code>&quot;YOLOV10&quot;</code>. The default model takes a 320 × 320 planar RGB <code>zta.UINT8</code> tensor. Resize the entire frame so each box maps back to the full preview.</p>
+<p><a href="GettingStarted.html#model-tab">Quick Start · Generate the model in VS Code</a></p>
+<pre><code>import zta
+
+try:
+    camera = zta.TensorCamera()
+    rgb = zta.Tensor()
+    image = zta.Tensor()
+    detector = zta.GraphNodeObjectDetection(image, &quot;YOLOV10&quot;)
+    side = detector.GetInputSize()
+    copy = zta.GraphNodeCopyAndTransform(
+        camera, rgb, zta.COLOR, zta.PLANAR, zta.UINT8)
+    resize = zta.GraphNodeResize(rgb, image, side, side)
+    graph = zta.Graph(copy, resize, detector)
+    while not zta.CameraCapture():
+        pass
+    graph.Run()
+    for left, top, right, bottom, percent, label in detector.GetObjects():
+        print(label, percent, left, top, right, bottom)
+finally:
+    zta.DeleteAll()</code></pre>
+<p><code>GetObjects()</code> returns zero to four detections. Each tuple contains full-display pixel coordinates, an integer confidence percentage and a COCO label. Draw a box with <code>zta.CanvasDrawRectangle((top, left), (bottom, right))</code>. Halve the coordinates for a half-size preview.</p>
+<p>For live video, <a href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/object_detect.py">object_detect.py</a> refreshes the display while <code>RunWithTimeout(1)</code> advances detection. <a href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/advanced_example.py">Multitask</a> gives inference 15 ms at a time.</p>
 <h4 id="129-graphnodellm">1.2.9 GraphNodeLLM</h4>
 <p>Pass <code>&quot;SMOLVLM2&quot;</code> to both the language and vision nodes. They share the same model file. See <a href="visionai_programmer_guide.html#38-graphnodellm">GraphNodeLLM</a> for prompt and memory management.</p>
 <p><code>zta.GraphNodeLLM(modelId, systemPrompt, temperature, top_p, min_p, top_k, maxTokenResponse)</code> loads the text model and queues the system prompt. Pass all seven arguments in order. A temperature of zero selects greedy decoding and ignores the three sampling filters. This example limits each reply to 40 tokens.</p>
@@ -281,10 +311,11 @@ ask(&quot;What colors do you see?&quot;)</code></pre>
 <p>The two graphs take turns using working memory. <code>encoder.Reset()</code> releases the encoder workspace and keeps its weights and output tensor. The first question processes the image tokens. Later calls to <code>ask()</code> reuse their cached state. See <a href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/chatbot.py">chatbot.py</a> for camera capture with interruptible execution.</p>
 </section>
 <section class="sec"><h2 id="2-graph-object">2. Graph object</h2>
-<p>Pass nodes to <code>zta.Graph(...)</code> in execution order.</p>
+<p>Pass nodes to <code>zta.Graph(...)</code> in execution order. The constructor verifies the connections. A missing or incompatible model raises <code>ValueError</code> when creating the node. An incorrect input size or format raises <code>ValueError</code> when creating the graph.</p>
+<p>To use both camera models in one session, give each its own input tensor and resize node. Create both graphs once, then run them on the same captured frame. Read results after each graph finishes. The <a href="https://github.com/ztachip/ztachip/blob/master/micropython/tests/cnn.py">two-model PC Sim test</a> shows both execution modes.</p>
 </section>
 <section class="sec"><h3 id="21-graphrun">2.1 Graph.Run()</h3>
-<p>Run the graph to completion before returning.</p>
+<p>Start the graph or finish a run started with <code>RunWithTimeout()</code>. Both methods raise <code>RuntimeError</code> if execution fails.</p>
 </section>
 <section class="sec"><h3 id="22-graphrunwithtimeouttimeout_in_ms">2.2 Graph.RunWithTimeout(timeout_in_ms)</h3>
 <p>Start or resume the graph. A positive timeout lets multiple steps share one budget in milliseconds, including waits for accelerator jobs. Execution stops when the graph completes or the budget expires between steps. One step may overrun. Use <code>0</code> to attempt just one step. A negative timeout raises <code>ValueError</code>. Check <code>IsBusy()</code> before reading the results.</p>
@@ -331,7 +362,7 @@ ask(&quot;What colors do you see?&quot;)</code></pre>
 <p>Call <code>zta.GetElapsedTimeMsec()</code> once before the operation and again after it. The second call returns the elapsed milliseconds.</p>
 </section>
 <section class="sec"><h3 id="54-deleteall">5.4 DeleteAll()</h3>
-<p>Call <code>zta.DeleteAll()</code> when the script finishes to release its graphs, nodes and tensors.</p></section><nav class="pagerbar"><button class="pbtn" id="pgprev" onclick="secStep(-1)"><span class="arrow">&#9664;</span><span class="lbl" id="pgprevlbl">Previous</span></button><span class="pgcount" id="pgcount"></span><button class="pbtn" id="pgnext" onclick="secStep(1)"><span class="lbl" id="pgnextlbl">Next</span><span class="arrow">&#9654;</span></button></nav></div></div>
+<p>Call <code>zta.DeleteAll()</code> when the script finishes to release its graphs, nodes and tensors. Create new ones before starting another session. Python strings and tuples returned by <code>GetTop5()</code> and <code>GetObjects()</code> remain usable.</p></section><nav class="pagerbar"><button class="pbtn" id="pgprev" onclick="secStep(-1)"><span class="arrow">&#9664;</span><span class="lbl" id="pgprevlbl">Previous</span></button><span class="pgcount" id="pgcount"></span><button class="pbtn" id="pgnext" onclick="secStep(1)"><span class="lbl" id="pgnextlbl">Next</span><span class="arrow">&#9654;</span></button></nav></div></div>
 <script>
 function navToggle() { document.body.classList.toggle('nav-hidden'); }
 // on a phone the panel starts hidden, so the document is what you see first

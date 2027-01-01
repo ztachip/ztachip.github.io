@@ -86,6 +86,8 @@ details > summary { cursor:pointer; }
 body:not(.nav-hidden) .navtoggle { background:#0c131b; border-color:#26313f;
         box-shadow:inset 0 2px 5px rgba(0,0,0,.7); transform:translateY(2px); }
 body.nav-hidden .side { display:none; }
+/* Keep fragment targets below the fixed controls when the menu is closed. */
+body.nav-hidden .main [id] { scroll-margin-top:54px; }
 /* step to the previous or next section; dimmed at the ends of the document */
 .navbar .gap { width:10px; }
 .navbtn.off { opacity:.38; cursor:default; box-shadow:none; }
@@ -618,10 +620,16 @@ source create_project.tcl</code></pre>
 <p><strong>1. For FPGA demos, set up a TFTP server at <code>10.10.10.10</code>.</strong></p>
 <p>TFTP (Trivial File Transfer Protocol) lets the board download model files from your computer. Install <a target="_blank" rel="noopener noreferrer" href="https://developer.toradex.com/software/development-resources/how-to-setup-networking-for-embedded-linux-application-development/#tftp-server">tftpd-hpa on Linux (Ubuntu)</a> or <a target="_blank" rel="noopener noreferrer" href="https://pjo2.github.io/tftpd64/">Tftpd64 on Windows</a>. PC Sim reads model files locally, so it doesn’t need a server.</p>
 <div class="action">
-<div><strong>2. Generate all models.</strong> Open <strong>ZTA Control → Model</strong> and select <strong>All models</strong>. For FPGA, check <strong>Copy to TFTP</strong> and choose the folder your TFTP server shares. Click <strong>Generate</strong> and wait for the success message in <strong>Terminal</strong>.</div>
+<div><strong>2. Generate all models.</strong> In VS Code, open <strong>ZTA Control → Model</strong> and select <strong>All models</strong>. For FPGA, check <strong>Copy to TFTP</strong> and choose the folder your TFTP server shares. Click <strong>Generate</strong> and wait for the success message in <strong>Terminal</strong>.</div>
 <img src="media/Documentation_images_arty_model.png" width="320" data-focus="45 80" alt="ZTA Control on the Model tab with All models selected, Copy to TFTP checked, a server folder and the Generate button.">
 </div>
-<p>For the classifier alone, select <strong>mobilenetv3</strong>. The board reads <code>MOBILENETV3.ZUF</code> over TFTP on entering the MobileNetV3 view after YOLO. See the <a target="_blank" rel="noopener noreferrer" href="visionai_programmer_guide.html#3142-build-the-camera-graph">VisionAI classifier example</a> and the <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/models/mobilenetv3/README.md">camera and model walkthrough</a>.</p>
+<p>To run just one camera model in C++ or MicroPython, choose its entry in <strong>ZTA Control → Model</strong>.</p>
+<table>
+<tr><th>Camera task</th><th>Select in VS Code</th><th>Generated file</th></tr>
+<tr><td><a target="_blank" rel="noopener noreferrer" href="visionai_programmer_guide.html#3102-build-the-camera-graph">Image classification</a> with MobileNetV3-Small</td><td><strong>mobilenetv3</strong></td><td><code>MOBILENETV3.ZUF</code></td></tr>
+<tr><td><a target="_blank" rel="noopener noreferrer" href="visionai_programmer_guide.html#3112-run-the-detector">Object detection</a> with YOLOv10n</td><td><strong>yolov10</strong></td><td><code>YOLOV10.ZUF</code></td></tr>
+</table>
+<p>PC Sim reads the local files. The FPGA requests each file over TFTP when the application opens the model. See the <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/SW/models/mobilenetv3/README.md">camera and model walkthrough</a>.</p>
 <a id="port-a-model-with-ai"></a>
 <div class="check">
 <p><strong>Don’t see your model in ZTA Control → Model?</strong></p>
@@ -692,7 +700,8 @@ source create_project.tcl</code></pre>
 <a id="run-micropython"></a>
 <a id="15-micropython-integration-recommended"></a>
 <a id="362-micropython-mode-recommended"></a>
-<p>Start MicroPython on the Arty, then send <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/advanced_example.py">advanced_example.py</a> to run the same camera demo.</p>
+<p>Start MicroPython on the Arty, then send <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/advanced_example.py">advanced_example.py</a> to run the four-view camera demo.</p>
+<p>For a single task, use <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/image_classification.py">image_classification.py</a> for MobileNetV3-Small or <a target="_blank" rel="noopener noreferrer" href="https://github.com/ztachip/ztachip/blob/master/micropython/examples/object_detect.py">object_detect.py</a> for YOLOv10n in step 4. Both scripts use the same <a href="#model-tab">VS Code model settings</a> as the C++ demos.</p>
 <div class="action">
 <div><strong>1. Choose MicroPython</strong> Set <strong>Program</strong> to <strong>MicroPython</strong>, then select <strong>FPGA</strong> again. VS Code remembers the target separately for each program.</div>
 <img src="media/Documentation_images_arty_micro.png" width="320" data-focus="62 55" alt="Under Project, choose MicroPython in Program and FPGA in Target.">
@@ -807,7 +816,7 @@ source create_project.tcl</code></pre>
 <img src="media/Documentation_images_arty_pc-run.png" width="320" data-focus="40 78" alt="The solid green triangle for Run Without Debugging highlighted under Execution.">
 </div>
 <div class="note">
-<p><strong>Open the camera demo.</strong> Click inside the simulator and press <code>F1</code> at the chatbot prompt to switch to <strong>Multitask</strong>. PC Sim uses the <a target="_blank" rel="noopener noreferrer" href="visionai_programmer_guide.html#41-choose-the-model-files">local model files</a>.</p>
+<p><strong>Open the camera demo.</strong> Click inside the simulator and press <code>F1</code> at the chatbot prompt to switch to <strong>Multitask</strong>. PC Sim uses the <a href="#model-tab">local model files</a>.</p>
 </div>
 <p><strong>3. Check the four views.</strong> The upper-right heading reads <strong>Multitask</strong>. Look for a labeled box on the cat image at the top left, white edges at the top right and red corner markers at the bottom left. The motion view at the bottom right stays black while the picture is still.</p>
 <div class="photo instruction">

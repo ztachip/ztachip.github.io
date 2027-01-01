@@ -86,6 +86,8 @@ details > summary { cursor:pointer; }
 body:not(.nav-hidden) .navtoggle { background:#0c131b; border-color:#26313f;
         box-shadow:inset 0 2px 5px rgba(0,0,0,.7); transform:translateY(2px); }
 body.nav-hidden .side { display:none; }
+/* Keep fragment targets below the fixed controls when the menu is closed. */
+body.nav-hidden .main [id] { scroll-margin-top:54px; }
 /* step to the previous or next section; dimmed at the ends of the document */
 .navbar .gap { width:10px; }
 .navbtn.off { opacity:.38; cursor:default; box-shadow:none; }
@@ -143,11 +145,7 @@ body.nav-hidden .side { display:none; }
 <li><a href="#221-class-interface">2.2.1 Class Interface</a></li>
 <li><a href="#222-data-types">2.2.2 Data Types</a></li>
 </ul>
-<li><a href="#23-graphnode-class">2.3 GraphNode Class</a></li>
-<ul>
-<li><a href="#231-class-interface">2.3.1 Class Interface</a></li>
-<li><a href="#232-example-of-implementing-a-graph-node">2.3.2 Example of implementing a graph node.</a></li>
-</ul>
+<li><a href="#23-connecting-nodes">2.3 Connecting nodes</a></li>
 <li><a href="#24-graph">2.4 Graph</a></li>
 <ul>
 <li><a href="#241-class-interface">2.4.1 Class Interface</a></li>
@@ -214,67 +212,41 @@ body.nav-hidden .side { display:none; }
 <li><a href="#392-input-parameters">3.9.2 Input parameters</a></li>
 <li><a href="#393-output-parameters">3.9.3 Output parameters</a></li>
 </ul>
-<li><a href="#310-graphnodecnn">3.10 GraphNodeCNN</a></li>
+<li><a href="#310-image-classification">3.10 Image classification</a></li>
 <ul>
-<li><a href="#3101-class-interface">3.10.1 Class interface</a></li>
-<li><a href="#3102-input-parameters">3.10.2 Input parameters</a></li>
-<li><a href="#3103-output-parameters">3.10.3 Output parameters</a></li>
+<li><a href="#3101-graphnodeclassification">3.10.1 GraphNodeClassification</a></li>
+<li><a href="#3102-build-the-camera-graph">3.10.2 Build the camera graph</a></li>
 </ul>
-<li><a href="#311-graphnodeyolo">3.11 GraphNodeYolo</a></li>
+<li><a href="#311-object-detection">3.11 Object detection</a></li>
 <ul>
-<li><a href="#3111-class-interface">3.11.1 Class interface</a></li>
-<li><a href="#3112-input-parameters">3.11.2 Input parameters</a></li>
-<li><a href="#3113-output-parameters">3.11.3 Output parameters</a></li>
-<li><a href="#3114-run-the-detector">3.11.4 Run the detector</a></li>
+<li><a href="#3111-graphnodeyolo">3.11.1 GraphNodeYolo</a></li>
+<li><a href="#3112-run-the-detector">3.11.2 Run the detector</a></li>
 </ul>
-<li><a href="#312-neuralnet">3.12 NeuralNet</a></li>
-<ul>
-<li><a href="#3121-class-interface">3.12.1 Class interface</a></li>
-<li><a href="#3122-input-parameters">3.12.2 Input parameters</a></li>
-<li><a href="#3123-output-parameters">3.12.3 Output parameters</a></li>
-</ul>
-<li><a href="#313-tflitenn">3.13 TfliteNn</a></li>
-<ul>
-<li><a href="#3131-class-interface">3.13.1 Class interface</a></li>
-<li><a href="#3132-input-parameters">3.13.2 Input parameters</a></li>
-<li><a href="#3133-output-parameters">3.13.3 Output parameters</a></li>
-</ul>
-<li><a href="#314-graphnodeclassification">3.14 GraphNodeClassification</a></li>
-<ul>
-<li><a href="#3141-class-interface">3.14.1 Class interface</a></li>
-<li><a href="#3142-build-the-camera-graph">3.14.2 Build the camera graph</a></li>
-<li><a href="#3143-where-inference-runs">3.14.3 Where inference runs</a></li>
-</ul>
-</ul>
-<li><a href="#4-model-files">4. Model files</a></li>
-<ul>
-<li><a href="#41-choose-the-model-files">4.1 Choose the model files</a></li>
-<li><a href="#42-create-a-yolov10n-model">4.2 Create a YOLOv10n model</a></li>
-<li><a href="#43-create-smolvlm2-models">4.3 Create SmolVLM2 models</a></li>
-<li><a href="#44-upgrade-existing-models">4.4 Upgrade existing models</a></li>
-<li><a href="#45-install-and-verify-models">4.5 Install and verify models</a></li>
-<li><a href="#46-add-a-model">4.6 Add a model</a></li>
-<li><a href="#47-create-and-run-mobilenetv3">4.7 Create and run MobileNetV3</a></li>
 </ul>
 </ul>
 </div><div class="main"><div class="navbar"><button class="navbtn navtoggle" onclick="navToggle()" title="Show or hide the contents" aria-label="Contents"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="2" rx="1"/><rect x="1" y="5" width="14" height="2" rx="1"/><rect x="1" y="9" width="14" height="2" rx="1"/><rect x="1" y="13" width="14" height="2" rx="1"/></svg></button><a class="navbtn" href="index.html" title="Home" aria-label="Home"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2 0.7 7.6h1.9V14.6h4V10.4h2.8v4.2h4V7.6h1.9z"/></svg></a><span class="gap"></span><button class="navbtn" id="secprev" onclick="secStep(-1)" title="Previous section" aria-label="Previous section"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.4 14.1 9.5 12.7 10.9 8 6.2 3.3 10.9 1.9 9.5z"/></svg></button><button class="navbtn" id="secnext" onclick="secStep(1)" title="Next section" aria-label="Next section"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12.6 1.9 6.5 3.3 5.1 8 9.8 12.7 5.1 14.1 6.5z"/></svg></button></div><section class="sec on"><h1 id="ztachip-visionai-programmers-guide">ZTACHIP VisionAI Programmer’s Guide</h1>
-<p><a href="#47-create-and-run-mobilenetv3">MobileNetV3</a> · <a href="#3-graph-nodes">Graph nodes</a> · <a href="#41-choose-the-model-files">Model files</a> · <a href="#45-install-and-verify-models">Troubleshooting</a></p>
-<p><strong>After a fresh checkout, generate the models again.</strong> Use <a href="GettingStarted.html#model-tab">ZTA Control → Model</a> or <a href="#41-choose-the-model-files">Make</a>. For FPGA, copy the new files to the TFTP folder served at <code>10.10.10.10</code>.</p>
 <h2 id="1-introduction">1. Introduction</h2>
 <p>A graph connects camera input, image processing and inference. PC Sim runs the reference kernels on the host. The board runs the accelerated kernels. Both use the same graph and model IDs.</p>
-<p>Start with the <a href="#47-create-and-run-mobilenetv3">MobileNetV3 classifier</a>, the <a href="#3114-run-the-detector">YOLOv10n detector</a> or the <a href="MicropythonUserGuide.html#128-graphnodeobjectdetectioninput">MicroPython examples</a>.</p>
+<p>Choose a node according to the result you need from each frame.</p>
+<table>
+<tr><th>Task</th><th>C++ class</th><th>Model</th><th>Result</th></tr>
+<tr><td><a href="#310-image-classification">Image classification</a></td><td><code>GraphNodeClassification</code></td><td>MobileNetV3-Small</td><td>Five likely ImageNet labels for one crop</td></tr>
+<tr><td><a href="#311-object-detection">Object detection</a></td><td><code>GraphNodeYolo</code></td><td>YOLOv10n</td><td>Up to four objects with COCO labels and bounding boxes</td></tr>
+<tr><td><a href="#384-asking-about-a-frame">Visual chat</a></td><td><code>GraphNodeVisionEncoder</code> and <code>GraphNodeLLM</code></td><td>SmolVLM2</td><td>A reply to a question about the image</td></tr>
+</table>
+<p>For Python scripts, see the <a href="MicropythonUserGuide.html">MicroPython guide</a>.</p>
 </section>
 <section class="sec"><h2 id="2-graph-framework">2. Graph framework</h2>
 <table>
 <tr><th>Class</th><th>Role</th></tr>
 <tr><td><a href="#22-tensor">TENSOR</a></td><td>Holds an input, an intermediate result or an output.</td></tr>
-<tr><td><a href="#23-graphnode-class">GraphNode</a></td><td>Reads input tensors and produces results for the next node or the application.</td></tr>
+<tr><td><a href="#36-graphnoderesize">GraphNodeResize</a></td><td>Scales an image to the dimensions required by the next node.</td></tr>
 <tr><td><a href="#24-graph">Graph</a></td><td>Runs the nodes in the order you add them.</td></tr>
 </table>
 </section>
 <section class="sec"><h3 id="21-graph-structure">2.1 Graph structure</h3>
-<p>Connect nodes by passing the same tensor as one node’s output and the next node’s input.</p>
-<p><img src="media/Documentation_assets_visionai-graph-objects.svg" alt="Main objects of a Graph"></p>
+<p>The object detection graph below converts a camera frame into three color planes, resizes them and detects objects. Each pair of consecutive nodes shares a tensor. The application reads the boxes from the detector after the graph finishes.</p>
+<p><img src="media/Documentation_assets_visionai-graph-objects.svg" alt="Object detection graph with the frame, RGB planes, model input and detected objects"></p>
 </section>
 <section class="sec"><h3 id="22-tensor">2.2 TENSOR</h3>
 <p>A tensor describes the shape, data type, layout and storage of a value.</p>
@@ -413,95 +385,24 @@ body.nav-hidden .side { display:none; }
 <tr><td>TensorObjTypeUnknown</td><td>Unknown data object type</td></tr>
 </table>
 </section>
-<section class="sec"><h3 id="23-graphnode-class">2.3 GraphNode Class</h3>
-<p>This is a class template with virtual functions to be implemented by a derived class.</p>
-<p>Objects with GraphNode as base class are the execution units of a graph.</p>
-<p>ztachip acceleration functions implemented by corresponding tensor programs and pcore programs are encapsulated within a derived class of GraphNode.</p>
-<h4 id="231-class-interface">2.3.1 Class Interface</h4>
-<h5 id="2311-graphnode">2.3.1.1 GraphNode()</h5>
-<p>Default constructor</p>
-<h5 id="2312-ztastatus-verify">2.3.1.2 ZtaStatus Verify()</h5>
-<p>This is a virtual function to be implemented by a derived class.</p>
-<p>The derived class verifies the integrity of this graph node and performs any necessary initialization required before the start of execution.</p>
-<p>Output:</p>
-<ul>
-<li>ZtaStatusOk if successful</li>
-<li>ZtaStatusFail otherwise.</li>
-</ul>
-<a id="2313-ztastatus-executeint-queuebool-stepmode"></a>
-<h5 id="2313-ztastatus-executeint-queueint-timeout">2.3.1.3 ZtaStatus Execute(int queue,int timeout)</h5>
-<p>This is a virtual function to be implemented by a derived class.</p>
-<p>The derived class perform the execution associated with this node.</p>
-<p>Input</p>
-<table>
-<tr><th>Name</th><th>Description</th></tr>
-<tr><td>queue</td><td>Unique graph queue ID. Pass it to <code>GetJobId()</code> to track hardware completion.</td></tr>
-<tr><td>timeout</td><td>Time budget in milliseconds. Return <code>ZtaStatusPending</code> to resume work on the next call. <code>RunUntilCompletion()</code> passes −1.</td></tr>
-</table>
-<p>Output:</p>
-<ul>
-<li>ZtaStatusOk if processing is completed successfully.</li>
-<li>ZtaStatusPending if processing is successful but not fully completed. More processing is still required.</li>
-<li>ZtaStatusFail if errors are encountered.</li>
-</ul>
-<h5 id="2314-uint32_t-getjobidint-queue">2.3.1.4 uint32_t GetJobId(int queue)</h5>
-<p>Generate a unique job id for a tensor program execution.</p>
-<p>Refer to [1] on how tensor program would use this job-id.</p>
-<p>Example in [1] shows that tensor program is waiting for the completion of the task by waiting for the notification message from ztachip about the completion of job-id. However, when tensor program is called from within a graph framework, tensor program must not wait for the completion message since this is done by graph framework instead.</p>
-<p>Input</p>
-<table>
-<tr><th>Name</th><th>Description</th></tr>
-<tr><td>queue</td><td>Queue ID passed to <code>Execute()</code> by the graph.</td></tr>
-</table>
-<p>Output:</p>
-<p>Unique job id for a tensor processing task.</p>
-<h4 id="232-example-of-implementing-a-graph-node">2.3.2 Example of implementing a graph node.</h4>
-<p>Below is an example that shows how a new graph node is implemented.</p>
-<p>GraphNode primary function is to provide wrapper functions for a tensor program so that tensor program can be invoked as part of a graph execution.</p>
-<pre><code>// Declare a new graph node. It is derived from GraphNode
-class MyGraphNode : public GraphNode {
-   MyGraphNode();
-   ~MyGraphNode();
-   ZtaStatus Create(TENSOR *in,TENSOR *out);
-   ZtaStatus Prepare() {}
-   ZtaStatus Verify() {}
-   ZtaStatus Execute(int queue,int timeout);
-private:
-   TENSOR *m_in;
-   TENSOR *m_out;
-}
+<section class="sec"><h3 id="23-connecting-nodes">2.3 Connecting nodes</h3>
+<p>Create the detector first so you can ask it for the required input size. Then connect the resize node to that input. The two nodes share <code>input</code>, so no application copy is necessary.</p>
+<pre><code>// rgb is an existing planar RGB UINT8 tensor.
+TENSOR input;
+GraphNodeResize resize;
+GraphNodeYolo detector;
+Graph graph;
 
-// Initialize this node.
-ZtaStatus MyGraphNode ::Create(TENSOR *in,TENSOR *out) {
-   // In this example, output tensor has same format as input tensor
-   m_in=in;
-   m_out=out;
-   m_out-&gt;Clone(m_in);
-   return ZtaStatusOk;
-}
-// Verify this node.
-ZtaStatus MyGraphNode ::Verify() {
-   return ZtaStatusOk;
-}
-// Prepare for new execution run.
-ZtaStatus MyGraphNode ::Prepare() {
-   return ZtaStatusOk;
-}
-
-// Execute this node
-ZtaStatus MyGraphNode::Execute(int queue,int timeout) {
-   // Get a job id and run the tensor program
-   my_tensor_program(GetJobId(queue),
-                    (uint8_t *)m_in-&gt;GetBuf(),
-                    (uint8_t *)m_out-&gt;GetBuf(),
-                    m_in-&gt;GetBufLen());
-   return ZtaStatusOk;
-}</code></pre>
+if (detector.Create(&amp;input) != ZtaStatusOk) return ZtaStatusFail;
+const int side = detector.Size();
+if (resize.Create(&amp;rgb, &amp;input, side, side) != ZtaStatusOk) return ZtaStatusFail;
+graph.Add(&amp;resize);
+graph.Add(&amp;detector);
+if (graph.Verify() != ZtaStatusOk) return ZtaStatusFail;</code></pre>
+<p>Creation order and execution order serve different purposes. <code>graph.Add</code> puts the resize before the detector so the image is ready when detection starts. The <a href="#3112-run-the-detector">complete camera example</a> also converts the camera frame to planar RGB.</p>
 </section>
 <section class="sec"><h3 id="24-graph">2.4 Graph</h3>
-<p>Object of this class implements a flow of execution of multiple steps with each step are performed by a graph node.</p>
-<p>A graph schedules nodes in the order they were added. The caller owns the nodes and must keep them alive while the graph uses them.</p>
-<p>There can be multiple instances of Graph objects with each instance performing a separate task.</p>
+<p>A <a href="https://github.com/ztachip/ztachip/blob/master/SW/base/graph.h">Graph</a> schedules nodes in the order you add them. Keep the nodes and tensors alive while the graph uses them. Build and verify the graph once, then reuse it for successive frames.</p>
 <h4 id="241-class-interface">2.4.1 Class Interface</h4>
 <h5 id="2411-graph">2.4.1.1 Graph()</h5>
 <p>Default constructor of this class</p>
@@ -512,16 +413,15 @@ ZtaStatus MyGraphNode::Execute(int queue,int timeout) {
 <li>ZtaStatusOk if successful</li>
 <li>ZtaStatusFail otherwise.</li>
 </ul>
-<h5 id="2413-ztastatus-addgraphnode-node">2.4.1.3 ZtaStatus Add(GraphNode *node)</h5>
-<p>Add a graph node to the end of the graph.</p>
+<h5 id="2413-add-a-node">2.4.1.3 Add a node</h5>
+<p>Append a node with <code>graph.Add(&amp;resize)</code>. The graph stores a pointer to the object.</p>
 <p>Output:</p>
 <ul>
 <li>ZtaStatusOk if successful</li>
 <li>ZtaStatusFail otherwise.</li>
 </ul>
 <h5 id="2414-ztastatus-verify">2.4.1.4 ZtaStatus Verify()</h5>
-<p>Verify the integrity of the graph.</p>
-<p>Graph will then call Verify function of each node in the graph.</p>
+<p>Check each node in execution order. This lets a producer allocate its output tensor before the consumer checks the dimensions and format.</p>
 <p>Output:</p>
 <ul>
 <li>ZtaStatusOk if successful</li>
@@ -552,75 +452,29 @@ ZtaStatus MyGraphNode::Execute(int queue,int timeout) {
 <h5 id="24110-ztastatus-runforint-budgetms">2.4.1.10 ZtaStatus RunFor(int budgetMs)</h5>
 <p>After <code>Prepare()</code>, call <code>RunFor(15)</code> to advance as many steps as fit in a 15 ms window. The budget includes time spent waiting for queued jobs. Each step can finish past the deadline. A zero budget attempts one step. Resume on <code>ZtaStatusPending</code> and read results on <code>ZtaStatusOk</code>. The call stops at the end of the current graph even if time remains.</p>
 <h4 id="242-example-running-a-single-graph">2.4.2 Example running a single graph</h4>
-<p>Example below shows how a single graph is created and executed.</p>
-<pre><code>// Declare graph,node and tensor objects
-Graph graph;
-Task1GraphNode node1;
-Task2GraphNode node2;
-TENSOR tensor_input,tensor_output,tensor_temp;
-
-// Initialize tensor_input dimension and content from a bitmap image
-tensor_input.CreateWithBitmap(&quot;bitmap.bmp&quot;);
-
-// Initialize and attach graph nodes to the graph
-// node1 executes first, then node1 passes its output to node2 via tensor_temp,
-// then node2 is the final stage of the graph.
-// input to the graph is the tensor_input.
-// output of the graph is the tensor_output.
-node1.Create(&amp;tensor_input,&amp;tensor_temp);
-node2.Create(&amp;tensor_temp,&amp;tensor_output);
-graph.Add(&amp;node1);
-graph.Add(&amp;node2);
-
-// Verify the graph
-graph.Verify();
-
-// Prepare for execution
-graph.Prepare();
-
-// Execute the graph till completion
-graph.RunUntilCompletion();
-
-// Done. Result is now in tensor_output</code></pre>
+<p>Once the camera has supplied a new frame, prepare the verified graph and wait for its result. Keep the input pixels stable while the graph reads them.</p>
+<pre><code>ZtaStatus runFrame(Graph &amp;graph) {
+    if (graph.Prepare() != ZtaStatusOk) return ZtaStatusFail;
+    if (graph.RunUntilCompletion() != ZtaStatusOk) {
+        graph.Abort();
+        return ZtaStatusFail;
+    }
+    return ZtaStatusOk;
+}</code></pre>
 <h4 id="243-example-running-multiple-graphs">2.4.3 Example running multiple graphs</h4>
-<p>Example below shows how to create and execute multiple graphs simultaneously</p>
-<p>This is like previous example except that there are 2 instances of the graph.</p>
-<pre><code>// Declare graph,node and tensor objects
-Graph graph[2];
-Task1GraphNode node1;
-Task2GraphNode node2;
-Task3GraphNode node3;
-Task4GraphNode node4;
-TENSOR tensor_input[2],tensor_output[2],tensor_temp[2];
-
-// Initialize tensor_input dimension and content from a bitmap image
-tensor_input[0].CreateWithBitmap(&quot;bitmap1.bmp&quot;);
-tensor_input[1].CreateWithBitmap(&quot;bitmap2.bmp&quot;);
-
-// Create first graph
-node1.Create(&amp;tensor_input[0],&amp;tensor_temp[0]);
-node2.Create(&amp;tensor_temp[0],&amp;tensor_output[0]);
-graph[0].Add(&amp;node1);
-graph[0].Add(&amp;node2);
-graph[0].Verify();
-graph[0].Prepare();
-
-// Create second graph
-node3.Create(&amp;tensor_input[1],&amp;tensor_temp[1]);
-node4.Create(&amp;tensor_temp[1],&amp;tensor_output[1]);
-graph[1].Add(&amp;node3);
-graph[1].Add(&amp;node4);
-graph[1].Verify();
-graph[1].Prepare();
-
-// Alternate between graphs with a 10 ms budget per call.
-while(graph[0].IsRunning() || graph[1].IsRunning()) {
-   if(graph[0].IsRunning())
-      graph[0].RunFor(10);
-   if(graph[1].IsRunning())
-      graph[1].RunFor(10);
-}
-// Done. Result are now in tensor_output[0] and tensor_output[1]</code></pre>
+<p>A preview can refresh while detection is in progress. Use separate tensors for the preview and the detector’s saved frame. On each pass through the camera loop, run the preview if a new frame is ready and give the detector a short turn.</p>
+<pre><code>// Call with a verified detection graph. Set newFrame only after copying
+// a fresh input into a buffer that the idle detector can use.
+ZtaStatus advanceDetection(Graph &amp;detection, bool newFrame) {
+    if (!detection.IsRunning()) {
+        if (!newFrame) return ZtaStatusPending;
+        if (detection.Prepare() != ZtaStatusOk) return ZtaStatusFail;
+    }
+    ZtaStatus status = detection.RunFor(1);
+    if (status == ZtaStatusFail) detection.Abort();
+    return status;
+}</code></pre>
+<p>Read the new boxes only on <code>ZtaStatusOk</code>. On <code>ZtaStatusPending</code>, keep the previous boxes for the preview and call <code>advanceDetection</code> again. See the <a href="https://github.com/ztachip/ztachip/blob/master/SW/src/vision_ai.cpp">camera application</a> for a complete loop.</p>
 <a id="39-graphabort"></a>
 <h4 id="244-cancelling-a-running-graph">2.4.4 Cancelling a running graph</h4>
 <p>For interactive use, replace <code>RunUntilCompletion()</code> with repeated calls to <code>Run(40)</code> while the result is <code>ZtaStatusPending</code>. Check for cancellation between calls. To stream a reply, read and clear <code>llm.m_output</code> after each call, including the final call. Use <code>llm.SetConsoleOutput(false)</code> if the application prints the text itself.</p>
@@ -756,7 +610,7 @@ ZtaStatus Create(TENSOR *input1, TENSOR *x_gradient,
 ZtaStatus Create(TENSOR *input, TENSOR *output, int w, int h);
 bool CreateCropRGB(TENSOR *input, TENSOR *output, int x, int y,
                    int w, int h, int dw, int dh);</code></pre>
-<p><code>CreateCropRGB</code> takes an interleaved RGB UINT8 frame, a source rectangle <code>(x, y, w, h)</code> and the destination dimensions <code>dw</code> and <code>dh</code>. It returns <code>true</code> when the accelerator can crop, split and resize in one node. On PC Sim or for unsupported geometry it returns <code>false</code>. Then use <a href="#32-graphnodecolorandreshape">GraphNodeColorAndReshape</a> and planar <code>Create</code> as in the <a href="#3142-build-the-camera-graph">classifier example</a>.</p>
+<p><code>CreateCropRGB</code> takes an interleaved RGB UINT8 frame, a source rectangle <code>(x, y, w, h)</code> and the destination dimensions <code>dw</code> and <code>dh</code>. It returns <code>true</code> when the accelerator can crop, split and resize in one node. On PC Sim or for unsupported geometry it returns <code>false</code>. Then use <a href="#32-graphnodecolorandreshape">GraphNodeColorAndReshape</a> and planar <code>Create</code> as in the <a href="#3102-build-the-camera-graph">classifier example</a>.</p>
 <h4 id="362-input-parameters">3.6.2 Input parameters</h4>
 <table>
 <tr><th>Name</th><th>Description</th></tr>
@@ -783,7 +637,7 @@ void Close();</code></pre>
 <tr><th>Name</th><th>Description</th></tr>
 <tr><td><code>image</code></td><td>Planar INT8 RGB tensor <code>[3, imageHeight, imageWidth]</code>. Set each channel to <code>max(-127, pixel - 128)</code>. <a href="#32-graphnodecolorandreshape">GraphNodeColorAndReshape</a> can prepare the input.</td></tr>
 <tr><td><code>imageWidth</code>, <code>imageHeight</code></td><td>Both 512 or both 256. Choose them before <code>Open()</code>. Close the model before changing the dimensions.</td></tr>
-<tr><td><code>checkpoint</code></td><td>Model ID <code>&quot;SMOLVLM2&quot;</code>. <a href="#41-choose-the-model-files">Prepare the files</a> before opening the model.</td></tr>
+<tr><td><code>checkpoint</code></td><td>Model ID <code>&quot;SMOLVLM2&quot;</code>.</td></tr>
 </table>
 <h4 id="373-output-parameters">3.7.3 Output parameters</h4>
 <table>
@@ -885,143 +739,26 @@ float GetContrast();</code></pre>
 <tr><td><code>GetContrast()</code></td><td>Current clipping factor.</td></tr>
 </table>
 </section>
-<section class="sec"><h3 id="310-graphnodecnn">3.10 GraphNodeCNN</h3>
-<p><a href="https://github.com/ztachip/ztachip/blob/master/SW/apps/cnn/cnn.h">GraphNodeCNN</a> is the abstract base class for CNN nodes. It validates the graph, maps the weights, allocates the workspace and runs the operators. Use <a href="#314-graphnodeclassification">GraphNodeClassification</a> for whole-image labels or <a href="#311-graphnodeyolo">GraphNodeYolo</a> for boxes. Both use the same convolution scheduler.</p>
-<h4 id="3101-class-interface">3.10.1 Class interface</h4>
-<pre><code>int Size() const;
-// Protected interface for a derived node
-ZtaStatus Load(TENSOR *input, const char *id, const char *name,
-               const char *component, uint32_t maxBytes);
-virtual bool ReadMetadata(cnn::Model &amp;m);
-virtual bool Configure(cnn::Model &amp;m);
-virtual ZtaStatus RunCustom(int queue, unsigned layer, unsigned step);
-virtual void Decode(int queue) = 0;</code></pre>
-<h4 id="3102-input-parameters">3.10.2 Input parameters</h4>
-<table>
-<tr><th>Name</th><th>Description</th></tr>
-<tr><td><code>input</code></td><td>Planar RGB UINT8 tensor. By verification its shape must be <code>[3, Size(), Size()]</code>.</td></tr>
-<tr><td><code>id</code></td><td>Uppercase model folder name without a path or file extension.</td></tr>
-<tr><td><code>name</code>, <code>component</code></td><td>Expected ZUF family and component. The derived node supplies these in its <code>Create()</code> method.</td></tr>
-<tr><td><code>maxBytes</code></td><td>Upper bound on the model file size in bytes.</td></tr>
-<tr><td><code>m</code></td><td>Shared model state. Read the metadata and check the output tensors and supported operators before allocation.</td></tr>
-<tr><td><code>queue</code>, <code>layer</code>, <code>step</code></td><td>Execution queue, operator index and current slice of a custom operation.</td></tr>
-</table>
-<h4 id="3103-output-parameters">3.10.3 Output parameters</h4>
-<table>
-<tr><th>Name</th><th>Description</th></tr>
-<tr><td><code>Load()</code></td><td>Returns <code>ZtaStatusOk</code> when the validated model is ready. A failed load can be retried.</td></tr>
-<tr><td><code>Size()</code></td><td>Side length in pixels, or zero before loading.</td></tr>
-<tr><td><code>Decode()</code></td><td>The derived node reads the live output tensors and publishes the result in its own interface.</td></tr>
-</table>
-</section>
-<section class="sec"><h3 id="311-graphnodeyolo">3.11 GraphNodeYolo</h3>
-<p><a href="https://github.com/ztachip/ztachip/blob/master/SW/apps/cnn/yolo.h">GraphNodeYolo</a> detects objects with YOLOv10n. It supplies the expected <code>YOLOv10/detection</code> identity, validates the detection heads, runs YOLO attention and decodes boxes. MicroPython exposes this node as <a href="MicropythonUserGuide.html#128-graphnodeobjectdetectioninput">GraphNodeObjectDetection</a>.</p>
-<h4 id="3111-class-interface">3.11.1 Class interface</h4>
-<pre><code>ZtaStatus Create(TENSOR *input, const char *id = &quot;YOLOV10&quot;);
-int Size() const;
-int Count() const;
-const Detection &amp;Result(int i) const;
-static const char *Label(int id);</code></pre>
-<h4 id="3112-input-parameters">3.11.2 Input parameters</h4>
-<table>
-<tr><th>Name</th><th>Description</th></tr>
-<tr><td><code>input</code></td><td>Planar RGB UINT8 image <code>[3, Size(), Size()]</code>. A resize node can populate this tensor before detection.</td></tr>
-<tr><td><code>id</code> in <code>Create</code></td><td>Model ID. The default <code>&quot;YOLOV10&quot;</code> selects the <a href="#42-create-a-yolov10n-model">YOLOv10n file</a>.</td></tr>
-<tr><td><code>i</code></td><td>Zero-based result index. Use <code>0 &lt;= i &lt; Count()</code>.</td></tr>
-<tr><td><code>id</code> in <code>Label</code></td><td>Class number from a detection.</td></tr>
-</table>
-<h4 id="3113-output-parameters">3.11.3 Output parameters</h4>
-<table>
-<tr><th>Name</th><th>Description</th></tr>
-<tr><td><code>Create()</code></td><td>Returns <code>ZtaStatusOk</code> when the selected model passes the detector checks.</td></tr>
-<tr><td><code>Size()</code></td><td>Model input width and height, in pixels. The default model uses 320.</td></tr>
-<tr><td><code>Count()</code></td><td>Number of detections after a completed frame, from zero to four.</td></tr>
-<tr><td><code>Result(i)</code></td><td>Reference to a detection with class <code>id</code>, confidence <code>score</code> and normalized corners <code>x1, y1, x2, y2</code>. Copy the result before the next frame if needed.</td></tr>
-<tr><td><code>Label(id)</code></td><td>COCO class name.</td></tr>
-</table>
-<a id="46-run-yolov10n-from-c"></a>
-<h4 id="3114-run-the-detector">3.11.4 Run the detector</h4>
-<p>The <a href="https://github.com/ztachip/ztachip/blob/master/SW/src/vision_ai.cpp">camera demo</a> creates the detector first to read its resolution. Add the resize node first in execution order. In this example <code>rgb</code> is a planar RGB UINT8 tensor from <a href="#32-graphnodecolorandreshape">GraphNodeColorAndReshape</a>.</p>
-<pre><code>TENSOR input;
-GraphNodeResize resize;
-GraphNodeYolo detector;
-Graph graph;
-if (detector.Create(&amp;input, &quot;YOLOV10&quot;) != ZtaStatusOk) return ZtaStatusFail;
-int side = detector.Size();
-if (resize.Create(&amp;rgb, &amp;input, side, side) != ZtaStatusOk) return ZtaStatusFail;
-graph.Add(&amp;resize);
-graph.Add(&amp;detector);
-if (graph.Verify() != ZtaStatusOk) return ZtaStatusFail;
-
-// Repeat this part after each new frame.
-if (graph.Prepare() != ZtaStatusOk) return ZtaStatusFail;
-if (graph.RunUntilCompletion() != ZtaStatusOk) return ZtaStatusFail;
-for (int i = 0; i &lt; detector.Count(); ++i) {
-    const auto &amp;box = detector.Result(i);
-    printf(&quot;%s %.3f\n&quot;, detector.Label(box.id), box.score);
-}</code></pre>
-<p>Multiply each x coordinate by the display width and each y coordinate by its height, then clip to valid pixels. The one-to-one detection head needs no separate non-maximum suppression step.</p>
-</section>
-<section class="sec"><h3 id="312-neuralnet">3.12 NeuralNet</h3>
-<p><a href="https://github.com/ztachip/ztachip/blob/master/SW/apps/nn/nn.h">NeuralNet</a> is the graph node base for the existing <a href="#313-tflitenn">TfliteNn</a> loader. A loader binds the tensors before it creates the network layers.</p>
-<h4 id="3121-class-interface">3.12.1 Class interface</h4>
-<pre><code>ZtaStatus LoadBegin(TENSOR *input, std::vector&lt;TENSOR *&gt; &amp;_output);
-ZtaStatus LoadEnd();
-bool IsRunning();
-ZtaStatus Unload();</code></pre>
-<h4 id="3122-input-parameters">3.12.2 Input parameters</h4>
-<table>
-<tr><th>Name</th><th>Description</th></tr>
-<tr><td><code>input</code></td><td>Input tensor bound to the network. Its layout and size must match the loaded model.</td></tr>
-</table>
-<h4 id="3123-output-parameters">3.12.3 Output parameters</h4>
-<table>
-<tr><th>Name</th><th>Description</th></tr>
-<tr><td><code>_output</code></td><td>Vector of destination tensor pointers in model output order. Keep the tensor objects alive while the graph uses them.</td></tr>
-<tr><td><code>LoadBegin()</code>, <code>LoadEnd()</code></td><td>Status of binding and finishing network initialization.</td></tr>
-<tr><td><code>IsRunning()</code></td><td>True while the node has an active execution step.</td></tr>
-<tr><td><code>Unload()</code></td><td>Status of releasing the loaded network.</td></tr>
-</table>
-<a id="48-tflitenn"></a>
-</section>
-<section class="sec"><h3 id="313-tflitenn">3.13 TfliteNn</h3>
-<p><a href="https://github.com/ztachip/ztachip/blob/master/SW/apps/nn/tf.h">TfliteNn</a> runs supported existing TensorFlow Lite graphs. It accepts a TensorFlow Lite filename. The current detector uses <a href="#311-graphnodeyolo">GraphNodeYolo</a>.</p>
-<h4 id="3131-class-interface">3.13.1 Class interface</h4>
-<pre><code>ZtaStatus Create(const char *fname, TENSOR *_input, int numOutput, ...);
-ZtaStatus Verify();
-ZtaStatus Unload();</code></pre>
-<h4 id="3132-input-parameters">3.13.2 Input parameters</h4>
-<table>
-<tr><th>Name</th><th>Description</th></tr>
-<tr><td><code>fname</code></td><td>Path to a readable <code>.tflite</code> file.</td></tr>
-<tr><td><code>_input</code></td><td>Input tensor matching the model.</td></tr>
-<tr><td><code>numOutput</code></td><td>Number of destination tensors that follow this argument.</td></tr>
-</table>
-<h4 id="3133-output-parameters">3.13.3 Output parameters</h4>
-<table>
-<tr><th>Name</th><th>Description</th></tr>
-<tr><td><code>...</code></td><td>Exactly <code>numOutput</code> pointers of type <code>TENSOR *</code>, one for each output in model order.</td></tr>
-<tr><td><code>Create()</code></td><td>Status of recording the filename and tensor bindings. The graph reads the file during verification.</td></tr>
-<tr><td><code>Verify()</code>, <code>Unload()</code></td><td>Status of loading or releasing the model.</td></tr>
-</table>
-</section>
-<section class="sec"><h3 id="314-graphnodeclassification">3.14 GraphNodeClassification</h3>
-<p><a href="https://github.com/ztachip/ztachip/blob/master/SW/apps/cnn/classification.h">GraphNodeClassification</a> ranks the five most likely ImageNet classes for a single crop. The current C++ adapter accepts MobileNetV3-Small, width 1.0, with 224 × 224 RGB input. To try the bundled camera application first, <a href="#47-create-and-run-mobilenetv3">generate the model and run the demo</a>.</p>
-<h4 id="3141-class-interface">3.14.1 Class interface</h4>
+<section class="sec"><h3 id="310-image-classification">3.10 Image classification</h3>
+<a id="314-graphnodeclassification"></a>
+<a id="47-create-and-run-mobilenetv3"></a>
+<p><a href="https://github.com/ztachip/ztachip/blob/master/SW/apps/cnn/classification.h">GraphNodeClassification</a> uses <strong>MobileNetV3-Small</strong> to classify one image. It returns the five most likely labels among 1,000 ImageNet classes. Use it when you want to identify the main subject of a crop.</p>
+<p><a href="GettingStarted.html#model-tab">Quick Start · Generate the model in VS Code</a></p>
+<h4 id="3101-graphnodeclassification">3.10.1 GraphNodeClassification</h4>
 <pre><code>struct Prediction { int id; float score; const char *label; };
 static constexpr int TopK = 5;
 ZtaStatus Create(TENSOR *input, const char *id = &quot;MOBILENETV3&quot;);
-int Size() const;                       // Inherited from GraphNodeCNN
+int Size() const;
 const Prediction &amp;Result(int rank) const;</code></pre>
 <table>
-<tr><th>Call</th><th>Contract</th></tr>
-<tr><td><code>Create</code></td><td>Supply a live input tensor and the model ID without a path or extension. Load once per node. The node validates the <code>MobileNetV3/classification</code> identity, <code>small-1.0</code> variant, one 1 × 1 × 1000 output and 1,000 labels.</td></tr>
-<tr><td><code>Size</code></td><td>Read the required side length after <code>Create</code> succeeds. The producer can allocate its output during graph verification.</td></tr>
-<tr><td><code>Verify</code></td><td>The input must now be <code>TensorObjTypeRGB</code>, <code>TensorDataTypeUint8</code>, <code>TensorFormatSplit</code> with shape <code>[3,224,224]</code>. Pass unnormalized R, G and B planes in that order.</td></tr>
-<tr><td><code>Result(rank)</code></td><td>Read ranks 0 through 4 after successful completion. Rank 0 wins. Class IDs are zero-based, and the lower ID wins an equal-logit tie. Scores are probabilities over all 1,000 classes. The five displayed scores need not sum to one.</td></tr>
+<tr><th>Call</th><th>How to use it</th></tr>
+<tr><td><code>Create(&amp;input)</code></td><td>Load the default <code>&quot;MOBILENETV3&quot;</code> model once. Supply a tensor that will hold planar RGB UINT8 samples in R, G, B order.</td></tr>
+<tr><td><code>Size()</code></td><td>Read the input width and height after <code>Create</code> succeeds. For MobileNetV3-Small the shape is <code>[3, 224, 224]</code>.</td></tr>
+<tr><td><code>Result(rank)</code></td><td>Read ranks 0 through 4 after the graph finishes. Each prediction contains a zero-based class ID, a label and a probability between 0 and 1. Rank 0 is the best match.</td></tr>
 </table>
-<p>The next completed inference replaces the predictions. Labels point into the resident model. Copy the label text if it must outlive the classifier.</p>
-<h4 id="3142-build-the-camera-graph">3.14.2 Build the camera graph</h4>
+<p>The probabilities are computed over all 1,000 classes, so the top five can add up to less than one. Each new result replaces the previous predictions. Copy the label text if it needs to outlive the classifier.</p>
+<h4 id="3102-build-the-camera-graph">3.10.2 Build the camera graph</h4>
+<a id="3142-build-the-camera-graph"></a>
 <p>For a 640 × 480 interleaved RGB frame, take seven eighths of the shorter side. The resulting 420 × 420 square begins at <code>(110, 30)</code>. Center cropping preserves the aspect ratio. The FPGA can split the channels during the horizontal resize pass, saving the intermediate square. PC Sim uses the two-node reference path. Both supply the same planar input to the classifier.</p>
 <p>The following C++ example keeps the graph and model alive between frames. Call <code>create(frame)</code> once with the camera tensor, then call <code>runFrame()</code> after each new image is available. Keep <code>frame</code> alive and its pixels stable until the graph finishes. If the application already owns a planar 224 × 224 RGB tensor, pass it straight to <code>classifier.Create</code> and add only the classifier to the graph.</p>
 <pre><code>#include &quot;apps/cnn/classification.h&quot;
@@ -1065,91 +802,72 @@ struct ClassifierView {
         return ZtaStatusOk;
     }
 };</code></pre>
-<p>For live video, <a href="https://github.com/ztachip/ztachip/blob/master/SW/src/vision_ai.cpp">vision_ai.cpp</a> calls <code>Prepare</code> once per inference and advances the classifier graph with <code>Run(1)</code>. A pending status lets it service the display between steps. When the camera and display share a buffer, the demo waits for the first node&#x27;s DMA reads to finish before drawing over the frame. The direct display path adds one capture interval to the preview.</p>
-<h4 id="3143-where-inference-runs">3.14.3 Where inference runs</h4>
-<p>1. <strong>Pack the pixels.</strong> <a href="https://github.com/ztachip/ztachip/blob/master/SW/apps/cnn/kernels/channel.m">channel.m</a> applies    three PCORE maps while reading the R, G and B planes. It writes interleaved    signed bytes in NHWC order. Applying mean and scale in the application    would normalize the image twice. 2. <strong>Run the graph.</strong> Gen1 executes 79 lowered operations, including    depthwise convolutions, channel averaging, gates and the final projection.    The RGB stem uses <a href="ztachip_programmer_guide.html#2541-four-maps-in-one-batch">four FPU maps in one batch</a>    for four groups of output channels. The packed YOLOv10n 3×3 path uses    one curve per layer. Both paths share the same tensor kernels. 3. <strong>Decode the logits.</strong> The accelerator returns 1,000 signed INT8 logits.    <a href="https://github.com/ztachip/ztachip/blob/master/SW/apps/cnn/classification.cpp">Decode</a> ranks them on the host and    sums 1,000 exponential lookups for the probability denominator. The node    prepares the 256 possible logit differences once during <code>Create</code>.</p>
-<a id="4-ai-stack"></a>
-<a id="4-ai-models-and-deployment"></a>
+<p>For a live preview, see the <a href="https://github.com/ztachip/ztachip/blob/master/SW/src/vision_ai.cpp">camera application</a> or the <a href="MicropythonUserGuide.html#127-graphnodeimageclassifierinput">MicroPython classifier</a>.</p>
 </section>
-<section class="sec"><h2 id="4-model-files">4. Model files</h2>
-<h3 id="41-choose-the-model-files">4.1 Choose the model files</h3>
-<p>Each ZUF contains a model’s settings and weights. The installer prepares the converters. Use <a href="GettingStarted.html#model-tab">ZTA Control → Model</a> to generate all models or select one from the list. <strong>Terminal</strong> reports progress and the final result.</p>
+<section class="sec"><h3 id="311-object-detection">3.11 Object detection</h3>
+<a id="311-graphnodeyolo"></a>
+<p><a href="https://github.com/ztachip/ztachip/blob/master/SW/apps/cnn/yolo.h">GraphNodeYolo</a> uses <strong>YOLOv10n</strong> to locate and label objects in a frame. It returns a box, a COCO class and a confidence score for each detection. In MicroPython, use <a href="MicropythonUserGuide.html#128-graphnodeobjectdetectioninput">GraphNodeObjectDetection</a>.</p>
+<p><a href="GettingStarted.html#model-tab">Quick Start · Generate the model in VS Code</a></p>
+<h4 id="3111-graphnodeyolo">3.11.1 GraphNodeYolo</h4>
+<pre><code>struct Detection { int id; float score, x1, y1, x2, y2; };
+ZtaStatus Create(TENSOR *input, const char *id = &quot;YOLOV10&quot;);
+int Size() const;
+int Count() const;
+const Detection &amp;Result(int i) const;
+static const char *Label(int id);</code></pre>
 <table>
-<tr><th>Demo</th><th>Folder in <code>SW/models</code></th><th>Model ID</th><th>PC Sim file</th><th>FPGA file</th></tr>
-<tr><td>Image classification (C++)</td><td><a href="#47-create-and-run-mobilenetv3">mobilenetv3</a></td><td><code>MOBILENETV3</code></td><td><code>MOBILENETV3.ZUF</code></td><td><code>MOBILENETV3.ZUF</code></td></tr>
-<tr><td>Object detection</td><td><a href="#42-create-a-yolov10n-model">yolov10</a></td><td><code>YOLOV10</code></td><td><code>YOLOV10.ZUF</code></td><td><code>YOLOV10.ZUF</code></td></tr>
-<tr><td>Text and visual chat</td><td><a href="#43-create-smolvlm2-models">smolVLM2</a></td><td><code>SMOLVLM2</code></td><td><code>SMOLVLM2_PC.ZUF</code></td><td><code>SMOLVLM2.ZUF</code></td></tr>
+<tr><th>Call</th><th>How to use it</th></tr>
+<tr><td><code>Create(&amp;input)</code></td><td>Load the default <code>&quot;YOLOV10&quot;</code> model once. Supply a tensor for planar RGB UINT8 samples.</td></tr>
+<tr><td><code>Size()</code></td><td>Read the required side length. The default model takes <code>[3, 320, 320]</code>.</td></tr>
+<tr><td><code>Count()</code></td><td>Read the number of detections after the graph finishes, from zero to four.</td></tr>
+<tr><td><code>Result(i)</code></td><td>For <code>0 &lt;= i &lt; Count()</code>, read the class ID, confidence and normalized corners <code>(x1, y1)</code> and <code>(x2, y2)</code>. Copy results that you need to keep across frames.</td></tr>
+<tr><td><code>Label(id)</code></td><td>Convert the class ID to a COCO label.</td></tr>
 </table>
-<p><strong>Build from a terminal.</strong> Run these commands to generate all models for both platforms.</p>
-<pre><code>cd ~/ztachip/SW/models
-make all</code></pre>
-<p><strong>PC Sim</strong> reads each folder’s <code>generated/</code> directory directly. Leave <strong>Copy to TFTP</strong> unchecked. For a PC-only build, use <code>make all TARGET=pc-sim</code>.</p>
-<p><strong>FPGA</strong> loads files from the TFTP server at <code>10.10.10.10</code>. In VS Code, check <strong>Copy to TFTP</strong> and choose the server folder before clicking <strong>Generate</strong>. To copy existing FPGA files without rebuilding, run the following in <code>SW/models</code> with your server folder.</p>
-<pre><code>make tftp MODEL=all TFTP_DIR=&quot;/path/to/tftp&quot;</code></pre>
-<p>Use <code>make list-models</code> to see the exact folder names. For just one model, use <code>make MODEL=mobilenetv3</code>, <code>make MODEL=yolov10</code> or <code>make MODEL=smolVLM2</code>. Use the same <code>MODEL</code> value when copying. Pass the uppercase ID alone to the node.</p>
-</section>
-<section class="sec"><h3 id="42-create-a-yolov10n-model">4.2 Create a YOLOv10n model</h3>
-<pre><code>cd ~/ztachip/SW/models/yolov10
-make</code></pre>
-<p>The <a href="https://github.com/ztachip/ztachip/blob/master/SW/models/tools/cnn/README.md">converter</a> downloads the pinned YOLOv10n ONNX export and COCO128 images, then calibrates and packs the model. The default is 320 × 320. Both targets use <code>generated/YOLOV10.ZUF</code>.</p>
-<ul>
-<li>Choose <code>make SIZE=256</code>, <code>make SIZE=320</code> or <code>make SIZE=640</code> to replace the detector. Copy the new file to TFTP for FPGA.</li>
-<li>Use <code>make check</code> to compare detections with ONNX Runtime on 64 images held out of calibration. This measures agreement with the source model.</li>
-</ul>
-</section>
-<section class="sec"><h3 id="43-create-smolvlm2-models">4.3 Create SmolVLM2 models</h3>
-<pre><code>cd ~/ztachip/SW/models/smolVLM2
-make</code></pre>
-<p>The first build downloads about 1 GB. The encoder and language nodes share one file per platform. The FPGA uses packed weights and PC Sim needs row-major weights. Use <code>make TARGET=fpga</code> or <code>make TARGET=pc-sim</code> for a single platform.</p>
-<p>See the <a href="https://github.com/ztachip/ztachip/blob/master/SW/models/smolVLM2/Makefile">Makefile</a> for options and the <a href="https://github.com/ztachip/ztachip/blob/master/SW/models/tools/vlm/README.md">converter guide</a> for local checkpoints and validation reports.</p>
-</section>
-<section class="sec"><h3 id="44-upgrade-existing-models">4.4 Upgrade existing models</h3>
-<p>Regenerate with <strong>Generate</strong> or <code>make all</code>. If you need to reuse earlier weights offline, follow the <a href="https://github.com/ztachip/ztachip/blob/master/SW/models/tools/cnn/README.md#older-images">YOLOv10n migration</a> or <a href="https://github.com/ztachip/ztachip/blob/master/SW/models/tools/vlm/README.md#upgrade-earlier-files">SmolVLM2 migration</a>. Renaming a file leaves its layout unchanged.</p>
-</section>
-<section class="sec"><h3 id="45-install-and-verify-models">4.5 Install and verify models</h3>
-<p>Restart the app after updating the files. If a model is missing or incompatible, the serial console and display identify it. The bare-metal demo advances after eight seconds. MicroPython returns to the prompt.</p>
-<table>
-<tr><th>What to check</th><th>Action</th></tr>
-<tr><td>FPGA</td><td>Confirm the <a href="#41-choose-the-model-files">FPGA files</a> are in the server folder. Check the requested filename in <strong>ZTA Serial</strong>.</td></tr>
-<tr><td>PC Sim</td><td>The simulator tries <code>ID_PC.ZUF</code> first, then <code>ID.ZUF</code> if absent. Check <code>SW/models/&lt;folder&gt;/generated/</code> or the directory specified by <code>ZTA_MODELS</code>.</td></tr>
-<tr><td>Wrong model or layout</td><td>Regenerate the selected model for the target. Copy it again for FPGA. The <a href="https://github.com/ztachip/ztachip/blob/master/tools/zuf/README.md">ZUF inspector</a> shows the model identity.</td></tr>
-<tr><td>Graph verification fails</td><td>Check the input type, dimensions and layout in the <a href="#3-graph-nodes">node reference</a>.</td></tr>
-</table>
-<a id="47-add-a-model-family"></a>
-</section>
-<section class="sec"><h3 id="46-add-a-model">4.6 Add a model</h3>
-<ul>
-<li>Choose a unique folder name in <code>SW/models</code> using up to 63 letters, digits, underscores or hyphens. Names must also be unique in uppercase. Reserve <code>all</code>, <code>tool</code>, <code>tools</code> and the <code>_PC</code> suffix.</li>
-<li>Give the folder a <code>Makefile</code> with a default build target. Write <code>generated/ID.ZUF</code> and, for a separate PC layout, <code>generated/ID_PC.ZUF</code>. Both <a href="https://github.com/ztachip/ztachip/blob/master/SW/models/Makefile">Make</a> and the Model tab discover the folder automatically.</li>
-<li>Reuse a converter in <code>SW/models/tools</code> when possible. For a new converter family, put its Python dependencies in the family’s <code>requirements.txt</code>. Use <a href="https://github.com/ztachip/ztachip/blob/master/tools/zuf/README.md">zuf.py</a> to store the model name, component, schema, shapes and quantization settings.</li>
-<li>For a CNN, add a header and source alongside <a href="https://github.com/ztachip/ztachip/blob/master/SW/apps/cnn/cnn.h">cnn.h</a>. Derive the new class from <a href="#310-graphnodecnn">GraphNodeCNN</a>. Its <code>Create()</code> selects the model and its <code>Decode()</code> interprets the outputs. Override <code>Configure()</code> to validate model-specific requirements and <code>RunCustom()</code> for extra operators. Both application builds find the new source automatically.</li>
-<li>Check the PC output against the source model on the same inputs. Test a wrong identity and invalid layout. Verify accelerated kernels in Verilator before measuring the application on the board.</li>
-</ul>
-</section>
-<section class="sec"><h3 id="47-create-and-run-mobilenetv3">4.7 Create and run MobileNetV3</h3>
-<p>Open the repository root in VS Code. Under <strong>ZTA Control → Model</strong>, select <strong>mobilenetv3</strong>. For the FPGA, enable <strong>Copy to TFTP</strong> and select the root folder served by the host at <code>10.10.10.10</code>. For PC Sim, leave it unchecked. Click <strong>Generate</strong>. The <a href="https://github.com/ztachip/ztachip/blob/master/SW/models/tools/cnn/mobilenetv3.py">converter</a> downloads the pinned ONNX model and calibration inputs on first use and writes <code>SW/models/mobilenetv3/generated/MOBILENETV3.ZUF</code>. Both targets use this file, including its labels.</p>
-<p>The equivalent commands from the repository root are below. Replace the example server directory with your own. Skip the last command for PC Sim.</p>
-<pre><code>make -C SW/models build MODEL=mobilenetv3
-python3 tools/zuf/zuf.py SW/models/mobilenetv3/generated/MOBILENETV3.ZUF --expect MobileNetV3 classification --list
-make -C SW/models tftp MODEL=mobilenetv3 TFTP_DIR=&quot;/media/sf_VM/work&quot;</code></pre>
-<p><strong>Run the main demo.</strong> Choose <strong>Bare metal</strong> and use <code>SW/src/main.cpp</code>. From Multitask, press and release a user button to reach YOLOv10n, then press and release again for MobileNetV3. The classifier has its own full-screen view. Multitask keeps YOLOv10n in its detection tile. On PC, <code>F1</code> advances the view and <code>F2</code> changes the image.</p>
-<p>To start directly on the classifier, choose the commands for your target. This path needs only the classifier model.</p>
-<pre><code># PC Sim
-ZTA_MOBILENET_FIRST=1 make run TARGET=pc-sim MODE=bare-metal
+<h4 id="3112-run-the-detector">3.11.2 Run the detector</h4>
+<a id="3114-run-the-detector"></a>
+<a id="46-run-yolov10n-from-c"></a>
+<p>Pass the full interleaved RGB camera frame to <code>create(frame)</code> once. Call <code>runFrame()</code> for each new image. Keeping the full field of view lets you draw detections directly on the original preview.</p>
+<pre><code>#include &quot;apps/cnn/yolo.h&quot;
+#include &quot;apps/color/color.h&quot;
+#include &quot;apps/resize/resize.h&quot;
+#include &lt;cstdio&gt;
 
-# FPGA
-make rebuild TARGET=fpga MODE=bare-metal DEBUG=no EXTRA_CFLAGS=&quot;-DZTA_MOBILENET_FIRST&quot;
-make run TARGET=fpga MODE=bare-metal DEBUG=no EXTRA_CFLAGS=&quot;-DZTA_MOBILENET_FIRST&quot;</code></pre>
-<p><strong>Check the load.</strong> The <a href="https://github.com/ztachip/ztachip/blob/master/SW/models/mobilenetv3/TFTP_ONLY">TFTP_ONLY marker</a> keeps this model out of the embedded filesystem. On entering the view the board probes the ZUF header, then requests the full file into DDR. Two requests are normal. Look for <code>Loading model file MOBILENETV3.ZUF</code> on the 115200 baud UART. The first completed frame prints <code>MobileNetV3 top 1</code> with its class ID, label and elapsed milliseconds. The display shows five labels and the latest completed time. Re-enter the view to load a replacement file. If generation is missing from the panel, check <code>make -C SW/models list-models</code> in the same checkout and reopen the Model tab.</p>
-<p><strong>Check results and timing.</strong> Choose the test that matches the question.</p>
-<table>
-<tr><th>Command or option</th><th>What it measures</th></tr>
-<tr><td><code>make -C SW/models/mobilenetv3 check</code></td><td>Host classification checks and the board TFTP client against a simulated server.</td></tr>
-<tr><td><code>make verify TEST_KERNEL=cnn</code></td><td>Standalone kernel fixtures including the REMAP transitions. No model file or TFTP server is required.</td></tr>
-<tr><td><code>make -C SW/models/mobilenetv3 replay</code></td><td>Verilator compares a planar image and an interleaved camera frame against PC results. Test-only input files are linked into the replay ELF because the simulated HAL has no Ethernet.</td></tr>
-<tr><td><code>-DZTA_CNN_PROFILE</code></td><td>Append to both FPGA flag strings above. The demo reports the second frame over UART. Press <code>p</code> for another sample. Rebuild without profiling for normal operation.</td></tr>
-</table>
-<p><code>cnn_replay_cycles</code> covers packing through top-five decode. <code>cnn_camera_cycles</code> also includes the crop, channel split and resize. Convert either count to milliseconds using <code>cycles × 1000 / main_clock_c</code>. At 100 MHz, 100,000 cycles take one millisecond. In the <a href="https://github.com/ztachip/ztachip/blob/master/SW/apps/cnn/OPTIMIZATION.md#four-core-replay-at-100-mhz">four-core HW-sim replay</a>, the two timers read 36.880 ms and 40.091 ms respectively. Both inputs selected class 282, tiger cat. Live display timing includes camera service while the graph runs. TFTP and the UART report are outside the interval. See the <a href="https://github.com/ztachip/ztachip/blob/master/SW/models/mobilenetv3/README.md">model walkthrough</a> for per-layer profiling and <a href="https://github.com/ztachip/ztachip/blob/master/SW/apps/cnn/OPTIMIZATION.md">the kernel notes</a> for earlier measurements at 125 MHz.</p></section><nav class="pagerbar"><button class="pbtn" id="pgprev" onclick="secStep(-1)"><span class="arrow">&#9664;</span><span class="lbl" id="pgprevlbl">Previous</span></button><span class="pgcount" id="pgcount"></span><button class="pbtn" id="pgnext" onclick="secStep(1)"><span class="lbl" id="pgnextlbl">Next</span><span class="arrow">&#9654;</span></button></nav></div></div>
+struct DetectorView {
+    TENSOR rgb, input;
+    GraphNodeColorAndReshape color;
+    GraphNodeResize resize;
+    GraphNodeYolo detector;
+    Graph graph;
+
+    ZtaStatus create(TENSOR &amp;frame) {
+        if (detector.Create(&amp;input) != ZtaStatusOk) return ZtaStatusFail;
+        const int side = detector.Size();
+        if (color.Create(&amp;frame, &amp;rgb, TensorObjTypeRGB, TensorFormatSplit,
+                         TensorDataTypeUint8) != ZtaStatusOk)
+            return ZtaStatusFail;
+        if (resize.Create(&amp;rgb, &amp;input, side, side) != ZtaStatusOk)
+            return ZtaStatusFail;
+        graph.Add(&amp;color);
+        graph.Add(&amp;resize);
+        graph.Add(&amp;detector);
+        return graph.Verify();
+    }
+
+    ZtaStatus runFrame() {
+        if (graph.Prepare() != ZtaStatusOk) return ZtaStatusFail;
+        if (graph.RunUntilCompletion() != ZtaStatusOk) {
+            graph.Abort();
+            return ZtaStatusFail;
+        }
+        for (int i = 0; i &lt; detector.Count(); ++i) {
+            const auto &amp;box = detector.Result(i);
+            std::printf(&quot;%s  %d%%\n&quot;, detector.Label(box.id),
+                        int(box.score * 100 + 0.5f));
+        }
+        return ZtaStatusOk;
+    }
+};</code></pre>
+<p>To draw the box, multiply each x coordinate by the preview width and each y coordinate by its height. Clip the results to valid pixels. For a 640 × 480 preview, the last pixel is <code>(639, 479)</code>.</p></section><nav class="pagerbar"><button class="pbtn" id="pgprev" onclick="secStep(-1)"><span class="arrow">&#9664;</span><span class="lbl" id="pgprevlbl">Previous</span></button><span class="pgcount" id="pgcount"></span><button class="pbtn" id="pgnext" onclick="secStep(1)"><span class="lbl" id="pgnextlbl">Next</span><span class="arrow">&#9654;</span></button></nav></div></div>
 <script>
 function navToggle() { document.body.classList.toggle('nav-hidden'); }
 // on a phone the panel starts hidden, so the document is what you see first
